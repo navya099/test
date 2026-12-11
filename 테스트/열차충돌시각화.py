@@ -138,6 +138,48 @@ def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
     poly_lon, poly_lat = transformer.transform(poly_e, poly_n)
     return list(poly_lat), list(poly_lon)
 
+# ---------------------------------------------------------
+# 3-1. 겹침 구간(실제 충돌 영역) 폴리곤 생성
+# ---------------------------------------------------------
+def build_overlap_band_latlon(spans, center_sta, overlap_m, width_m):
+    """겹침 구간(center_sta ± overlap/2)을 따라 폭 width_m 의 띠 폴리곤 위경도 생성"""
+    half_len = overlap_m / 2.0
+    half_w = width_m / 2.0
+
+    # 겹침이 매우 짧아도 최소 3점 확보
+    n_pts = max(3, int(overlap_m // 2) + 1)
+    stas = np.linspace(center_sta - half_len, center_sta + half_len, n_pts)
+
+    ends = [s.end for s in spans]
+    left_e, left_n = [], []
+    right_e, right_n = [], []
+
+    for s in stas:
+        idx = min(bisect_right(ends, s), len(spans) - 1)
+        span = spans[idx]
+        e, n = span.evaluate(s)
+        te, tn = span.tangent(s)
+        ne, nn = -tn, te
+        left_e.append(e + ne * half_w)
+        left_n.append(n + nn * half_w)
+        right_e.append(e - ne * half_w)
+        right_n.append(n - nn * half_w)
+
+    poly_e = left_e + right_e[::-1] + [left_e[0]]
+    poly_n = left_n + right_n[::-1] + [left_n[0]]
+    poly_lon, poly_lat = transformer.transform(poly_e, poly_n)
+    return list(poly_lat), list(poly_lon)
+
+
+def classify_severity(overlap_m, len1, len2):
+    """겹침률(짧은 열차 대비 겹침 길이) 기준 심각도 분류"""
+    ratio = overlap_m / max(1.0, min(len1, len2))
+    if ratio >= 0.6:
+        return 'critical', ratio      # 심각
+    elif ratio >= 0.3:
+        return 'moderate', ratio      # 중간
+    else:
+        return 'minor', ratio         # 경미
 
 # ---------------------------------------------------------
 # 4. Plotly 지도 시각화 (선형 + 분기기 + 승강장 + 열차 차체)
@@ -225,13 +267,34 @@ if NETWORK_FILE.exists():
     ))
     print(f"[로드 완료] network.json 분기기 {len(conn_lats)}개 및 승강장 레이어 적용 완료!")
 
+# ---------------------------------------------------------
 # (C) 충돌 시점 열차 1, 열차 2 실제 2D 차체 폴리곤 및 상세 핀
+#     - 심각도별 색상 구분
+#     - 겹침 구간(빨간 띠) 하이라이트
+# ---------------------------------------------------------
 df = pd.read_csv(COLLISION_CSV)
 target_df = df[df['선로 ID'].isin(tracks_registry.keys())].copy()
-target_df = target_df.drop_duplicates(subset=['선로 ID', '열차 1', '열차 2', '최대 겹침 중심 측점 (m)'])
+target_df = target_df.drop_duplicates(
+    subset=['선로 ID', '열차 1', '열차 2', '최대 겹침 중심 측점 (m)']
+)
 
-t1_lats, t1_lons = [], []
-t2_lats, t2_lons = [], []
+# 심각도별 스타일 정의
+SEVERITY_STYLE = {
+    'critical': dict(fill='rgba(231, 76, 60, 0.55)',  line='rgb(192, 57, 43)',
+                     label='심각 (겹침 ≥ 60%)',    order=0),
+    'moderate': dict(fill='rgba(243, 156, 18, 0.45)', line='rgb(211, 126, 0)',
+                     label='중간 (30~60%)',        order=1),
+    'minor':    dict(fill='rgba(241, 196, 15, 0.40)', line='rgb(183, 149, 11)',
+                     label='경미 (< 30%)',         order=2),
+}
+
+# 심각도별로 열차1/열차2/겹침띠 폴리곤 좌표를 누적
+bucket = {sev: dict(
+    t1_lats=[], t1_lons=[],
+    t2_lats=[], t2_lons=[],
+    ov_lats=[], ov_lons=[],
+) for sev in SEVERITY_STYLE}
+
 info_lats, info_lons, info_texts = [], [], []
 
 for _, row in target_df.iterrows():
@@ -243,17 +306,26 @@ for _, row in target_df.iterrows():
     len1, wid1, desc1 = get_train_specs(row['열차 1'])
     len2, wid2, desc2 = get_train_specs(row['열차 2'])
 
+    # 열차 중심 측점
     t1_center = c_sta - (len1 / 2.0) + (overlap / 2.0)
     t2_center = c_sta + (len2 / 2.0) - (overlap / 2.0)
 
+    # 열차 차체 폴리곤
     lat1, lon1 = build_train_polygon_latlon(spans, t1_center, len1, wid1)
     lat2, lon2 = build_train_polygon_latlon(spans, t2_center, len2, wid2)
 
-    t1_lats.extend(lat1 + [None])
-    t1_lons.extend(lon1 + [None])
-    t2_lats.extend(lat2 + [None])
-    t2_lons.extend(lon2 + [None])
+    # 겹침 띠 폴리곤 (폭은 두 열차 중 좁은 쪽 사용 → 실제 접촉 영역에 가깝게)
+    band_width = min(wid1, wid2)
+    ov_lat, ov_lon = build_overlap_band_latlon(spans, c_sta, overlap, band_width)
 
+    # 심각도 분류 후 버킷에 누적
+    sev, ratio = classify_severity(overlap, len1, len2)
+    b = bucket[sev]
+    b['t1_lats'].extend(lat1 + [None]); b['t1_lons'].extend(lon1 + [None])
+    b['t2_lats'].extend(lat2 + [None]); b['t2_lons'].extend(lon2 + [None])
+    b['ov_lats'].extend(ov_lat + [None]); b['ov_lons'].extend(ov_lon + [None])
+
+    # 상세 핀
     idx = min(bisect_right([s.end for s in spans], c_sta), len(spans) - 1)
     ce, cn = spans[idx].evaluate(c_sta)
     clon, clat = transformer.transform(ce, cn)
@@ -262,35 +334,59 @@ for _, row in target_df.iterrows():
     info_texts.append(
         f"<b>[{row['선로']}] ({tid})</b><br>"
         f"발생 시각: {row['시작 (KST)']} ~ {row['마지막 감지 (KST)']}<br>"
-        f"<b>열차 1 (파랑):</b> {row['열차 1']} [{desc1}, {len1}m]<br>"
-        f"<b>열차 2 (초록):</b> {row['열차 2']} [{desc2}, {len2}m]<br>"
-        f"실제 겹침: <b>{overlap}m</b> (중심 측점: {c_sta}m)"
+        f"<b>열차 1:</b> {row['열차 1']} [{desc1}, {len1}m]<br>"
+        f"<b>열차 2:</b> {row['열차 2']} [{desc2}, {len2}m]<br>"
+        f"실제 겹침: <b>{overlap:.1f}m</b> "
+        f"(겹침률 <b>{ratio*100:.1f}%</b>, 중심 측점: {c_sta}m)<br>"
+        f"<b>심각도: {SEVERITY_STYLE[sev]['label']}</b>"
     )
 
+# ---- 심각도별 폴리곤 trace 추가 (열차1 → 열차2 → 겹침 띠 순으로 겹치도록) ----
+for sev, style in sorted(SEVERITY_STYLE.items(), key=lambda kv: kv[1]['order']):
+    b = bucket[sev]
+    if not any(b['t1_lats']):
+        continue
+
+    # 열차 1 차체 (채움)
+    fig.add_trace(go.Scattermap(
+        lat=b['t1_lats'], lon=b['t1_lons'],
+        mode='lines', fill='toself',
+        fillcolor=style['fill'],
+        line=dict(width=1.2, color=style['line']),
+        name=f'열차 1 차체 · {style["label"]}',
+        legendgroup=f'sev_{sev}',
+        hoverinfo='skip',
+    ))
+    # 열차 2 차체 (외곽선만)
+    fig.add_trace(go.Scattermap(
+        lat=b['t2_lats'], lon=b['t2_lons'],
+        mode='lines',
+        line=dict(width=2.0, color=style['line']),
+        name=f'열차 2 차체(외곽) · {style["label"]}',
+        legendgroup=f'sev_{sev}',
+        hoverinfo='skip',
+    ))
+    # 겹침 띠 (가장 위)
+    fig.add_trace(go.Scattermap(
+        lat=b['ov_lats'], lon=b['ov_lons'],
+        mode='lines', fill='toself',
+        fillcolor='rgba(255, 0, 0, 0.75)',
+        line=dict(width=1.5, color='rgb(139, 0, 0)'),
+        name=f'겹침 구간 · {style["label"]}',
+        legendgroup=f'sev_{sev}',
+        hoverinfo='skip',
+    ))
+
+# ---- 상세 핀 (겹침 띠 위에 표시) ----
 fig.add_trace(go.Scattermap(
-    lat=t1_lats, lon=t1_lons,
-    mode='lines', fill='toself',
-fillcolor='rgba(0, 114, 189, 0.45)',
-line=dict(width=1.5, color='rgb(0, 114, 189)'),
-name='열차 1 실제 차체',
-hoverinfo='skip'
+    lat=info_lats, lon=info_lons,
+    mode='markers',
+    marker=dict(size=13, color='#C0392B', opacity=0.95),
+    text=info_texts,
+    hoverinfo='text',
+    name='충돌 지점 상세',
 ))
-fig.add_trace(go.Scattermap(
-lat=t2_lats, lon=t2_lons,
-mode='lines', fill='toself',
-fillcolor='rgba(46, 204, 113, 0.45)',
-line=dict(width=1.5, color='rgb(39, 174, 96)'),
-name='열차 2 실제 차체',
-hoverinfo='skip'
-))
-fig.add_trace(go.Scattermap(
-lat=info_lats, lon=info_lons,
-mode='markers',
-marker=dict(size=10, color='#EF553B'),
-text=info_texts,
-hoverinfo='text',
-name='충돌 지점 상세'
-))
+
 fig.update_layout(
 map=dict(
 style="open-street-map",
