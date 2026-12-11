@@ -1,30 +1,33 @@
 from bisect import bisect_right
 import json
 from pathlib import Path
+import webbrowser
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from pyproj import Transformer
 
-from landxml import Horizontal
-
 # 수학 계산용 Horizontal 클래스 임포트 (XML 파싱 기능은 미사용)
+from landxml import Horizontal
 
 # ---------------------------------------------------------
 # 0. 기준 경로 설정 및 상대 경로 해석 (.resolve())
 # ---------------------------------------------------------
-WORLD_FILE_DIRECTORY = Path(r'C:/Users/KDB/Downloads/Seoul-SeoulStation-400/') #월드맵 경로
+WORLD_FILE_DIRECTORY = Path(r'C:/Users/KDB/Downloads/Seoul-SeoulStation-400/')  # 월드맵 경로
 ALIGNMENT_DIRECTORY = (WORLD_FILE_DIRECTORY / 'routes').resolve()
-SERVICE_FILE = (WORLD_FILE_DIRECTORY /  'timetable.json').resolve()
+SERVICE_FILE = (WORLD_FILE_DIRECTORY / 'timetable.json').resolve()
 NETWORK_FILE = (WORLD_FILE_DIRECTORY / 'network.json').resolve()
-COLLISION_PATH = Path('c:/temp/') #충돌로그파일 경로
-COLLISION_CSV = (COLLISION_PATH / 'collision_data.csv').resolve() # collision_data.csv 경로에 맞게 조정하세요
+
+COLLISION_PATH = Path(r'c:/temp/')  # 충돌 로그 파일 경로
+COLLISION_CSV = (COLLISION_PATH / 'collision_data.csv').resolve()
+OUTPUT_HTML = (COLLISION_PATH / 'seoul_station_400_integrated_map.html').resolve()  # 저장될 HTML 경로
 
 print(f"[경로 확인] 월드 폴더: {WORLD_FILE_DIRECTORY}")
 print(f"[경로 확인] 선형 폴더: {ALIGNMENT_DIRECTORY}")
-print(f"[경로 확인] 충돌 로그 파일: {COLLISION_CSV}")
+print(f"[경로 확인] 충돌 로그: {COLLISION_CSV}")
 print(f"[경로 확인] 시간표 파일: {SERVICE_FILE}")
-print(f"[경로 확인] 네트워크 파일: {NETWORK_FILE}\n")
+print(f"[경로 확인] 네트워크 파일: {NETWORK_FILE}")
+print(f"[경로 확인] 결과 저장: {OUTPUT_HTML}\n")
 
 # .alignment 파일을 .json으로 자동 일괄 리네이밍
 renamed_count = 0
@@ -141,7 +144,8 @@ def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
 # ---------------------------------------------------------
 fig = go.Figure()
 
-# (A) 전 노선 선형 중심선 그리기
+# (A) 전 노선 선형 중심선 그리기 (단일 트레이스로 병합하여 HTML 파일 용량 및 렌더링 속도 최적화)
+track_lats, track_lons = [], []
 for track_id, spans in tracks_registry.items():
     pts = []
     for sp in spans:
@@ -151,15 +155,16 @@ for track_id, spans in tracks_registry.items():
             pts.append(sp.evaluate(s))
     easts, norths = zip(*pts)
     t_lons, t_lats = transformer.transform(easts, norths)
+    track_lats.extend(list(t_lats) + [None])
+    track_lons.extend(list(t_lons) + [None])
 
-    fig.add_trace(go.Scattermap(
-        lat=t_lats, lon=t_lons,
-        mode='lines',
-        line=dict(width=1.8, color='#444444'),
-        name=f"선형: {track_id}",
-        legendgroup="tracks",
-        showlegend=False
-    ))
+fig.add_trace(go.Scattermap(
+    lat=track_lats, lon=track_lons,
+    mode='lines',
+    line=dict(width=1.8, color='#444444'),
+    name=f'전체 궤도 선형 ({len(tracks_registry)}개)',
+    hoverinfo='skip'
+))
 
 # (B) network.json 분기기 접점 및 역사 승강장 레이어 추가
 if NETWORK_FILE.exists():
@@ -265,16 +270,15 @@ for _, row in target_df.iterrows():
 fig.add_trace(go.Scattermap(
     lat=t1_lats, lon=t1_lons,
     mode='lines', fill='toself',
-    fillcolor='rgba(0, 114, 189, 0.45)',
-    line=dict(width=1.5, color='rgb(0, 114, 189)'),
-    name='열차 1 실제 차체',
-    hoverinfo='skip'
+fillcolor='rgba(0, 114, 189, 0.45)',
+line=dict(width=1.5, color='rgb(0, 114, 189)'),
+name='열차 1 실제 차체',
+hoverinfo='skip'
 ))
-
 fig.add_trace(go.Scattermap(
-    lat=t2_lats, lon=t2_lons,
-    mode='lines', fill='toself',
-    fillcolor='rgba(46, 204, 113, 0.45)',
+lat=t2_lats, lon=t2_lons,
+mode='lines', fill='toself',
+fillcolor='rgba(46, 204, 113, 0.45)',
 line=dict(width=1.5, color='rgb(39, 174, 96)'),
 name='열차 2 실제 차체',
 hoverinfo='skip'
@@ -298,6 +302,9 @@ zoom=14
 ),
 title=f'통합 철도망({len(tracks_registry)}개 선형 · 분기기 · 승강장) 및 실제 열차 차체 충돌 분석 지도',
 margin=dict(r=0, t=40, l=0, b=0),
-height=880
+height=900
 )
+fig.write_html(str(OUTPUT_HTML), include_plotlyjs='cdn')
+print(f"\n[저장 완료] 지도 파일이 성공적으로 저장되었습니다: {OUTPUT_HTML}")
+
 fig.show()
