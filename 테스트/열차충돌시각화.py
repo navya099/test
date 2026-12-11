@@ -11,14 +11,25 @@ from landxml import Horizontal
 # 수학 계산용 Horizontal 클래스 임포트 (XML 파싱 기능은 미사용)
 
 # ---------------------------------------------------------
-# 0. .alignment 파일을 .json으로 자동 일괄 리네이밍
+# 0. 기준 경로 설정 및 상대 경로 해석 (.resolve())
 # ---------------------------------------------------------
-json_dir = Path(r'C:\Temp\railway_survey_alignment')  # 선형 파일들이 모여있는 폴더 경로로 수정하세요
+WORLD_FILE_DIRECTORY = Path(r'C:/Users/KDB/Downloads/Seoul-SeoulStation-400/') #월드맵 경로
+ALIGNMENT_DIRECTORY = (WORLD_FILE_DIRECTORY / 'routes').resolve()
+SERVICE_FILE = (WORLD_FILE_DIRECTORY /  'timetable.json').resolve()
+NETWORK_FILE = (WORLD_FILE_DIRECTORY / 'network.json').resolve()
+COLLISION_PATH = Path('c:/temp/') #충돌로그파일 경로
+COLLISION_CSV = (COLLISION_PATH / 'collision_data.csv').resolve() # collision_data.csv 경로에 맞게 조정하세요
 
+print(f"[경로 확인] 월드 폴더: {WORLD_FILE_DIRECTORY}")
+print(f"[경로 확인] 선형 폴더: {ALIGNMENT_DIRECTORY}")
+print(f"[경로 확인] 충돌 로그 파일: {COLLISION_CSV}")
+print(f"[경로 확인] 시간표 파일: {SERVICE_FILE}")
+print(f"[경로 확인] 네트워크 파일: {NETWORK_FILE}\n")
+
+# .alignment 파일을 .json으로 자동 일괄 리네이밍
 renamed_count = 0
-for align_path in sorted(json_dir.rglob('*.alignment')):
+for align_path in sorted(ALIGNMENT_DIRECTORY.rglob('*.alignment')):
     target_json = align_path.with_suffix('.json')
-    # 동일 이름의 .json이 이미 있으면 덮어쓰기 (replace 사용)
     align_path.replace(target_json)
     renamed_count += 1
 
@@ -26,11 +37,11 @@ if renamed_count > 0:
     print(f"[자동 변환] .alignment 파일 {renamed_count}개를 .json으로 리네이밍했습니다.")
 
 # ---------------------------------------------------------
-# 1. 개별 선형 JSON 폴더 일괄 자동 로드 (파일명 = 선로 ID)
+# 1. 개별 선형 JSON 일괄 자동 로드 (파일명 = 선로 ID)
 # ---------------------------------------------------------
 tracks_registry = {}
 
-for json_path in sorted(json_dir.rglob('*.json')):
+for json_path in sorted(ALIGNMENT_DIRECTORY.rglob('*.json')):
     try:
         with open(json_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -44,28 +55,55 @@ for json_path in sorted(json_dir.rglob('*.json')):
                     tuple(item['first']), tuple(item['last']), shape
                 ))
             tracks_registry[json_path.stem] = horiz_spans
-            print(f"[로드 완료] {json_path.stem} (구간 {len(horiz_spans)}개)")
     except Exception as e:
         print(f"[건너뜀] {json_path.name} -> {e}")
 
-print(f"\n총 {len(tracks_registry)}개 선형 자동 매칭 완료!\n")
-
-# 좌표계 변환기: 한국 중부원점(EPSG:5186) -> 위경도(EPSG:4326)
-transformer = Transformer.from_crs("EPSG:5186", "EPSG:4326", always_xy=True)
-
+print(f"[로드 완료] 총 {len(tracks_registry)}개 선형 데이터 로드 완료!")
 
 # ---------------------------------------------------------
-# 2. 열차 편성별 제원 및 2D 차체 폴리곤 생성 함수
+# 2. timetable.json 로드 및 열차별 실제 제원/운행 정보 매핑
 # ---------------------------------------------------------
+TRAIN_INFO_MAP = {}
+if SERVICE_FILE.exists():
+    with open(SERVICE_FILE, 'r', encoding='utf-8') as f:
+        service_data = json.load(f)
+
+    for svc in service_data.get('services', []):
+        t_num = str(svc['train_number']).upper()
+        TRAIN_INFO_MAP[t_num] = {
+            'train_type': svc.get('train_type', '').lower(),
+            'origin_name': svc.get('origin_name', ''),
+            'destination_name': svc.get('destination_name', ''),
+            'departure_kst': svc.get('departure_kst', ''),
+        }
+    print(f"[로드 완료] timetable.json 열차 {len(TRAIN_INFO_MAP)}편 정보 로드 완료!")
+
+
 def get_train_specs(train_id):
-    """열차 번호에 따른 실제 편성 길이(m)와 차체 폭(m) 반환"""
+    """timetable.json의 실제 train_type을 조회하여 정확한 전장(m)과 전폭(m) 및 설명 반환"""
     tid = str(train_id).upper()
+    info = TRAIN_INFO_MAP.get(tid)
+
+    if info:
+        t_type = info['train_type']
+        desc = f"{info['origin_name']}→{info['destination_name']} ({info['departure_kst']}발, {t_type})"
+        if t_type == 'ktx':
+            return 388.0, 2.97, desc
+        elif t_type == 'emu':
+            return 200.0, 2.95, desc
+        elif t_type == 'mugunghwa':
+            return 210.0, 2.90, desc
+
+    # timetable.json에 없는 경우 Fallback
     if tid.startswith('KTX'):
-        return 388.0, 2.97  # KTX-1 20량 1편성 (길이 388m, 폭 2.97m)
-    elif tid.startswith('K7'):
-        return 200.0, 2.95  # KTX-산천 / 이음 급 10량 편성 (약 200m)
-    else:
-        return 210.0, 2.90  # 일반열차(ITX/무궁화 등) 편성 (약 210m)
+        return 388.0, 2.97, "KTX 편성(추정)"
+    return 200.0, 2.95, "전동/일반 편성(추정)"
+
+
+# ---------------------------------------------------------
+# 3. 좌표 변환기 및 2D 차체 폴리곤 생성 함수
+# ---------------------------------------------------------
+transformer = Transformer.from_crs("EPSG:5186", "EPSG:4326", always_xy=True)
 
 
 def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
@@ -79,14 +117,12 @@ def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
     right_e, right_n = [], []
 
     for s in stas:
-        idx = bisect_right(ends, s)
-        if idx >= len(spans):
-            idx = len(spans) - 1
+        idx = min(bisect_right(ends, s), len(spans) - 1)
         span = spans[idx]
 
         e, n = span.evaluate(s)
         te, tn = span.tangent(s)
-        ne, nn = -tn, te  # 진행 방향 좌/우 법선 벡터
+        ne, nn = -tn, te
 
         left_e.append(e + ne * half_w)
         left_n.append(n + nn * half_w)
@@ -101,24 +137,11 @@ def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
 
 
 # ---------------------------------------------------------
-# 3. 충돌 데이터 로드 및 매칭 검증
-# ---------------------------------------------------------
-df = pd.read_csv('c:/temp/collision_data.csv')
-
-unmatched = set(df['선로 ID'].unique()) - set(tracks_registry.keys())
-if unmatched:
-    print(f"[참고] 폴더에 없는 선로 ID: {unmatched}")
-
-target_df = df[df['선로 ID'].isin(tracks_registry.keys())].copy()
-# 동일 선로·열차쌍·위치 기준 대표 패턴 추출 (전체 요일 표시 원할 시 주석 처리)
-target_df = target_df.drop_duplicates(subset=['선로 ID', '열차 1', '열차 2', '최대 겹침 중심 측점 (m)'])
-
-# ---------------------------------------------------------
-# 4. Plotly 지도 시각화 (선형 중심선 + 실제 차체 폴리곤 + 상세 핀)
+# 4. Plotly 지도 시각화 (선형 + 분기기 + 승강장 + 열차 차체)
 # ---------------------------------------------------------
 fig = go.Figure()
 
-# (A) 로드된 모든 선형 중심선 그리기
+# (A) 전 노선 선형 중심선 그리기
 for track_id, spans in tracks_registry.items():
     pts = []
     for sp in spans:
@@ -132,11 +155,76 @@ for track_id, spans in tracks_registry.items():
     fig.add_trace(go.Scattermap(
         lat=t_lats, lon=t_lons,
         mode='lines',
-        line=dict(width=2, color='#333333'),
-        name=f"선형: {track_id}"
+        line=dict(width=1.8, color='#444444'),
+        name=f"선형: {track_id}",
+        legendgroup="tracks",
+        showlegend=False
     ))
 
-# (B) 충돌 시점 열차 1, 열차 2 실제 차체 폴리곤 및 중심점 계산
+# (B) network.json 분기기 접점 및 역사 승강장 레이어 추가
+if NETWORK_FILE.exists():
+    with open(NETWORK_FILE, 'r', encoding='utf-8') as f:
+        net_data = json.load(f)
+
+    # 분기기(connections) 접점
+    conn_lats, conn_lons, conn_texts = [], [], []
+    for conn_id, info in net_data.get('connections', {}).items():
+        if conn_id.endswith('_reverse') or '_reverse_' in conn_id:
+            continue
+        r_from = info['from']['route']
+        s_from = float(info['from']['station_m'])
+        if r_from in tracks_registry:
+            spans = tracks_registry[r_from]
+            idx = min(bisect_right([s.end for s in spans], s_from), len(spans) - 1)
+            e, n = spans[idx].evaluate(s_from)
+            lon, lat = transformer.transform(e, n)
+            conn_lats.append(lat)
+            conn_lons.append(lon)
+            conn_texts.append(
+                f"<b>[분기기: {conn_id}]</b><br>"
+                f"From: {r_from} ({s_from:.2f}m)<br>"
+                f"To: {info['to']['route']} ({info['to']['station_m']:.2f}m)"
+            )
+
+    fig.add_trace(go.Scattermap(
+        lat=conn_lats, lon=conn_lons,
+        mode='markers',
+        marker=dict(size=6, color='#F39C12', opacity=0.85),
+        text=conn_texts,
+        hoverinfo='text',
+        name='분기기/연결 접점'
+    ))
+
+    # 승강장(platform) 구간
+    plat_lats, plat_lons = [], []
+    for st_id, st_info in net_data.get('stations', {}).items():
+        for rt in st_info.get('routes', []):
+            plat = rt.get('platform')
+            if plat and plat['route'] in tracks_registry:
+                spans = tracks_registry[plat['route']]
+                stas = np.linspace(float(plat['start_m']), float(plat['end_m']), 10)
+                for s in stas:
+                    idx = min(bisect_right([sp.end for sp in spans], s), len(spans) - 1)
+                    e, n = spans[idx].evaluate(s)
+                    lon, lat = transformer.transform(e, n)
+                    plat_lats.append(lat)
+                    plat_lons.append(lon)
+                plat_lats.append(None)
+                plat_lons.append(None)
+
+    fig.add_trace(go.Scattermap(
+        lat=plat_lats, lon=plat_lons,
+        mode='lines',
+        line=dict(width=6, color='#9B59B6'),
+        name='역사 승강장 구간'
+    ))
+    print(f"[로드 완료] network.json 분기기 {len(conn_lats)}개 및 승강장 레이어 적용 완료!")
+
+# (C) 충돌 시점 열차 1, 열차 2 실제 2D 차체 폴리곤 및 상세 핀
+df = pd.read_csv(COLLISION_CSV)
+target_df = df[df['선로 ID'].isin(tracks_registry.keys())].copy()
+target_df = target_df.drop_duplicates(subset=['선로 ID', '열차 1', '열차 2', '최대 겹침 중심 측점 (m)'])
+
 t1_lats, t1_lons = [], []
 t2_lats, t2_lons = [], []
 info_lats, info_lons, info_texts = [], [], []
@@ -147,8 +235,8 @@ for _, row in target_df.iterrows():
     c_sta = float(row['최대 겹침 중심 측점 (m)'])
     overlap = float(row['최대 겹침 (m)'])
 
-    len1, wid1 = get_train_specs(row['열차 1'])
-    len2, wid2 = get_train_specs(row['열차 2'])
+    len1, wid1, desc1 = get_train_specs(row['열차 1'])
+    len2, wid2, desc2 = get_train_specs(row['열차 2'])
 
     t1_center = c_sta - (len1 / 2.0) + (overlap / 2.0)
     t2_center = c_sta + (len2 / 2.0) - (overlap / 2.0)
@@ -168,14 +256,12 @@ for _, row in target_df.iterrows():
     info_lons.append(clon)
     info_texts.append(
         f"<b>[{row['선로']}] ({tid})</b><br>"
-        f"시각: {row['시작 (KST)']} ~ {row['마지막 감지 (KST)']}<br>"
-        f"열차 1 (파랑): {row['열차 1']} ({len1}m)<br>"
-        f"열차 2 (초록): {row['열차 2']} ({len2}m)<br>"
-        f"겹침 길이: <b>{overlap}m</b> (중심 측점: {c_sta}m)<br>"
-        f"이전 맵 감지: {row['이전 맵에서도 감지']}"
+        f"발생 시각: {row['시작 (KST)']} ~ {row['마지막 감지 (KST)']}<br>"
+        f"<b>열차 1 (파랑):</b> {row['열차 1']} [{desc1}, {len1}m]<br>"
+        f"<b>열차 2 (초록):</b> {row['열차 2']} [{desc2}, {len2}m]<br>"
+        f"실제 겹침: <b>{overlap}m</b> (중심 측점: {c_sta}m)"
     )
 
-# 열차 1 차체 (파란색 반투명)
 fig.add_trace(go.Scattermap(
     lat=t1_lats, lon=t1_lons,
     mode='lines', fill='toself',
@@ -185,40 +271,33 @@ fig.add_trace(go.Scattermap(
     hoverinfo='skip'
 ))
 
-# 열차 2 차체 (초록색 반투명)
 fig.add_trace(go.Scattermap(
     lat=t2_lats, lon=t2_lons,
     mode='lines', fill='toself',
     fillcolor='rgba(46, 204, 113, 0.45)',
-    line=dict(width=1.5, color='rgb(39, 174, 96)'),
-    name='열차 2 실제 차체',
-    hoverinfo='skip'
+line=dict(width=1.5, color='rgb(39, 174, 96)'),
+name='열차 2 실제 차체',
+hoverinfo='skip'
 ))
-
-# 충돌 중심점 마커
 fig.add_trace(go.Scattermap(
-    lat=info_lats, lon=info_lons,
-    mode='markers',
-    marker=dict(size=10, color='#EF553B'),
-    text=info_texts,
-    hoverinfo='text',
-    name='충돌 지점 상세'
+lat=info_lats, lon=info_lons,
+mode='markers',
+marker=dict(size=10, color='#EF553B'),
+text=info_texts,
+hoverinfo='text',
+name='충돌 지점 상세'
 ))
-
 fig.update_layout(
-    map=dict(
-        style="open-street-map",
-        center=dict(
-            lat=np.mean(info_lats) if info_lats else 37.45,
-            lon=np.mean(info_lons) if info_lons else 126.88
-        ),
-        zoom=14
-    ),
-    title=f'전 노선 선형({len(tracks_registry)}개) 및 실제 열차 차체 충돌 지도',
-    margin=dict(r=0, t=40, l=0, b=0),
-    height=850
+map=dict(
+style="open-street-map",
+center=dict(
+lat=np.mean(info_lats) if info_lats else 37.51,
+lon=np.mean(info_lons) if info_lons else 126.94
+),
+zoom=14
+),
+title=f'통합 철도망({len(tracks_registry)}개 선형 · 분기기 · 승강장) 및 실제 열차 차체 충돌 분석 지도',
+margin=dict(r=0, t=40, l=0, b=0),
+height=880
 )
-
 fig.show()
-# 단독 HTML 저장 시 아래 주석 해제
-# fig.write_html("full_network_train_collision_map.html", include_plotlyjs='cdn')
