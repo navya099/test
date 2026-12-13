@@ -16,6 +16,7 @@ func _start_server() -> void:
 		quit(1)
 		return
 
+	print("[LOG] 1/3 메인 씬 및 맵 데이터 로드 중...")
 	var scene := load("res://main.tscn") as PackedScene
 	_sim = scene.instantiate()
 	root.add_child(_sim)
@@ -30,10 +31,13 @@ func _start_server() -> void:
 	_monday = posmod(-_sim._clock_weekday, 7) * float(DAY)
 	_sim._legacy_origin = _monday - DAY
 
-	# 파이썬에게 준비 완료 신호 전송
+	print("[LOG] 2/3 선로 및 역 정보 추출 중...")
+	var meta := _extract_map_metadata()
+	print("[META]" + JSON.stringify(meta))
+
+	print("[LOG] 3/3 서버 대기 루프 시작")
 	print("[READY]")
 
-	# 표준 입력(stdin) 대기 루프
 	while true:
 		var line := OS.read_string_from_stdin().strip_edges()
 		if line == "" or line == "EXIT":
@@ -46,21 +50,54 @@ func _start_server() -> void:
 
 		var weekday: int = req.get("weekday", 1)
 		var kst: String = req.get("kst", "08:00:00")
-		var filter_track: String = req.get("track_id", "")
+		var filter_train: String = req.get("train", "").strip_edges().to_upper()
+		var filter_track: String = req.get("track_id", "").strip_edges()
 		var min_m: float = req.get("min_m", -INF) if req.get("min_m") != null else -INF
 		var max_m: float = req.get("max_m", INF) if req.get("max_m") != null else INF
 
 		var target_now := (weekday - 1) * DAY + Schedule.clock_seconds(kst)
 		_sync_simulation_to(target_now)
-		var trains := _collect_trains(target_now, filter_track, min_m, max_m)
+		var trains := _collect_trains(target_now, filter_train, filter_track, min_m, max_m)
 		trains.sort_custom(func(a, b): return a.low_m < b.low_m)
 
-		# 결과 전송 (버퍼 밀림 방지를 위해 한 줄로 출력)
 		print("[RES]" + JSON.stringify(trains))
 
 	quit()
 
-func _collect_trains(now: float, filter_track: String, min_m: float, max_m: float) -> Array[Dictionary]:
+func _extract_map_metadata() -> Dictionary:
+	var tracks := []
+	for r in _sim.world.routes:
+		tracks.append({"id": str(r.get("id", "")), "name": str(r.get("name", ""))})
+
+	var stations := {}
+	# world.stations가 있으면 즉시 수집 (가장 빠름)
+	if "stations" in _sim.world and typeof(_sim.world.stations) == TYPE_ARRAY:
+		for st in _sim.world.stations:
+			var s_name := str(st.get("name", "")).strip_edges()
+			if s_name == "":
+				continue
+			var r_idx: int = st.get("route_index", -1)
+			var pos: float = float(st.get("station", st.get("position", 0.0)))
+			var t_id := str(_sim.world.routes[r_idx].id) if r_idx >= 0 and r_idx < _sim.world.routes.size() else ""
+			if not stations.has(s_name):
+				stations[s_name] = []
+			stations[s_name].append({"track_id": t_id, "pos_m": snapped(pos, 0.1)})
+
+	# world.stations가 비어있을 때만 템플릿에서 역명만 빠르게 수집
+	if stations.is_empty():
+		for slot in range(_sim._templates.size()):
+			var service: SurveyService = _sim._templates[slot]
+			if service == null or not ("stops" in service):
+				continue
+			for stop in service.stops:
+				var s_name := str(stop.get("name", stop.get("station_name", ""))).strip_edges()
+				if s_name != "" and not stations.has(s_name):
+					stations[s_name] = []
+
+	return {"tracks": tracks, "stations": stations}
+
+
+func _collect_trains(now: float, filter_train: String, filter_track: String, min_m: float, max_m: float) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for slot in range(_sim._templates.size()):
 		var service: SurveyService = _sim._templates[slot]
@@ -80,14 +117,16 @@ func _collect_trains(now: float, filter_track: String, min_m: float, max_m: floa
 				break
 			if due + duration > now:
 				var train_no: String = _sim._scheduled_train_number(slot, departure)
-				service.advance(now - due)
-				_append_if_match(service, legs, train_no, filter_track, min_m, max_m, result)
+				if filter_train == "" or train_no.to_upper() == filter_train:
+					service.advance(now - due)
+					_append_if_match(service, legs, train_no, filter_track, min_m, max_m, result)
 			departure += 1
 
 	for slot: int in _sim._managed:
 		for departure: int in _sim._trips[slot]:
 			var trip: SurveyService = _sim._trips[slot][departure]
-			_append_if_match(trip, trip.route.legs(), trip.train_number, filter_track, min_m, max_m, result)
+			if filter_train == "" or trip.train_number.to_upper() == filter_train:
+				_append_if_match(trip, trip.route.legs(), trip.train_number, filter_track, min_m, max_m, result)
 
 	return result
 
@@ -129,9 +168,14 @@ func _append_if_match(trip: SurveyService, legs: Array[SurveyTrainPath.Leg], num
 
 func _sync_simulation_to(target_now: float) -> void:
 	var target := _monday + target_now
-	# 이전 조회 시각이 현재 목표 시각보다 미래라면 시뮬레이터 상태를 초기 리빌드
-	if _sim._service_time > target or _sim._service_time == 0.0:
-		_sim._rebuild_traffic(target)
+	# 최대 2시간(7200초) 전까지만 관제 상태를 워밍업하여 일요일(7요일) 조회 시 수백만 번 루프 방지
+	var warmup_start := maxf(_monday, target - 7200.0)
+
+	if _sim._service_time > target or _sim._service_time < warmup_start:
+		_sim._rebuild_traffic(warmup_start)
+		if _sim._service_time < warmup_start:
+			_sim._service_time = warmup_start
+
 	var next_due := _next_managed_departure()
 	var ctc_step := 0.5
 	while _sim._service_time < target:
@@ -144,6 +188,7 @@ func _sync_simulation_to(target_now: float) -> void:
 				_sim._advance_station_trips(slot)
 			_sim._spawn_station_trips()
 			next_due = _next_managed_departure()
+
 
 func _fallback_leg(slot: int, service: SurveyService) -> Array[SurveyTrainPath.Leg]:
 	var leg := SurveyTrainPath.Leg.new()
