@@ -1,11 +1,13 @@
+import csv
 import json
+import os
 import re
 import subprocess
+import tempfile
 
 GODOT_EXE = r"F:\program\Godot_v4.7.2-stable_win64_console.exe"
 PROJECT_DIR = r"F:\DOCUMENT\GitHub\railwaysurvey"  # project.godot이 있는 실제 폴더 경로로 수정
 MAP_PATH = r"F:\DOCUMENT\RAILWAY_SURVEY_MAP\Seoul-KTX217-Gyeongui-Departure-CTC.railmap"  # 실제 .railmap 경로로 수정
-
 
 class GodotTrainQueryClient:
 
@@ -159,6 +161,85 @@ def filter_by_station_auto(
   matched_trains.sort(key=lambda x: (x["track_id"], x["low_m"]))
   return matched_trains, matched_station_names
 
+MIN_OVERLAP_M = 0.01
+
+
+def detect_overlaps(trains: list, min_overlap_m: float = MIN_OVERLAP_M) -> list:
+  """
+    선로(track_id)별로 열차 점유 구간 [low_m, high_m]의 겹침(충돌)을 탐지합니다.
+    """
+  by_track = {}
+  for tr in trains:
+    tid = tr.get("track_id", "")
+    by_track.setdefault(tid, []).append(tr)
+
+  overlaps = []
+  for tid, items in by_track.items():
+    ordered = sorted(items, key=lambda x: (x["low_m"], x["high_m"], x["train"]))
+    for i in range(len(ordered)):
+      a = ordered[i]
+      for j in range(i + 1, len(ordered)):
+        b = ordered[j]
+        # ordered[j]["low_m"] >= ordered[i]["low_m"] 이므로 더 이상 겹칠 수 없으면 조기 종료
+        if b["low_m"] >= a["high_m"]:
+          break
+        ov_start = max(a["low_m"], b["low_m"])
+        ov_end = min(a["high_m"], b["high_m"])
+        ov_len = ov_end - ov_start
+        if ov_len > min_overlap_m:
+          overlaps.append({
+              "track_id": tid,
+              "overlap_m": round(ov_len, 2),
+              "position_m": round((ov_start + ov_end) * 0.5, 2),
+              "low_m": round(ov_start, 2),
+              "high_m": round(ov_end, 2),
+              "train_a": a["train"],
+              "type_a": a["type"],
+              "speed_a": a["speed_kmh"],
+              "status_a": a["status"],
+              "train_b": b["train"],
+              "type_b": b["type"],
+              "speed_b": b["speed_kmh"],
+              "status_b": b["status"],
+          })
+
+  overlaps.sort(key=lambda x: (x["track_id"], x["position_m"], -x["overlap_m"]))
+  return overlaps
+
+
+def print_overlap_report(
+    overlaps: list,
+    weekday: int,
+    kst: str,
+    track_id: str = "",
+    min_m: float = None,
+    max_m: float = None,
+):
+  scope = f"선로 [{track_id}]" if track_id else "전체 선로"
+  if min_m is not None and max_m is not None:
+    scope += f" [{min_m:.0f}m ~ {max_m:.0f}m]"
+
+  print(
+      f"▶ {scope} 충돌/점유 겹침 점검 ({weekday}요일 {kst}) - 총"
+      f" {len(overlaps)}건:"
+  )
+  if not overlaps:
+    print("  - 점유 겹침(충돌)이 감지되지 않았습니다.")
+    return
+
+  for idx, ov in enumerate(overlaps, start=1):
+    print(
+        f"  [{idx}] 선로: {ov['track_id']} | 위치: {ov['position_m']:7.1f}m"
+        f" ({ov['low_m']:.1f}m~{ov['high_m']:.1f}m) | 겹침: {ov['overlap_m']:.2f}m"
+    )
+    print(
+        f"       - {ov['train_a']} ({ov['type_a']}, {ov['speed_a']:.1f}km/h,"
+        f" {ov['status_a']})"
+    )
+    print(
+        f"       - {ov['train_b']} ({ov['type_b']}, {ov['speed_b']:.1f}km/h,"
+        f" {ov['status_b']})"
+    )
 
 def print_help():
   print("=" * 72)
@@ -170,7 +251,8 @@ def print_help():
   print("  5. 선로 구간 조회         : 1 11:34 r:landxml_2 0 5000")
   print("  6. 등록된 역/선로 목록    : stations / tracks")
   print("  7. 다이어조회            : 1 d:KTX020")
-  print("  8. 도움말 / 종료          : help / q")
+  print("  8. 시간대 충돌 조회(선로별 가능) : 1 11:34 check or 1 11:34 check r:landxml_2")
+  print("  0. 도움말 / 종료          : help / q")
   print("=" * 72)
 
 
@@ -245,13 +327,16 @@ if __name__ == "__main__":
       train_no = ""
       track_id = ""
       station_name = ""
+      check_overlap = False
       min_m = None
       max_m = None
       nums = []
 
       for token in parts[2:]:
         lower_tok = token.lower()
-        if lower_tok.startswith("t:"):
+        if lower_tok in ("c", "check", "overlap", "overlaps"):
+            check_overlap = True
+        elif lower_tok.startswith("t:"):
           train_no = token[2:]
         elif lower_tok.startswith("r:"):
           track_id = token[2:]
@@ -274,6 +359,18 @@ if __name__ == "__main__":
           min_m=min_m,
           max_m=max_m,
       )
+
+      if check_overlap:
+          overlaps = detect_overlaps(results)
+          print_overlap_report(
+              overlaps,
+              weekday=weekday,
+              kst=kst,
+              track_id=track_id,
+              min_m=min_m,
+              max_m=max_m,
+          )
+          continue
 
       # 1) 역 기준 조회 결과 (s:역이름)
       if station_name:
