@@ -83,6 +83,17 @@ class GodotTrainQueryClient:
       self.proc.stdin.flush()
       self.proc.wait()
 
+  def get_diagram(self, weekday: int, train: str):
+      payload = {"mode": "diagram", "weekday": weekday, "train": train}
+      self.proc.stdin.write(json.dumps(payload) + "\n")
+      self.proc.stdin.flush()
+
+      while True:
+        line = self.proc.stdout.readline()
+        if not line:
+          raise RuntimeError("Godot 프로세스가 예기치 않게 종료되었습니다.")
+        if line.startswith("[RES]"):
+          return json.loads(line[5:])
 
 def format_headway(gap_m: float, speed_kmh: float) -> str:
   if gap_m <= 0:
@@ -158,7 +169,8 @@ def print_help():
   print("  4. 선로 조회 (+간격 계산) : 1 11:34 r:landxml_2")
   print("  5. 선로 구간 조회         : 1 11:34 r:landxml_2 0 5000")
   print("  6. 등록된 역/선로 목록    : stations / tracks")
-  print("  7. 도움말 / 종료          : help / q")
+  print("  7. 다이어조회            : 1 d:KTX020")
+  print("  8. 도움말 / 종료          : help / q")
   print("=" * 72)
 
 
@@ -168,6 +180,7 @@ if __name__ == "__main__":
 
   try:
     while True:
+      print_help()
       user_input = input("\n명령어 입력 > ").strip()
       if not user_input:
         continue
@@ -189,6 +202,35 @@ if __name__ == "__main__":
         continue
 
       parts = user_input.split()
+      # 다이어 조회 명령 (예: 1 d:KTX020)
+      if len(parts) >= 2 and parts[1].lower().startswith("d:"):
+          weekday = int(parts[0])
+          target_train = parts[1][2:]
+          diag = client.get_diagram(weekday=weekday, train=target_train)
+
+          if not diag or not diag.get("stops"):
+              print(
+                  f"▶ [{target_train}] 열차의 {weekday}요일 운행 다이어를 찾을"
+                  " 수 없습니다."
+              )
+          else:
+              print(
+                  f"▶ 열차 [{diag['train']}] ({diag['type']}) {weekday}요일"
+                  " 운행 다이어:"
+              )
+              print(
+                  f"  {'정차역':16s} | {'도착 시각':10s} | {'출발 시각':10s} |"
+                  f" {'정차시간'}"
+              )
+              print("  " + "-" * 54)
+              for st in diag["stops"]:
+                  dwell = f"{st['dwell_s']}초" if st["dwell_s"] > 0 else "통과/시발"
+                  print(
+                      f"  {st['station']:16s} | {st['arrival']:10s} |"
+                      f" {st['departure']:10s} | {dwell}"
+                  )
+          continue
+
       if len(parts) < 2:
         print("⚠ 형식 오류: 최소 '요일 시간'을 입력해야 합니다. (예: 1 11:34)")
         continue
