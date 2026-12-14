@@ -4,10 +4,47 @@ import os
 import re
 import subprocess
 import tempfile
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 GODOT_EXE = r"F:\program\Godot_v4.7.2-stable_win64_console.exe"
 PROJECT_DIR = r"F:\DOCUMENT\GitHub\railwaysurvey"  # project.godot이 있는 실제 폴더 경로로 수정
 MAP_PATH = r"F:\DOCUMENT\RAILWAY_SURVEY_MAP\Seoul-KTX217-Gyeongui-Departure-CTC.railmap"  # 실제 .railmap 경로로 수정
+
+WEEKDAY_NAMES = {1: "월", 2: "화", 3: "수", 4: "목", 5: "금", 6: "토", 7: "일"}
+
+
+def parse_weekday_token(token: str, now_dt: datetime) -> tuple[int, str]:
+  """
+    반환: (weekday 1~7, 표시용 날짜/요일 문자열)
+    지원: 1~7, now, 26-12-15 / 2026-12-15 / 26.12.15 / 261215 / 20261215
+    """
+  low = token.strip().lower()
+  if low == "now":
+    wd = now_dt.isoweekday()
+    return wd, f"오늘({now_dt.strftime('%Y-%m-%d')} {WEEKDAY_NAMES[wd]})"
+
+  if low in {"1", "2", "3", "4", "5", "6", "7"}:
+    wd = int(low)
+    return wd, f"{WEEKDAY_NAMES[wd]}요일({wd})"
+
+  normalized = low.replace(".", "-").replace("/", "-")
+  for fmt in ("%y-%m-%d", "%Y-%m-%d", "%y%m%d", "%Y%m%d"):
+    try:
+      dt = datetime.strptime(normalized, fmt)
+      wd = dt.isoweekday()
+      return wd, f"{dt.strftime('%Y-%m-%d')} {WEEKDAY_NAMES[wd]}"
+    except ValueError:
+      continue
+
+  raise ValueError(f"지원하지 않는 날짜/요일 형식입니다: {token}")
+
+
+def parse_kst_token(token: str, now_dt: datetime) -> str:
+  """지원: HH:MM, HH:MM:SS, now"""
+  if token.strip().lower() == "now":
+    return now_dt.strftime("%H:%M")
+  return token.strip()
 
 class GodotTrainQueryClient:
 
@@ -258,7 +295,6 @@ def print_help():
 
 if __name__ == "__main__":
   client = GodotTrainQueryClient()
-  print_help()
 
   try:
     while True:
@@ -270,7 +306,6 @@ if __name__ == "__main__":
       if cmd_lower == "q":
         break
       if cmd_lower == "help":
-        print_help()
         continue
       if cmd_lower == "stations":
         names = sorted(client.stations.keys())
@@ -284,45 +319,47 @@ if __name__ == "__main__":
         continue
 
       parts = user_input.split()
-      # 다이어 조회 명령 (예: 1 d:KTX020)
-      if len(parts) >= 2 and parts[1].lower().startswith("d:"):
-          weekday = int(parts[0])
-          target_train = parts[1][2:]
-          diag = client.get_diagram(weekday=weekday, train=target_train)
-
-          if not diag or not diag.get("stops"):
-              print(
-                  f"▶ [{target_train}] 열차의 {weekday}요일 운행 다이어를 찾을"
-                  " 수 없습니다."
-              )
-          else:
-              print(
-                  f"▶ 열차 [{diag['train']}] ({diag['type']}) {weekday}요일"
-                  " 운행 다이어:"
-              )
-              print(
-                  f"  {'정차역':16s} | {'도착 시각':10s} | {'출발 시각':10s} |"
-                  f" {'정차시간'}"
-              )
-              print("  " + "-" * 54)
-              for st in diag["stops"]:
-                  dwell = f"{st['dwell_s']}초" if st["dwell_s"] > 0 else "통과/시발"
-                  print(
-                      f"  {st['station']:16s} | {st['arrival']:10s} |"
-                      f" {st['departure']:10s} | {dwell}"
-                  )
-          continue
-
       if len(parts) < 2:
-        print("⚠ 형식 오류: 최소 '요일 시간'을 입력해야 합니다. (예: 1 11:34)")
+        print(
+            "⚠ 형식 오류: '요일/날짜 시각(또는 now)' 또는 '요일/날짜 d:열차번호'를 입력하세요."
+        )
         continue
 
+      now_dt = datetime.now(ZoneInfo("Asia/Seoul"))
       try:
-        weekday = int(parts[0])
-        kst = parts[1]
-      except ValueError:
-        print("⚠ 형식 오류: 첫 번째 인자는 요일 숫자(1~7)여야 합니다.")
+        weekday, date_label = parse_weekday_token(parts[0], now_dt)
+      except ValueError as e:
+        print(f"⚠ {e}")
         continue
+
+      # 7) 다이어 조회 명령 (예: 1 d:KTX020, 26-12-15 d:KTX020, now d:KTX020)
+      if parts[1].lower().startswith("d:"):
+        target_train = parts[1][2:]
+        diag = client.get_diagram(weekday=weekday, train=target_train)
+
+        if not diag or not diag.get("stops"):
+          print(
+              f"▶ [{target_train}] 열차의 {date_label} (weekday={weekday}) 운행"
+              " 다이어를 찾을 수 없습니다."
+          )
+        else:
+          print(
+              f"▶ 열차 [{diag['train']}] ({diag['type']}) {date_label}"
+              f" (weekday={weekday}) 운행 다이어:"
+          )
+          print(
+              f"  {'정차역':16s} | {'도착 시각':10s} | {'출발 시각':10s} | {'정차시간'}"
+          )
+          print("  " + "-" * 54)
+          for st in diag["stops"]:
+            dwell = f"{st['dwell_s']}초" if st["dwell_s"] > 0 else "통과/시발"
+            print(
+                f"  {st['station']:16s} | {st['arrival']:10s} |"
+                f" {st['departure']:10s} | {dwell}"
+            )
+        continue
+
+      kst = parse_kst_token(parts[1], now_dt)
 
       train_no = ""
       track_id = ""
@@ -335,7 +372,7 @@ if __name__ == "__main__":
       for token in parts[2:]:
         lower_tok = token.lower()
         if lower_tok in ("c", "check", "overlap", "overlaps"):
-            check_overlap = True
+          check_overlap = True
         elif lower_tok.startswith("t:"):
           train_no = token[2:]
         elif lower_tok.startswith("r:"):
@@ -361,25 +398,24 @@ if __name__ == "__main__":
       )
 
       if check_overlap:
-          overlaps = detect_overlaps(results)
-          print_overlap_report(
-              overlaps,
-              weekday=weekday,
-              kst=kst,
-              track_id=track_id,
-              min_m=min_m,
-              max_m=max_m,
-          )
-          continue
+        overlaps = detect_overlaps(results)
+        print_overlap_report(
+            overlaps,
+            weekday=weekday,
+            kst=kst,
+            track_id=track_id,
+            min_m=min_m,
+            max_m=max_m,
+        )
+        continue
 
-      # 1) 역 기준 조회 결과 (s:역이름)
       if station_name:
         st_trains, matched_names = filter_by_station_auto(
             results, client.stations, station_name
         )
         name_info = f" (매칭 역명: {', '.join(matched_names)})" if matched_names else ""
         print(
-            f"▶ [{station_name}] 역 현황{name_info} ({weekday}요일 {kst}) - 총"
+            f"▶ [{station_name}] 역 현황{name_info} ({date_label} {kst}) - 총"
             f" {len(st_trains)}대:"
         )
         if not st_trains:
@@ -391,18 +427,17 @@ if __name__ == "__main__":
               f" {tr['speed_kmh']:5.1f}km/h | {tr['status']}"
           )
 
-      # 2) 특정 열차 조회 결과 (t:열차번호)
       elif train_no:
         if not results:
           print(
-              f"▶ 열차 [{train_no}]는 {weekday}요일 {kst} 시점에 운행 중이지"
+              f"▶ 열차 [{train_no}]는 {date_label} {kst} 시점에 운행 중이지"
               " 않습니다."
           )
         else:
           first = results[0]
           print(
               f"▶ 열차 [{first['train']}] ({first['type']}) 상세 정보"
-              f" ({weekday}요일 {kst}):"
+              f" ({date_label} {kst}):"
           )
           print(
               f"  - 속도: {first['speed_kmh']} km/h | 상태: {first['status']}"
@@ -413,13 +448,12 @@ if __name__ == "__main__":
                 f" {seg['high_m']:.1f}m)"
             )
 
-      # 3) 특정 선로 조회 결과 (r:선로ID)
       elif track_id:
         range_str = (
             f" [{min_m:.0f}m ~ {max_m:.0f}m]" if min_m is not None else ""
         )
         print(
-            f"▶ 선로 [{track_id}]{range_str} 현황 ({weekday}요일 {kst}) - 총"
+            f"▶ 선로 [{track_id}]{range_str} 현황 ({date_label} {kst}) - 총"
             f" {len(results)}대:"
         )
         if not results:
@@ -440,9 +474,10 @@ if __name__ == "__main__":
                   f" 약 {format_headway(gap_m, ref_speed)}"
               )
 
-      # 4) 전체 조회 결과
       else:
-        print(f"▶ 전체 노선 운행 현황 ({weekday}요일 {kst}) - 총 {len(results)}대:")
+        print(
+            f"▶ 전체 노선 운행 현황 ({date_label} {kst}) - 총 {len(results)}대:"
+        )
         for tr in results[:15]:
           print(
               f"  - {tr['train']:8s} | {tr['track_id']:28s} |"
