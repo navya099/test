@@ -1,5 +1,7 @@
 from bisect import bisect_right
 from pathlib import Path
+from html import escape
+import json
 import numpy as np
 import plotly.graph_objects as go
 from pyproj import Transformer
@@ -72,52 +74,63 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <title>{title}</title>
-  <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+  <title>{escape(title)}</title>
+  <script src="http://127.0.0.1:{port}/plotly.js"></script>
   <style>
     html, body, #map-container {{
       margin: 0; padding: 0; width: 100%; height: 100%; background: #111;
+    }}
+    #live-status {{
+      position: fixed; bottom: 12px; left: 12px; z-index: 1000;
+      background: #222; color: #fff; padding: 6px 10px;
+      font: 13px sans-serif; border-radius: 4px;
     }}
   </style>
 </head>
 <body>
   <div id="map-container"></div>
+  <div id="live-status" role="status">서버 연결 중…</div>
   <script>
-    const STATE_URL = "http://127.0.0.1:{port}/state.json";
+    const STATE_URL = location.protocol === "file:"
+      ? "http://127.0.0.1:{port}/state.json" : "/state.json";
     let currentVersion = -1;
     let initialized = false;
+    const container = document.getElementById("map-container");
+    const status = document.getElementById("live-status");
 
     async function pollState() {{
       try {{
-        const res = await fetch(STATE_URL, {{ cache: "no-store" }});
-        if (!res.ok) return;
+        const res = await fetch(STATE_URL + "?since=" + currentVersion, {{ cache: "no-store" }});
+        if (res.status === 204) return;
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const payload = await res.json();
         if (payload.version === currentVersion) return;
+        if (typeof Plotly === "undefined") throw new Error("Plotly 로드 실패");
 
-        currentVersion = payload.version;
-        const container = document.getElementById("map-container");
-
+        const nextLayout = Object.assign({{}}, payload.layout || {{}});
+        nextLayout.uirevision = "live-map";
         if (!initialized) {{
-          await Plotly.newPlot(container, payload.data, payload.layout, {{ responsive: true }});
+          await Plotly.newPlot(container, payload.data, nextLayout, {{ responsive: true }});
           initialized = true;
         }} else {{
-          const nextLayout = Object.assign({{}}, payload.layout || {{}});
-          if (container._fullLayout && container._fullLayout.map) {{
-            const prevMap = container._fullLayout.map;
-            nextLayout.map = Object.assign({{}}, nextLayout.map || {{}}, {{
-              center: prevMap.center,
-              zoom: prevMap.zoom,
-              bearing: prevMap.bearing,
-              pitch: prevMap.pitch
-            }});
-          }}
           await Plotly.react(container, payload.data, nextLayout, {{ responsive: true }});
         }}
-      }} catch (err) {{}}
+        // A failed render must be retried with the same version.
+        currentVersion = payload.version;
+        status.textContent = "갱신 #" + currentVersion + " · " +
+          new Date().toLocaleTimeString("ko-KR");
+        status.style.color = "#9fe8a8";
+      }} catch (err) {{
+        console.error("Live map update failed", err);
+        status.textContent = "갱신 오류 (재시도 중): " + err.message;
+        status.style.color = "#ff9b9b";
+      }} finally {{
+        // Do not overlap fetches or asynchronous Plotly renders.
+        setTimeout(pollState, 500);
+      }}
     }}
 
     pollState();
-    setInterval(pollState, 500);
   </script>
 </body>
 </html>
@@ -270,13 +283,17 @@ def render_live_query_map(
   )
 
   port = hub.ensure_server()
-  hub.update_fig_dict(fig.to_plotly_json())
+  # Plotly's encoder normalizes NumPy values and non-finite coordinates.
+  hub.update_fig_dict(json.loads(fig.to_json()))
 
+  page = build_live_html(port=port)
+  hub.set_html(page)
   out_file = Path(output_html).resolve()
   out_file.parent.mkdir(parents=True, exist_ok=True)
-  out_file.write_text(build_live_html(port=port, title=title_text), encoding="utf-8")
+  if not out_file.exists() or out_file.read_text(encoding="utf-8") != page:
+    out_file.write_text(page, encoding="utf-8")
 
   if open_browser:
-    hub.open_once(out_file.as_uri())
+    hub.open_once(f"http://127.0.0.1:{port}/")
 
   return out_file
