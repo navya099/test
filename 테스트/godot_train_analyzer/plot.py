@@ -70,6 +70,7 @@ def build_train_polygon_latlon(spans, center_sta, length_m, width_m):
 
 
 def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
+  motion_js = Path(__file__).with_name("live_motion.js").read_text(encoding="utf-8")
   return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -93,60 +94,8 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
   <script>
     const STATE_URL = location.protocol === "file:"
       ? "http://127.0.0.1:{port}/state.json" : "/state.json";
-    let currentVersion = -1;
-    let staticRevision = -1;
-    let initialized = false;
-    const container = document.getElementById("map-container");
-    const status = document.getElementById("live-status");
-
-    async function pollState() {{
-      try {{
-        const res = await fetch(STATE_URL + "?since=" + currentVersion + "&static_revision=" + staticRevision, {{ cache: "no-store" }});
-        if (res.status === 204) return;
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const payload = await res.json();
-        if (payload.version === currentVersion) return;
-        if (typeof Plotly === "undefined") throw new Error("Plotly 로드 실패");
-
-        if (!initialized || payload.full) {{
-          const nextLayout = Object.assign({{}}, payload.layout || {{}});
-          nextLayout.uirevision = "live-map";
-          nextLayout.map = Object.assign({{}}, nextLayout.map || {{}}, {{
-            uirevision: "live-map"
-          }});
-          await Plotly.newPlot(container, payload.data, nextLayout, {{ responsive: true }});
-          initialized = true;
-        }} else {{
-          // Trace 0 is the static railway alignment. Traces 1–3 are
-          // train bodies, train markers and overlap markers respectively.
-          // Never reapply server map.center/zoom/bearing/pitch after initialization.
-          const dynamicIndices = [1, 2, 3];
-          const dynamicTraces = payload.data;
-          await Plotly.update(container, {{
-            lat: dynamicTraces.map(trace => trace.lat || []),
-            lon: dynamicTraces.map(trace => trace.lon || []),
-            text: dynamicTraces.map(trace => trace.text || [])
-          }}, {{
-            "title.text": payload.layout?.title?.text || ""
-          }}, dynamicIndices);
-        }}
-        // A failed render must be retried with the same version.
-        staticRevision = payload.static_revision;
-        currentVersion = payload.version;
-        status.textContent = "갱신 #" + currentVersion + " · " +
-          new Date().toLocaleTimeString("ko-KR");
-        status.style.color = "#9fe8a8";
-      }} catch (err) {{
-        console.error("Live map update failed", err);
-        status.textContent = "갱신 오류 (재시도 중): " + err.message;
-        status.style.color = "#ff9b9b";
-      }} finally {{
-        // Do not overlap fetches or asynchronous Plotly renders.
-        setTimeout(pollState, 500);
-      }}
-    }}
-
-    pollState();
+    {motion_js}
+    startLiveMotion(STATE_URL);
   </script>
 </body>
 </html>
@@ -194,6 +143,7 @@ def render_live_query_map(
     title_suffix: str = "",
     output_html: Path = Path(r"c:/temp/godott_live_query_map.html"),
     open_browser: bool = True,
+    motion: dict | None = None,
 ) -> Path:
   tracks_registry = assets.get("tracks_registry", {})
   train_info_map = assets.get("train_info_map", {})
@@ -207,6 +157,7 @@ def render_live_query_map(
 
   poly_lats, poly_lons = [], []
   pin_lats, pin_lons, pin_texts = [], [], []
+  motion_parts = []
 
   for tr in trains:
     tid = tr.get("track_id", "")
@@ -220,13 +171,18 @@ def render_live_query_map(
     seg_len = high_m - low_m
     draw_len = seg_len if seg_len > 1.0 else spec_len
 
+    body_start = len(poly_lats)
+    body_count = 0
+    pin_index = -1
     lat_p, lon_p = build_train_polygon_latlon(spans, center_sta, draw_len, wid_m)
     if lat_p and lon_p:
+      body_count = len(lat_p)
       poly_lats.extend(lat_p + [None])
       poly_lons.extend(lon_p + [None])
 
     plat, plon = sta_to_latlon(tracks_registry, tid, center_sta)
     if plat is not None and plon is not None:
+      pin_index = len(pin_lats)
       pin_lats.append(plat)
       pin_lons.append(plon)
       pin_texts.append(
@@ -236,6 +192,15 @@ def render_live_query_map(
           f"속도: <b>{float(tr.get('speed_kmh', 0.0)):.1f} km/h</b> | 상태:"
           f" {tr.get('status', '')}"
       )
+
+    if motion is not None:
+      motion_parts.append({
+          "key": json.dumps([str(tr.get("train", "")), tid], ensure_ascii=False),
+          "center_m": center_sta,
+          "body_start": body_start,
+          "body_count": body_count,
+          "pin_index": pin_index,
+      })
 
   fig.add_trace(
       go.Scattermap(
@@ -308,7 +273,8 @@ def render_live_query_map(
 
   port = hub.ensure_server()
   # Plotly's encoder normalizes NumPy values and non-finite coordinates.
-  hub.update_fig_dict(json.loads(fig.to_json()), static_trace=cached[1])
+  motion_payload = {**motion, "parts": motion_parts} if motion is not None else None
+  hub.update_fig_dict(json.loads(fig.to_json()), static_trace=cached[1], motion=motion_payload)
 
   page = build_live_html(port=port)
   hub.set_html(page)
