@@ -92,7 +92,12 @@ def run_realtime_loop(
     while True:
       now_dt = current_kst_now()
       weekday, date_label = parse_weekday_token(q["weekday_tok"], now_dt)
-      kst = parse_kst_token(q["kst_tok"], now_dt)
+      # Realtime snapshots must advance at second resolution; preserve explicit times.
+      kst = (
+          now_dt.strftime("%H:%M:%S")
+          if q["kst_tok"].strip().lower() == "now"
+          else parse_kst_token(q["kst_tok"], now_dt)
+      )
 
       results = client.query(
           weekday=weekday,
