@@ -3,6 +3,8 @@ import json
 import subprocess
 import threading
 import webbrowser
+from urllib.parse import urlsplit, parse_qs
+from plotly.offline import get_plotlyjs
 
 
 class GodotTrainQueryClient:
@@ -120,6 +122,7 @@ class LiveMapHub:
     self.server = None
     self.port = None
     self.browser_opened = False
+    self.plotly_js = None
 
   def update_fig_dict(self, fig_dict: dict):
     with self.lock:
@@ -153,7 +156,8 @@ class LiveMapHub:
       class Handler(BaseHTTPRequestHandler):
 
         def do_GET(self):
-          path = self.path.split("?", 1)[0]
+          request = urlsplit(self.path)
+          path = request.path
           if path in ("/", "/index.html"):
             body = hub.get_html().encode("utf-8")
             self.send_response(200)
@@ -163,10 +167,24 @@ class LiveMapHub:
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+          elif path == "/plotly.js":
+            body = hub.plotly_js
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript; charset=utf-8")
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
           elif path == "/state.json":
-            body = json.dumps(hub.get_payload(), ensure_ascii=False).encode(
-                "utf-8"
-            )
+            payload = hub.get_payload()
+            since = parse_qs(request.query).get("since", [""])[0]
+            if since == str(payload["version"]) or payload["version"] == 0:
+              self.send_response(204)
+              self.send_header("Cache-Control", "no-store")
+              self.send_header("Access-Control-Allow-Origin", "*")
+              self.end_headers()
+              return
+            body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Access-Control-Allow-Origin", "*")
@@ -181,6 +199,7 @@ class LiveMapHub:
         def log_message(self, format, *args):
           return
 
+      self.plotly_js = get_plotlyjs().encode("utf-8")
       httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
       self.port = httpd.server_address[1]
       self.server = httpd
@@ -195,8 +214,10 @@ class LiveMapHub:
 
   def shutdown(self):
     with self.lock:
-      if self.server is not None:
-        self.server.shutdown()
-        self.server.server_close()
-        self.server = None
-        self.port = None
+      server = self.server
+      self.server = None
+      self.port = None
+      self.browser_opened = False
+    if server is not None:
+      server.shutdown()
+      server.server_close()
