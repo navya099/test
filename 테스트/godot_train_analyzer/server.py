@@ -32,7 +32,13 @@ class GodotTrainQueryClient:
     while True:
       line = self.proc.stdout.readline()
       if not line:
-        raise RuntimeError(f"Godot 시작 실패:\n{self.proc.stderr.read()}")
+        rc = self.proc.poll()
+        out_rest = self.proc.stdout.read()
+        err_rest = self.proc.stderr.read()
+        raise RuntimeError(
+            f"Godot 시작 실패 (returncode={rc})\n"
+            f"[STDOUT]\n{out_rest}\n[STDERR]\n{err_rest}"
+        )
       if line.startswith("[LOG]"):
         print(" ", line.strip())
       elif line.startswith("[META]"):
@@ -51,6 +57,10 @@ class GodotTrainQueryClient:
       min_m: float = None,
       max_m: float = None,
   ) -> list[dict]:
+    if self.proc.poll() is not None:
+      raise RuntimeError(
+          f"Godot 프로세스가 이미 종료되었습니다 (code={self.proc.returncode})."
+      )
     payload = {
         "weekday": weekday,
         "kst": kst,
@@ -59,31 +69,44 @@ class GodotTrainQueryClient:
         "min_m": min_m,
         "max_m": max_m,
     }
-    self.proc.stdin.write(json.dumps(payload) + "\n")
+    self.proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
     self.proc.stdin.flush()
     while True:
       line = self.proc.stdout.readline()
       if not line:
-        raise RuntimeError("Godot 프로세스가 예기치 않게 종료되었습니다.")
+        err_rest = self.proc.stderr.read()
+        raise RuntimeError(
+            f"Godot 프로세스가 예기치 않게 종료되었습니다.\n{err_rest}"
+        )
       if line.startswith("[RES]"):
         return json.loads(line[5:])
 
   def get_diagram(self, weekday: int, train: str) -> dict:
+    if self.proc.poll() is not None:
+      raise RuntimeError(
+          f"Godot 프로세스가 이미 종료되었습니다 (code={self.proc.returncode})."
+      )
     payload = {"mode": "diagram", "weekday": weekday, "train": train}
-    self.proc.stdin.write(json.dumps(payload) + "\n")
+    self.proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
     self.proc.stdin.flush()
     while True:
       line = self.proc.stdout.readline()
       if not line:
-        raise RuntimeError("Godot 프로세스가 예기치 않게 종료되었습니다.")
+        err_rest = self.proc.stderr.read()
+        raise RuntimeError(
+            f"Godot 프로세스가 예기치 않게 종료되었습니다.\n{err_rest}"
+        )
       if line.startswith("[RES]"):
         return json.loads(line[5:])
 
   def close(self):
     if self.proc and self.proc.poll() is None:
-      self.proc.stdin.write("EXIT\n")
-      self.proc.stdin.flush()
-      self.proc.wait()
+      try:
+        self.proc.stdin.write("EXIT\n")
+        self.proc.stdin.flush()
+        self.proc.wait(timeout=3)
+      except Exception:
+        self.proc.kill()
 
 
 class LiveMapHub:
@@ -93,6 +116,7 @@ class LiveMapHub:
     self.version = 0
     self.traces = []
     self.layout = {}
+    self.html = ""
     self.server = None
     self.port = None
     self.browser_opened = False
@@ -111,21 +135,41 @@ class LiveMapHub:
           "layout": self.layout,
       }
 
+  def set_html(self, html_str: str):
+    with self.lock:
+      self.html = html_str
+
+  def get_html(self) -> str:
+    with self.lock:
+      return self.html
+
   def ensure_server(self) -> int:
     with self.lock:
       if self.server is not None:
         return self.port
+
       hub = self
 
       class Handler(BaseHTTPRequestHandler):
 
         def do_GET(self):
-          if self.path.split("?", 1)[0] == "/state.json":
+          path = self.path.split("?", 1)[0]
+          if path in ("/", "/index.html"):
+            body = hub.get_html().encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+          elif path == "/state.json":
             body = json.dumps(hub.get_payload(), ensure_ascii=False).encode(
                 "utf-8"
             )
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
