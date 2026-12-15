@@ -94,20 +94,21 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
     const STATE_URL = location.protocol === "file:"
       ? "http://127.0.0.1:{port}/state.json" : "/state.json";
     let currentVersion = -1;
+    let staticRevision = -1;
     let initialized = false;
     const container = document.getElementById("map-container");
     const status = document.getElementById("live-status");
 
     async function pollState() {{
       try {{
-        const res = await fetch(STATE_URL + "?since=" + currentVersion, {{ cache: "no-store" }});
+        const res = await fetch(STATE_URL + "?since=" + currentVersion + "&static_revision=" + staticRevision, {{ cache: "no-store" }});
         if (res.status === 204) return;
         if (!res.ok) throw new Error("HTTP " + res.status);
         const payload = await res.json();
         if (payload.version === currentVersion) return;
         if (typeof Plotly === "undefined") throw new Error("Plotly 로드 실패");
 
-        if (!initialized) {{
+        if (!initialized || payload.full) {{
           const nextLayout = Object.assign({{}}, payload.layout || {{}});
           nextLayout.uirevision = "live-map";
           nextLayout.map = Object.assign({{}}, nextLayout.map || {{}}, {{
@@ -120,7 +121,7 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
           // train bodies, train markers and overlap markers respectively.
           // Never reapply server map.center/zoom/bearing/pitch after initialization.
           const dynamicIndices = [1, 2, 3];
-          const dynamicTraces = dynamicIndices.map(index => payload.data[index]);
+          const dynamicTraces = payload.data;
           await Plotly.update(container, {{
             lat: dynamicTraces.map(trace => trace.lat || []),
             lon: dynamicTraces.map(trace => trace.lon || []),
@@ -130,6 +131,7 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
           }}, dynamicIndices);
         }}
         // A failed render must be retried with the same version.
+        staticRevision = payload.static_revision;
         currentVersion = payload.version;
         status.textContent = "갱신 #" + currentVersion + " · " +
           new Date().toLocaleTimeString("ko-KR");
@@ -151,19 +153,7 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
 """
 
 
-def render_live_query_map(
-    hub,
-    assets: dict,
-    trains: list[dict],
-    overlaps: list[dict] | None = None,
-    title_suffix: str = "",
-    output_html: Path = Path(r"c:/temp/godott_live_query_map.html"),
-    open_browser: bool = True,
-) -> Path:
-  tracks_registry = assets.get("tracks_registry", {})
-  train_info_map = assets.get("train_info_map", {})
-  fig = go.Figure()
-
+def build_static_track_trace(tracks_registry: dict) -> dict:
   track_lats, track_lons, track_hover = [], [], []
   for track_id, spans in tracks_registry.items():
     for sp in spans:
@@ -183,8 +173,7 @@ def render_live_query_map(
       track_lons.append(None)
       track_hover.append(None)
 
-  fig.add_trace(
-      go.Scattermap(
+  trace = go.Scattermap(
           lat=track_lats,
           lon=track_lons,
           mode="lines",
@@ -193,7 +182,28 @@ def render_live_query_map(
           hoverinfo="text",
           name="전체 궤도 선형",
       )
-  )
+  # Normalize once, not on every snapshot.
+  return json.loads(go.Figure(data=[trace]).to_json())["data"][0]
+
+
+def render_live_query_map(
+    hub,
+    assets: dict,
+    trains: list[dict],
+    overlaps: list[dict] | None = None,
+    title_suffix: str = "",
+    output_html: Path = Path(r"c:/temp/godott_live_query_map.html"),
+    open_browser: bool = True,
+) -> Path:
+  tracks_registry = assets.get("tracks_registry", {})
+  train_info_map = assets.get("train_info_map", {})
+  fig = go.Figure()
+
+  # Assets are loaded once per CLI session and treated as immutable.
+  cached = assets.get("_live_static_trace")
+  if cached is None or cached[0] is not tracks_registry:
+    cached = (tracks_registry, build_static_track_trace(tracks_registry))
+    assets["_live_static_trace"] = cached
 
   poly_lats, poly_lons = [], []
   pin_lats, pin_lons, pin_texts = [], [], []
@@ -298,7 +308,7 @@ def render_live_query_map(
 
   port = hub.ensure_server()
   # Plotly's encoder normalizes NumPy values and non-finite coordinates.
-  hub.update_fig_dict(json.loads(fig.to_json()))
+  hub.update_fig_dict(json.loads(fig.to_json()), static_trace=cached[1])
 
   page = build_live_html(port=port)
   hub.set_html(page)
