@@ -116,6 +116,8 @@ class LiveMapHub:
   def __init__(self):
     self.lock = threading.Lock()
     self.version = 0
+    self.static_revision = 0
+    self.static_trace = None
     self.traces = []
     self.layout = {}
     self.html = ""
@@ -124,18 +126,30 @@ class LiveMapHub:
     self.browser_opened = False
     self.plotly_js = None
 
-  def update_fig_dict(self, fig_dict: dict):
+  def update_fig_dict(self, fig_dict: dict, *, static_trace=None):
+    # The producer supplies a cached, immutable static trace and three
+    # dynamic traces. Keep the original full-figure call compatible.
+    data = fig_dict.get("data", [])
+    if static_trace is not None:
+      data = [static_trace, *data]
+    first = data[0] if data else None
     with self.lock:
+      if first is not self.static_trace:
+        self.static_revision += 1
+        self.static_trace = first
       self.version += 1
-      self.traces = fig_dict.get("data", [])
+      self.traces = data
       self.layout = fig_dict.get("layout", {})
 
-  def get_payload(self) -> dict:
+  def get_payload(self, static_revision=None) -> dict:
     with self.lock:
+      full = str(self.static_revision) != static_revision
       return {
           "version": self.version,
-          "data": self.traces,
-          "layout": self.layout,
+          "static_revision": self.static_revision,
+          "full": full,
+          "data": self.traces if full else self.traces[1:],
+          "layout": self.layout if full else {"title": self.layout.get("title", {})},
       }
 
   def set_html(self, html_str: str):
@@ -176,8 +190,9 @@ class LiveMapHub:
             self.end_headers()
             self.wfile.write(body)
           elif path == "/state.json":
-            payload = hub.get_payload()
-            since = parse_qs(request.query).get("since", [""])[0]
+            params = parse_qs(request.query)
+            payload = hub.get_payload(params.get("static_revision", [None])[0])
+            since = params.get("since", [""])[0]
             if since == str(payload["version"]) or payload["version"] == 0:
               self.send_response(204)
               self.send_header("Cache-Control", "no-store")
