@@ -90,6 +90,7 @@ def run_realtime_loop(
   first_tick = True
   try:
     while True:
+      tick_started = time.monotonic()
       now_dt = current_kst_now()
       weekday, date_label = parse_weekday_token(q["weekday_tok"], now_dt)
       # Realtime snapshots must advance at second resolution; preserve explicit times.
@@ -99,6 +100,7 @@ def run_realtime_loop(
           else parse_kst_token(q["kst_tok"], now_dt)
       )
 
+      query_started = time.monotonic()
       results = client.query(
           weekday=weekday,
           kst=kst,
@@ -107,6 +109,8 @@ def run_realtime_loop(
           min_m=q["min_m"],
           max_m=q["max_m"],
       )
+
+      query_elapsed = time.monotonic() - query_started
 
       overlaps = None
       st_trains = None
@@ -123,6 +127,7 @@ def run_realtime_loop(
       else:
         print(f"[{kst}] 전체 노선 - {len(results)}대")
 
+      map_started = time.monotonic()
       if q["open_map"]:
         map_trains = st_trains if st_trains is not None else results
         suffix = (
@@ -144,8 +149,12 @@ def run_realtime_loop(
         if first_tick:
           print(f"🗺 실시간 지도 출력: {out_path}")
 
+      elapsed = time.monotonic() - tick_started
+      map_elapsed = time.monotonic() - map_started
+      print(f"  [PERF] Godot={query_elapsed * 1000:.0f}ms | 지도={map_elapsed * 1000:.0f}ms | 처리={elapsed * 1000:.0f}ms")
       first_tick = False
-      time.sleep(interval_sec)
+      # Account for processing time; never run concurrent queries or catch-up bursts.
+      time.sleep(max(0.0, interval_sec - elapsed))
   except KeyboardInterrupt:
     print("\n▶ 실시간 지도 모드 중단 (Ctrl+C)")
     return True
