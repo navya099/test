@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 import time
+from uuid import uuid4
 
 from godot_train_analyzer.engine import detect_overlaps, filter_by_station_auto, format_headway
 from godot_train_analyzer.parser import (
@@ -71,7 +72,7 @@ def print_help():
   print("  6. 등록된 역/선로 목록    : stations / tracks")
   print("  7. 다이어조회            : 26-12-15 d:KTX020")
   print("  8. 시간대 충돌 조회        : 1 11:34 check [r:landxml_2] [map]")
-  print("  9. 실시간 지도 갱신(2초)  : realtime [s:서울|r:landxml_2|t:KTX020|check]")
+  print("  9. 실시간 지도 갱신(1초)  : realtime [s:서울|r:landxml_2|t:KTX020|check]")
   print("  0. 도움말 / 종료          : help / q")
   print("=" * 72)
 
@@ -83,11 +84,12 @@ def run_realtime_loop(
     q: dict,
     output_html: Path,
     open_browser: bool,
-    interval_sec: float = 2.0,
+    interval_sec: float = 1.0,
 ) -> bool:
   """실시간 루프를 실행합니다. 정상 중단 시 True, 전체 종료 시 False를 반환합니다."""
   print(f"▶ 실시간 지도 모드 시작 ({interval_sec:.0f}초 간격) — 중단하려면 Ctrl+C를 누르세요.")
   first_tick = True
+  motion_session = uuid4().hex
   try:
     while True:
       tick_started = time.monotonic()
@@ -100,6 +102,7 @@ def run_realtime_loop(
           else parse_kst_token(q["kst_tok"], now_dt)
       )
 
+      sample_s = (weekday - 1) * 86400 + sum(float(v) * scale for v, scale in zip(kst.split(":"), (3600, 60, 1)))
       query_started = time.monotonic()
       results = client.query(
           weekday=weekday,
@@ -145,6 +148,7 @@ def run_realtime_loop(
             title_suffix=suffix,
             output_html=output_html,
             open_browser=(open_browser and first_tick),
+            motion={"session": motion_session, "sample_s": sample_s, "interval_s": interval_sec},
         )
         if first_tick:
           print(f"🗺 실시간 지도 출력: {out_path}")
@@ -218,7 +222,7 @@ def main(argv: list[str] | None = None):
             q=q,
             output_html=output_html,
             open_browser=open_browser,
-            interval_sec=2.0,
+            interval_sec=1.0,
         )
         continue
 
