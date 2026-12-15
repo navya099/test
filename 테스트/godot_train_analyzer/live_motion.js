@@ -53,12 +53,53 @@ function animationDuration(from,to) {
   return Math.min(dt, to.motion.interval_s) * 1000;
 }
 
+// Plotly Scattermap redraws can contend with MapLibre pointer gestures.
+// Keep the input path independent of polling and give it exclusive use of the map.
+function createInteractionGate(cooldownMs = 350) {
+  const pointers = new Set();
+  let until = -Infinity;
+  let resume = false;
+  return {
+    down(id, now) { pointers.add(id); until = now + cooldownMs; resume = true; },
+    up(id, now) {
+      if (pointers.delete(id)) until = now + cooldownMs;
+    },
+    pulse(now) { until = now + cooldownMs; resume = true; },
+    reset(now) { pointers.clear(); until = now + cooldownMs; resume = true; },
+    blocked(now) { return pointers.size > 0 || now < until; },
+    consumeResume() { const value = resume; resume = false; return value; }
+  };
+}
+
 function startLiveMotion(stateUrl) {
   const container = document.getElementById("map-container");
   const status = document.getElementById("live-status");
   let receivedVersion = -1, staticRevision = -1, pending = null;
   let initialized = false, displayed = null, transition = null, lastDraw = -Infinity;
   let fetchingError = "";
+  const gate = createInteractionGate();
+  // 10 FPS is a conservative initial budget for full Plotly map trace updates.
+  const FRAME_MS = 100;
+  let pausedStatus = false;
+
+  container.addEventListener("pointerdown", e => gate.down(e.pointerId, performance.now()), {capture:true, passive:true});
+  for (const type of ["pointerup", "pointercancel"]) {
+    window.addEventListener(type, e => gate.up(e.pointerId, performance.now()), {capture:true, passive:true});
+  }
+  // Do not preventDefault or capture the pointer: Plotly owns the gesture.
+  for (const type of ["wheel", "dblclick", "keydown"]) {
+    container.addEventListener(type, () => gate.pulse(performance.now()), {capture:true, passive:true});
+  }
+  // Native touch gestures can cancel pointer events before the fingers lift.
+  const touchId = "native-touch";
+  container.addEventListener("touchstart", () => gate.down(touchId, performance.now()), {capture:true, passive:true});
+  for (const type of ["touchend", "touchcancel"]) {
+    window.addEventListener(type, e => {
+      if (e.touches.length === 0) gate.up(touchId, performance.now());
+    }, {capture:true, passive:true});
+  }
+  window.addEventListener("blur", () => gate.reset(performance.now()));
+
   async function poll() {
     try {
       const res = await fetch(stateUrl + "?since=" + receivedVersion + "&static_revision=" + staticRevision, {cache:"no-store"});
@@ -93,7 +134,28 @@ function startLiveMotion(stateUrl) {
   }
   async function frame(now) {
     try {
-      if (pending && (!initialized || now-lastDraw >= 1000/30)) {
+      // Polling continues during gestures, but no Plotly redraw may start.
+      if (gate.blocked(now)) {
+        if (!pausedStatus && !fetchingError) {
+          status.textContent = "지도 조작 중 · 화면 갱신 일시 중지";
+          status.style.color = "#ffd38a";
+          pausedStatus = true;
+        }
+        return;
+      }
+      const resumed = gate.consumeResume();
+      if (resumed) {
+        pausedStatus = false;
+        // Skip stale animation frames; catch up once with the newest snapshot.
+        if (transition) {
+          transition.duration = 0;
+          transition.titlePending = true;
+          lastDraw = -Infinity;
+        } else if (displayed && !pending) {
+          showStatus(displayed, false);
+        }
+      }
+      if (pending && (!initialized || resumed || now-lastDraw >= FRAME_MS)) {
         const snapshot = pending;
         pending = null;
         try {
@@ -109,7 +171,7 @@ function startLiveMotion(stateUrl) {
             showStatus(snapshot,false);
           } else {
             const target = {...snapshot,data:snapshot.full ? snapshot.data.slice(1) : snapshot.data};
-            const duration = animationDuration(displayed,target);
+            const duration = resumed ? 0 : animationDuration(displayed,target);
             transition = {from:displayed,to:target,start:now,duration,titlePending:true};
           }
         } catch(err) {
@@ -117,11 +179,20 @@ function startLiveMotion(stateUrl) {
           throw err;
         }
       }
-      if (transition && now-lastDraw >= 1000/30) {
+      if (transition && !gate.blocked(performance.now()) && (resumed || now-lastDraw >= FRAME_MS)) {
         const t = transition;
         const alpha = t.duration ? Math.max(0,Math.min(1,(now-t.start)/t.duration)) : 1;
         const data = interpolateTraces(t.from,t.to,alpha);
-        await update(data,t.titlePending ? t.to.layout?.title?.text || "" : undefined);
+        if (t.titlePending || alpha >= 1) {
+          await update(data,t.titlePending ? t.to.layout?.title?.text || "" : undefined);
+        } else {
+          // During interpolation only body and marker coordinates change.
+          // Avoid resending title, hover labels and collision markers per frame.
+          await Plotly.restyle(container, {
+            lat: [data[0].lat, data[1].lat],
+            lon: [data[0].lon, data[1].lon]
+          }, [1,2]);
+        }
         t.titlePending = false;
         displayed = {...t.to,data};
         lastDraw = performance.now();
