@@ -107,13 +107,27 @@ def build_live_html(port: int, title: str = "열차 조회 지도") -> str:
         if (payload.version === currentVersion) return;
         if (typeof Plotly === "undefined") throw new Error("Plotly 로드 실패");
 
-        const nextLayout = Object.assign({{}}, payload.layout || {{}});
-        nextLayout.uirevision = "live-map";
         if (!initialized) {{
+          const nextLayout = Object.assign({{}}, payload.layout || {{}});
+          nextLayout.uirevision = "live-map";
+          nextLayout.map = Object.assign({{}}, nextLayout.map || {{}}, {{
+            uirevision: "live-map"
+          }});
           await Plotly.newPlot(container, payload.data, nextLayout, {{ responsive: true }});
           initialized = true;
         }} else {{
-          await Plotly.react(container, payload.data, nextLayout, {{ responsive: true }});
+          // Trace 0 is the static railway alignment. Traces 1–3 are
+          // train bodies, train markers and overlap markers respectively.
+          // Never reapply server map.center/zoom/bearing/pitch after initialization.
+          const dynamicIndices = [1, 2, 3];
+          const dynamicTraces = dynamicIndices.map(index => payload.data[index]);
+          await Plotly.update(container, {{
+            lat: dynamicTraces.map(trace => trace.lat || []),
+            lon: dynamicTraces.map(trace => trace.lon || []),
+            text: dynamicTraces.map(trace => trace.text || [])
+          }}, {{
+            "title.text": payload.layout?.title?.text || ""
+          }}, dynamicIndices);
         }}
         // A failed render must be retried with the same version.
         currentVersion = payload.version;
