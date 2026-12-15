@@ -1,8 +1,15 @@
 import argparse
 from pathlib import Path
+import time
 
 from godot_train_analyzer.engine import detect_overlaps, filter_by_station_auto, format_headway
-from godot_train_analyzer.parser import current_kst_now, load_railmap_zip_assets, parse_query_tokens
+from godot_train_analyzer.parser import (
+    current_kst_now,
+    load_railmap_zip_assets,
+    parse_kst_token,
+    parse_query_tokens,
+    parse_weekday_token,
+)
 from godot_train_analyzer.plot import render_live_query_map
 from godot_train_analyzer.server import GodotTrainQueryClient, LiveMapHub
 
@@ -64,8 +71,79 @@ def print_help():
   print("  6. 등록된 역/선로 목록    : stations / tracks")
   print("  7. 다이어조회            : 26-12-15 d:KTX020")
   print("  8. 시간대 충돌 조회        : 1 11:34 check [r:landxml_2] [map]")
+  print("  9. 실시간 지도 갱신(2초)  : realtime [s:서울|r:landxml_2|t:KTX020|check]")
   print("  0. 도움말 / 종료          : help / q")
   print("=" * 72)
+
+
+def run_realtime_loop(
+    client: GodotTrainQueryClient,
+    hub: LiveMapHub,
+    assets: dict,
+    q: dict,
+    output_html: Path,
+    open_browser: bool,
+    interval_sec: float = 2.0,
+) -> bool:
+  """실시간 루프를 실행합니다. 정상 중단 시 True, 전체 종료 시 False를 반환합니다."""
+  print(f"▶ 실시간 지도 모드 시작 ({interval_sec:.0f}초 간격) — 중단하려면 Ctrl+C를 누르세요.")
+  first_tick = True
+  try:
+    while True:
+      now_dt = current_kst_now()
+      weekday, date_label = parse_weekday_token(q["weekday_tok"], now_dt)
+      kst = parse_kst_token(q["kst_tok"], now_dt)
+
+      results = client.query(
+          weekday=weekday,
+          kst=kst,
+          train=q["train"],
+          track_id=q["track_id"],
+          min_m=q["min_m"],
+          max_m=q["max_m"],
+      )
+
+      overlaps = None
+      st_trains = None
+      if q["check_overlap"]:
+        overlaps = detect_overlaps(results)
+        print(f"[{kst}] 충돌/점유 겹침 {len(overlaps)}건 ({date_label})")
+      elif q["station"]:
+        st_trains, matched = filter_by_station_auto(results, client.stations, q["station"])
+        print(f"[{kst}] 역 '{q['station']}' ({', '.join(matched)}) - {len(st_trains)}대")
+      elif q["train"]:
+        print(f"[{kst}] 열차 '{q['train']}' - {len(results)}건")
+      elif q["track_id"]:
+        print(f"[{kst}] 선로 '{q['track_id']}' - {len(results)}대")
+      else:
+        print(f"[{kst}] 전체 노선 - {len(results)}대")
+
+      if q["open_map"]:
+        map_trains = st_trains if st_trains is not None else results
+        suffix = (
+            f"{date_label} {kst} · 실시간({interval_sec:.0f}s)"
+            + (f" · s:{q['station']}" if q["station"] else "")
+            + (f" · r:{q['track_id']}" if q["track_id"] else "")
+            + (f" · t:{q['train']}" if q["train"] else "")
+            + (" · check" if q["check_overlap"] else "")
+        )
+        out_path = render_live_query_map(
+            hub=hub,
+            assets=assets,
+            trains=map_trains,
+            overlaps=overlaps,
+            title_suffix=suffix,
+            output_html=output_html,
+            open_browser=(open_browser and first_tick),
+        )
+        if first_tick:
+          print(f"🗺 실시간 지도 출력: {out_path}")
+
+      first_tick = False
+      time.sleep(interval_sec)
+  except KeyboardInterrupt:
+    print("\n▶ 실시간 지도 모드 중단 (Ctrl+C)")
+    return True
 
 
 def main(argv: list[str] | None = None):
@@ -87,7 +165,12 @@ def main(argv: list[str] | None = None):
   try:
     while True:
       print_help()
-      raw_cmd = input("\n명령어 입력 > ").strip()
+      try:
+        raw_cmd = input("\n명령어 입력 > ").strip()
+      except KeyboardInterrupt:
+        print("\n▶ 입력 중단 — 종료하려면 q를 입력하세요.")
+        continue
+
       if not raw_cmd:
         continue
       low_cmd = raw_cmd.lower()
@@ -109,6 +192,20 @@ def main(argv: list[str] | None = None):
         q = parse_query_tokens(raw_cmd.split(), current_kst_now())
       except ValueError as e:
         print(f"⚠ {e}")
+        continue
+
+      if q["mode"] == "realtime":
+        for unk in q["unknown_tokens"]:
+          print(f"⚠ 알 수 없는 옵션 무시됨: {unk}")
+        run_realtime_loop(
+            client=client,
+            hub=hub,
+            assets=assets,
+            q=q,
+            output_html=output_html,
+            open_browser=open_browser,
+            interval_sec=2.0,
+        )
         continue
 
       if q["mode"] == "diagram":

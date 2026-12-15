@@ -34,7 +34,80 @@ def parse_kst_token(token: str, now_dt: datetime) -> str:
   return token.strip()
 
 
+def _parse_realtime_from_tokens(
+    tokens: list[str], now_dt: datetime, default_weekday_tok: str = "now"
+) -> dict:
+  weekday_tok = default_weekday_tok
+  kst_tok = "now"
+  rest = list(tokens)
+
+  if (
+      len(rest) >= 2
+      and not rest[0].lower().startswith(("t:", "r:", "s:", "d:"))
+      and rest[0].lower()
+      not in ("map", "nomap", "c", "check", "overlap", "overlaps")
+  ):
+    try:
+      parse_weekday_token(rest[0], now_dt)
+      weekday_tok = rest[0]
+      kst_tok = rest[1]
+      rest = rest[2:]
+    except ValueError:
+      pass
+
+  parsed = {
+      "mode": "realtime",
+      "weekday_tok": weekday_tok,
+      "kst_tok": kst_tok,
+      "train": "",
+      "track_id": "",
+      "station": "",
+      "check_overlap": False,
+      "open_map": True,
+      "min_m": None,
+      "max_m": None,
+      "unknown_tokens": [],
+  }
+  nums = []
+  for tok in rest:
+    low = tok.lower()
+    if low == "map":
+      parsed["open_map"] = True
+    elif low == "nomap":
+      parsed["open_map"] = False
+    elif low in ("c", "check", "overlap", "overlaps"):
+      parsed["check_overlap"] = True
+    elif low.startswith("t:"):
+      parsed["train"] = tok[2:]
+    elif low.startswith("r:"):
+      parsed["track_id"] = tok[2:]
+    elif low.startswith("s:"):
+      parsed["station"] = tok[2:]
+    else:
+      try:
+        nums.append(float(tok))
+      except ValueError:
+        parsed["unknown_tokens"].append(tok)
+  if len(nums) >= 2:
+    parsed["min_m"], parsed["max_m"] = nums[0], nums[1]
+  return parsed
+
+
 def parse_query_tokens(tokens: list[str], now_dt: datetime) -> dict:
+  if not tokens:
+    raise ValueError("명령어를 입력하세요.")
+
+  first_low = tokens[0].strip().lower()
+  if first_low == "realtime":
+    return _parse_realtime_from_tokens(
+        tokens[1:], now_dt, default_weekday_tok="now"
+    )
+
+  if len(tokens) >= 2 and tokens[1].strip().lower() == "realtime":
+    return _parse_realtime_from_tokens(
+        tokens[2:], now_dt, default_weekday_tok=tokens[0].strip()
+    )
+
   if len(tokens) < 2:
     raise ValueError("최소 '요일/날짜 시각(또는 now)' 또는 '요일/날짜 d:열차번호'를 입력하세요.")
 
