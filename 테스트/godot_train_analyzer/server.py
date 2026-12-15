@@ -118,6 +118,7 @@ class LiveMapHub:
     self.version = 0
     self.static_revision = 0
     self.static_trace = None
+    self.motion = None
     self.traces = []
     self.layout = {}
     self.html = ""
@@ -126,7 +127,7 @@ class LiveMapHub:
     self.browser_opened = False
     self.plotly_js = None
 
-  def update_fig_dict(self, fig_dict: dict, *, static_trace=None):
+  def update_fig_dict(self, fig_dict: dict, *, static_trace=None, motion=None):
     # The producer supplies a cached, immutable static trace and three
     # dynamic traces. Keep the original full-figure call compatible.
     data = fig_dict.get("data", [])
@@ -140,6 +141,7 @@ class LiveMapHub:
       self.version += 1
       self.traces = data
       self.layout = fig_dict.get("layout", {})
+      self.motion = motion
 
   def get_payload(self, static_revision=None) -> dict:
     with self.lock:
@@ -148,6 +150,7 @@ class LiveMapHub:
           "version": self.version,
           "static_revision": self.static_revision,
           "full": full,
+          "motion": self.motion,
           "data": self.traces if full else self.traces[1:],
           "layout": self.layout if full else {"title": self.layout.get("title", {})},
       }
