@@ -3,7 +3,7 @@ import argparse,csv,json,re,zipfile
 from pathlib import Path
 from collections import Counter
 from decimal import Decimal
-from artifact_tool import Blob,SpreadsheetFile
+from openpyxl import load_workbook
 
 def norm(x): return str(x or '').strip().replace('\\','/').casefold()
 def write(p,rows):
@@ -11,8 +11,14 @@ def write(p,rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ['status']);w.writeheader();w.writerows(rows)
 def run(xlsx,archive,out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    s=SpreadsheetFile.import_xlsx(Blob.load(str(xlsx))).worksheets.get_item('freeobj')
-    rows=s.get_used_range().values
+    wb=load_workbook(xlsx, read_only=True, data_only=True)
+    try:
+        sheet=next((n for n in wb.sheetnames if n.strip().casefold()=='freeobj'), None)
+        if sheet is None:
+            raise ValueError('FREEOBJ sheet not found')
+        rows=list(wb[sheet].iter_rows(min_col=1,max_col=12,values_only=True))
+    finally:
+        wb.close()
     with zipfile.ZipFile(archive) as z: names=[n for n in z.namelist() if n.lower().endswith('.csv')]
     audit=[];excluded=[]; counts=Counter(str(r[0]) for r in rows[1:] if r[0] is not None)
     for i,r in enumerate(rows[1:],2):
