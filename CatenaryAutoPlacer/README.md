@@ -41,3 +41,7 @@ Y is vertical; dimensions are full vertex envelopes, including attachments and f
 Run `python beam_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o beam_results`.
 Run `python -m unittest discover -s tests -v` (39 tests).
 The X-normal face-edge sections are sampled at 0, 5, 10, 25, 50, 75, 90, 95, 100 percent of the X envelope. End envelope centers are descriptive candidates only, not support anchors. Nominal length, full X width, and verified support span are distinct; the latter and both connection anchors remain null. Whole-object bounds can include legs or attachments; no semantic segmentation or OpenBVE visual verification is claimed. Negative/positive X are local object coordinates, not route left/right. Existing modules are unchanged.
+
+## C03-4-5 — Bracket measurement
+Run `python bracket_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o bracket_results`.
+72 objects expected. X/Y sections: nine relative levels per axis. Reach is measured from local origin, not a mounting point. Envelope bias is not installation direction. All functional anchors and rotation remain null pending review. Run `python -m unittest discover -s tests -v` (46 tests). Prior geometry, pole and beam outputs were regenerated and compared byte-for-byte; see bracket_regression_report.json.

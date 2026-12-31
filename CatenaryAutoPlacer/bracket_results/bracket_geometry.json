@@ -1,0 +1,3170 @@
+[
+  {
+    "index": 570,
+    "filename": "토공-I",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/토공-I.csv",
+    "definition": ".freeobj(570) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-I.csv",
+    "status": "MEASURED",
+    "sha256": "1d7e9451a6ab2ddc98490cc4869d146a937294f4520f828da5774c03f9930694",
+    "bounds": {
+      "min_xyz": [
+        -3.161,
+        4.995,
+        -0.134
+      ],
+      "max_xyz": [
+        -0.125,
+        7.024,
+        0.134
+      ],
+      "extent_xyz": [
+        3.036,
+        2.029,
+        0.268
+      ],
+      "center_xyz": [
+        -1.643,
+        6.0095,
+        0.0
+      ]
+    },
+    "height_m": 2.029,
+    "width_m": 3.036,
+    "depth_m": 0.268,
+    "reach_negative": 3.161,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.643,
+    "reach_difference_m": -3.161,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 571,
+    "filename": "토공-O",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/토공-O.csv",
+    "definition": ".freeobj(571) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-O.csv",
+    "status": "MEASURED",
+    "sha256": "a4e7549b83751058448c902bc8a5ca61789768e8d38f0c10e82291fa5e019926",
+    "bounds": {
+      "min_xyz": [
+        -3.151,
+        5.058,
+        -0.136
+      ],
+      "max_xyz": [
+        1.547,
+        7.032,
+        0.136
+      ],
+      "extent_xyz": [
+        4.6979999999999995,
+        1.9740000000000002,
+        0.272
+      ],
+      "center_xyz": [
+        -0.8019999999999999,
+        6.045,
+        0.0
+      ]
+    },
+    "height_m": 1.9740000000000002,
+    "width_m": 4.6979999999999995,
+    "depth_m": 0.272,
+    "reach_negative": 3.151,
+    "reach_positive": 1.547,
+    "x_midpoint_m": -0.8019999999999999,
+    "reach_difference_m": -1.6039999999999999,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 572,
+    "filename": "교량-I",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/교량-I.csv",
+    "definition": ".freeobj(572) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-I.csv",
+    "status": "MEASURED",
+    "sha256": "813b72eedaf5703aeac3820d17ae501b7a1e43c69cc1d17c8650361a851543ea",
+    "bounds": {
+      "min_xyz": [
+        -3.426,
+        4.937,
+        -0.169
+      ],
+      "max_xyz": [
+        -0.107,
+        7.086,
+        0.132
+      ],
+      "extent_xyz": [
+        3.319,
+        2.149,
+        0.30100000000000005
+      ],
+      "center_xyz": [
+        -1.7665000000000002,
+        6.0115,
+        -0.018500000000000003
+      ]
+    },
+    "height_m": 2.149,
+    "width_m": 3.319,
+    "depth_m": 0.30100000000000005,
+    "reach_negative": 3.426,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.7665000000000002,
+    "reach_difference_m": -3.426,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 573,
+    "filename": "교량-O",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/교량-O.csv",
+    "definition": ".freeobj(573) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-O.csv",
+    "status": "MEASURED",
+    "sha256": "28fba36fcf8c806aa97e4b4d352f1583badf25603c0d86ff89bbafda88030fbc",
+    "bounds": {
+      "min_xyz": [
+        -3.405,
+        4.956,
+        -0.136
+      ],
+      "max_xyz": [
+        1.548,
+        7.069,
+        0.136
+      ],
+      "extent_xyz": [
+        4.952999999999999,
+        2.1129999999999995,
+        0.272
+      ],
+      "center_xyz": [
+        -0.9284999999999999,
+        6.0125,
+        0.0
+      ]
+    },
+    "height_m": 2.1129999999999995,
+    "width_m": 4.952999999999999,
+    "depth_m": 0.272,
+    "reach_negative": 3.405,
+    "reach_positive": 1.548,
+    "x_midpoint_m": -0.9284999999999999,
+    "reach_difference_m": -1.8569999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 574,
+    "filename": "터널-I",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/터널-I.csv",
+    "definition": ".freeobj(574) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-I.csv",
+    "status": "MEASURED",
+    "sha256": "09ef29e31dc313524a1d3091fe29fae4ab8471d76e6c2270737c0b97df567453",
+    "bounds": {
+      "min_xyz": [
+        -2.331,
+        4.943,
+        -0.116
+      ],
+      "max_xyz": [
+        -0.145,
+        6.997,
+        0.116
+      ],
+      "extent_xyz": [
+        2.186,
+        2.0540000000000003,
+        0.232
+      ],
+      "center_xyz": [
+        -1.238,
+        5.97,
+        0.0
+      ]
+    },
+    "height_m": 2.0540000000000003,
+    "width_m": 2.186,
+    "depth_m": 0.232,
+    "reach_negative": 2.331,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.238,
+    "reach_difference_m": -2.331,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 575,
+    "filename": "터널-O",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/터널-O.csv",
+    "definition": ".freeobj(575) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-O.csv",
+    "status": "MEASURED",
+    "sha256": "c3ee8d89fc4bac02a14c91231f9f9c6bf019e729dbd68cb2e132bd8c899f7450",
+    "bounds": {
+      "min_xyz": [
+        -2.28,
+        4.999,
+        -0.116
+      ],
+      "max_xyz": [
+        1.575,
+        7.0,
+        0.116
+      ],
+      "extent_xyz": [
+        3.8549999999999995,
+        2.0010000000000003,
+        0.232
+      ],
+      "center_xyz": [
+        -0.3524999999999999,
+        5.999499999999999,
+        0.0
+      ]
+    },
+    "height_m": 2.0010000000000003,
+    "width_m": 3.8549999999999995,
+    "depth_m": 0.232,
+    "reach_negative": 2.28,
+    "reach_positive": 1.575,
+    "x_midpoint_m": -0.3524999999999999,
+    "reach_difference_m": -0.7049999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 578,
+    "filename": "토공-F(S)",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "고속철도/브래킷/토공-F(S).csv",
+    "definition": ".freeobj(578) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "748fdda17423fe0a55ccbbfcc6eca0ccbe7cd54932ddca7fd91832aefb2071c5",
+    "bounds": {
+      "min_xyz": [
+        -2.933,
+        5.156,
+        -0.11
+      ],
+      "max_xyz": [
+        -0.512,
+        7.447,
+        0.11
+      ],
+      "extent_xyz": [
+        2.421,
+        2.2910000000000004,
+        0.22
+      ],
+      "center_xyz": [
+        -1.7225,
+        6.3015,
+        0.0
+      ]
+    },
+    "height_m": 2.2910000000000004,
+    "width_m": 2.421,
+    "depth_m": 0.22,
+    "reach_negative": 2.933,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.7225,
+    "reach_difference_m": -2.933,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 579,
+    "filename": "토공-F(L)",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "고속철도/브래킷/토공-F(L).csv",
+    "definition": ".freeobj(579) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "3c093a4dab971601f341173642554e1b6b9728f6ca118edda3d1a6847805c9eb",
+    "bounds": {
+      "min_xyz": [
+        -2.903,
+        5.13,
+        -0.11
+      ],
+      "max_xyz": [
+        1.622,
+        7.45,
+        0.11
+      ],
+      "extent_xyz": [
+        4.525,
+        2.3200000000000003,
+        0.22
+      ],
+      "center_xyz": [
+        -0.6405,
+        6.29,
+        0.0
+      ]
+    },
+    "height_m": 2.3200000000000003,
+    "width_m": 4.525,
+    "depth_m": 0.22,
+    "reach_negative": 2.903,
+    "reach_positive": 1.622,
+    "x_midpoint_m": -0.6405,
+    "reach_difference_m": -1.281,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 580,
+    "filename": "교량-F(S)",
+    "railway": "일반철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "고속철도/브래킷/교량-F(S).csv",
+    "definition": ".freeobj(580) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "b70c8b61177cfd6548cfe024a2cce4e498539ac6946249d4c1a86e48ecfebd69",
+    "bounds": {
+      "min_xyz": [
+        -3.183,
+        5.156,
+        -0.11
+      ],
+      "max_xyz": [
+        -0.45,
+        7.447,
+        0.11
+      ],
+      "extent_xyz": [
+        2.7329999999999997,
+        2.2910000000000004,
+        0.22
+      ],
+      "center_xyz": [
+        -1.8165,
+        6.3015,
+        0.0
+      ]
+    },
+    "height_m": 2.2910000000000004,
+    "width_m": 2.7329999999999997,
+    "depth_m": 0.22,
+    "reach_negative": 3.183,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.8165,
+    "reach_difference_m": -3.183,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 581,
+    "filename": "교량-F(L)",
+    "railway": "일반철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "고속철도/브래킷/교량-F(L).csv",
+    "definition": ".freeobj(581) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "5ff8dceab4e9f749d117504858ec0a0b4b24af305db6e170ad19053146f5ef43",
+    "bounds": {
+      "min_xyz": [
+        -3.153,
+        5.13,
+        -0.11
+      ],
+      "max_xyz": [
+        1.372,
+        7.45,
+        0.11
+      ],
+      "extent_xyz": [
+        4.525,
+        2.3200000000000003,
+        0.22
+      ],
+      "center_xyz": [
+        -0.8905,
+        6.29,
+        0.0
+      ]
+    },
+    "height_m": 2.3200000000000003,
+    "width_m": 4.525,
+    "depth_m": 0.22,
+    "reach_negative": 3.153,
+    "reach_positive": 1.372,
+    "x_midpoint_m": -0.8905,
+    "reach_difference_m": -1.781,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 629,
+    "filename": "G3.0_I_곡선용",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "곡선용브래킷",
+    "category3": "3.0",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/G3.0_I_곡선용.csv",
+    "definition": ".freeobj(629) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.0_I_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "33471312688b42181e916d17e1615ebda342c9af9e69e0336e64e0a893db2ae7",
+    "bounds": {
+      "min_xyz": [
+        -2.797,
+        5.034,
+        -0.082
+      ],
+      "max_xyz": [
+        0.37,
+        6.211,
+        0.069
+      ],
+      "extent_xyz": [
+        3.1670000000000003,
+        1.1770000000000005,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.2135,
+        5.6225000000000005,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.1770000000000005,
+    "width_m": 3.1670000000000003,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 2.797,
+    "reach_positive": 0.37,
+    "x_midpoint_m": -1.2135,
+    "reach_difference_m": -2.427,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 630,
+    "filename": "G3.0_O_곡선용",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "곡선용브래킷",
+    "category3": "3.0",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/G3.0_O_곡선용.csv",
+    "definition": ".freeobj(630) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.0_O_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "2bb08331528a5f36f14fa50cc26774b4ea45d44fafdc017f6dff415184f1cd35",
+    "bounds": {
+      "min_xyz": [
+        -2.797,
+        5.034,
+        -0.082
+      ],
+      "max_xyz": [
+        1.609,
+        6.209,
+        0.069
+      ],
+      "extent_xyz": [
+        4.406000000000001,
+        1.1749999999999998,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -0.5940000000000001,
+        5.621499999999999,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.1749999999999998,
+    "width_m": 4.406000000000001,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 2.797,
+    "reach_positive": 1.609,
+    "x_midpoint_m": -0.5940000000000001,
+    "reach_difference_m": -1.1880000000000002,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 631,
+    "filename": "I-G3.5-곡선용",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "곡선용브래킷",
+    "category3": "3.5",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/I-G3.5-곡선용.csv",
+    "definition": ".freeobj(631) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\I-G3.5-곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "751a9ada7e70f567634683eb2d77c04dd1076c6361c82008b74ed269d83e2e63",
+    "bounds": {
+      "min_xyz": [
+        -3.338,
+        4.834,
+        -0.082
+      ],
+      "max_xyz": [
+        0.37,
+        6.211,
+        0.069
+      ],
+      "extent_xyz": [
+        3.708,
+        1.3770000000000007,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.484,
+        5.5225,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.3770000000000007,
+    "width_m": 3.708,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 3.338,
+    "reach_positive": 0.37,
+    "x_midpoint_m": -1.484,
+    "reach_difference_m": -2.968,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 632,
+    "filename": "O-G3.5-곡선용",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "곡선용브래킷",
+    "category3": "3.5",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/O-G3.5-곡선용.csv",
+    "definition": ".freeobj(632) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\O-G3.5-곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "e3c20c80b5b4860ba79dc1492ec18294d83bb705c6063ef707b58a53d6fade17",
+    "bounds": {
+      "min_xyz": [
+        -3.371,
+        4.835,
+        -0.082
+      ],
+      "max_xyz": [
+        1.311,
+        6.212,
+        0.069
+      ],
+      "extent_xyz": [
+        4.682,
+        1.3769999999999998,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.03,
+        5.5235,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.3769999999999998,
+    "width_m": 4.682,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 3.371,
+    "reach_positive": 1.311,
+    "x_midpoint_m": -1.03,
+    "reach_difference_m": -2.06,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 633,
+    "filename": "I-TN-곡선용",
+    "railway": "일반철도",
+    "structure": "터널",
+    "category2": "곡선용브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/I-TN-곡선용.csv",
+    "definition": ".freeobj(633) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\I-TN-곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "e49f659d1821aa14975a7740285ab4717faf29e7c9837a5d0094ebe48dd37ea1",
+    "bounds": {
+      "min_xyz": [
+        -2.125,
+        4.96,
+        -0.075
+      ],
+      "max_xyz": [
+        0.314,
+        5.746,
+        0.076
+      ],
+      "extent_xyz": [
+        2.439,
+        0.7860000000000005,
+        0.151
+      ],
+      "center_xyz": [
+        -0.9055,
+        5.353,
+        0.0005000000000000004
+      ]
+    },
+    "height_m": 0.7860000000000005,
+    "width_m": 2.439,
+    "depth_m": 0.151,
+    "reach_negative": 2.125,
+    "reach_positive": 0.314,
+    "x_midpoint_m": -0.9055,
+    "reach_difference_m": -1.811,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 634,
+    "filename": "O-TN-곡선용",
+    "railway": "일반철도",
+    "structure": "터널",
+    "category2": "곡선용브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/O-TN-곡선용.csv",
+    "definition": ".freeobj(634) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\O-TN-곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "9255701930d3239f5444bc377bd8a8eea4dabb7d70d0bd0b8766dae075fad695",
+    "bounds": {
+      "min_xyz": [
+        -2.125,
+        4.975,
+        -0.075
+      ],
+      "max_xyz": [
+        1.32,
+        5.761,
+        0.081
+      ],
+      "extent_xyz": [
+        3.4450000000000003,
+        0.7860000000000005,
+        0.156
+      ],
+      "center_xyz": [
+        -0.40249999999999997,
+        5.368,
+        0.0030000000000000027
+      ]
+    },
+    "height_m": 0.7860000000000005,
+    "width_m": 3.4450000000000003,
+    "depth_m": 0.156,
+    "reach_negative": 2.125,
+    "reach_positive": 1.32,
+    "x_midpoint_m": -0.40249999999999997,
+    "reach_difference_m": -0.8049999999999999,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 635,
+    "filename": "토공-AJ-I",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/토공-AJ-I.csv",
+    "definition": ".freeobj(635) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "ef66440d1930162a9f973f03cc5037e49d852e391320bab07f071cff048f0cc0",
+    "bounds": {
+      "min_xyz": [
+        -2.905,
+        5.16,
+        -0.11
+      ],
+      "max_xyz": [
+        -0.164,
+        7.792,
+        0.11
+      ],
+      "extent_xyz": [
+        2.7409999999999997,
+        2.6319999999999997,
+        0.22
+      ],
+      "center_xyz": [
+        -1.5345,
+        6.476,
+        0.0
+      ]
+    },
+    "height_m": 2.6319999999999997,
+    "width_m": 2.7409999999999997,
+    "depth_m": 0.22,
+    "reach_negative": 2.905,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.5345,
+    "reach_difference_m": -2.905,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 636,
+    "filename": "토공-AJ-O",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/토공-AJ-O.csv",
+    "definition": ".freeobj(636) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "887bc3584442d968eb36906b3cd4907df4dbafc52f6170454958d257993895fe",
+    "bounds": {
+      "min_xyz": [
+        -2.905,
+        5.158,
+        -0.11
+      ],
+      "max_xyz": [
+        1.616,
+        7.798,
+        0.11
+      ],
+      "extent_xyz": [
+        4.521,
+        2.6399999999999997,
+        0.22
+      ],
+      "center_xyz": [
+        -0.6444999999999999,
+        6.478,
+        0.0
+      ]
+    },
+    "height_m": 2.6399999999999997,
+    "width_m": 4.521,
+    "depth_m": 0.22,
+    "reach_negative": 2.905,
+    "reach_positive": 1.616,
+    "x_midpoint_m": -0.6444999999999999,
+    "reach_difference_m": -1.2889999999999997,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 637,
+    "filename": "교량-AJ-I",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/교량-AJ-I.csv",
+    "definition": ".freeobj(637) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "816e1fa4b446a977d74b7492be9ed044fa647bcb13add06b7dfbad07ccc6ca66",
+    "bounds": {
+      "min_xyz": [
+        -3.156,
+        5.13,
+        -0.11
+      ],
+      "max_xyz": [
+        -0.375,
+        7.437,
+        0.11
+      ],
+      "extent_xyz": [
+        2.781,
+        2.3070000000000004,
+        0.22
+      ],
+      "center_xyz": [
+        -1.7655,
+        6.2835,
+        0.0
+      ]
+    },
+    "height_m": 2.3070000000000004,
+    "width_m": 2.781,
+    "depth_m": 0.22,
+    "reach_negative": 3.156,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.7655,
+    "reach_difference_m": -3.156,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 638,
+    "filename": "교량-AJ-O",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/교량-AJ-O.csv",
+    "definition": ".freeobj(638) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "c4fb25487460daa6f93a34068dd0a5fb673174eafcde911a6a817598c6e6b2aa",
+    "bounds": {
+      "min_xyz": [
+        -3.154,
+        5.128,
+        -0.11
+      ],
+      "max_xyz": [
+        1.372,
+        7.44,
+        0.11
+      ],
+      "extent_xyz": [
+        4.526,
+        2.3120000000000003,
+        0.22
+      ],
+      "center_xyz": [
+        -0.8909999999999999,
+        6.284000000000001,
+        0.0
+      ]
+    },
+    "height_m": 2.3120000000000003,
+    "width_m": 4.526,
+    "depth_m": 0.22,
+    "reach_negative": 3.154,
+    "reach_positive": 1.372,
+    "x_midpoint_m": -0.8909999999999999,
+    "reach_difference_m": -1.7819999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 639,
+    "filename": "터널-AJ-I",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/터널-AJ-I.csv",
+    "definition": ".freeobj(639) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "90813d4103a6813c4cad227df03431b57e6f96c242b074c7cfdc4123dc3e9403",
+    "bounds": {
+      "min_xyz": [
+        -0.824,
+        4.859,
+        -0.133
+      ],
+      "max_xyz": [
+        4.335,
+        9.095,
+        2.25
+      ],
+      "extent_xyz": [
+        5.159,
+        4.236000000000001,
+        2.383
+      ],
+      "center_xyz": [
+        1.7555,
+        6.977,
+        1.0585
+      ]
+    },
+    "height_m": 4.236000000000001,
+    "width_m": 5.159,
+    "depth_m": 2.383,
+    "reach_negative": 0.824,
+    "reach_positive": 4.335,
+    "x_midpoint_m": 1.7555,
+    "reach_difference_m": 3.511,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 640,
+    "filename": "터널-AJ-O",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/터널-AJ-O.csv",
+    "definition": ".freeobj(640) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "5c4089e5172ea8e39cdd03c2f332ac161c1fbc8f1a476896fb22b75119450e15",
+    "bounds": {
+      "min_xyz": [
+        -1.632,
+        4.859,
+        -0.133
+      ],
+      "max_xyz": [
+        4.335,
+        9.095,
+        2.25
+      ],
+      "extent_xyz": [
+        5.967,
+        4.236000000000001,
+        2.383
+      ],
+      "center_xyz": [
+        1.3515000000000001,
+        6.977,
+        1.0585
+      ]
+    },
+    "height_m": 4.236000000000001,
+    "width_m": 5.967,
+    "depth_m": 2.383,
+    "reach_negative": 1.632,
+    "reach_positive": 4.335,
+    "x_midpoint_m": 1.3515000000000001,
+    "reach_difference_m": 2.7030000000000003,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 641,
+    "filename": "CaKo250-OpG3.0-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.0",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.0-I.csv",
+    "definition": ".freeobj(641) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG3.0-I.csv",
+    "status": "MEASURED",
+    "sha256": "27274ec31f32e50f607893c639a535e8bcdfeb2f65aad87bd8172e4199d43112",
+    "bounds": {
+      "min_xyz": [
+        -2.791,
+        5.067,
+        -0.07
+      ],
+      "max_xyz": [
+        0.254,
+        6.441,
+        0.07
+      ],
+      "extent_xyz": [
+        3.045,
+        1.3739999999999997,
+        0.14
+      ],
+      "center_xyz": [
+        -1.2685,
+        5.754,
+        0.0
+      ]
+    },
+    "height_m": 1.3739999999999997,
+    "width_m": 3.045,
+    "depth_m": 0.14,
+    "reach_negative": 2.791,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.2685,
+    "reach_difference_m": -2.537,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 642,
+    "filename": "CaKo250-OpG3.0-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.0",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.0-O.csv",
+    "definition": ".freeobj(642) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG3.0-O.csv",
+    "status": "MEASURED",
+    "sha256": "c19cbd2ef4fafee2ee3f73102946eb016686925c54d6db45229d832df19e58cb",
+    "bounds": {
+      "min_xyz": [
+        -2.824,
+        5.066,
+        -0.07
+      ],
+      "max_xyz": [
+        1.149,
+        6.442,
+        0.07
+      ],
+      "extent_xyz": [
+        3.973,
+        1.3760000000000003,
+        0.14
+      ],
+      "center_xyz": [
+        -0.8374999999999999,
+        5.754,
+        0.0
+      ]
+    },
+    "height_m": 1.3760000000000003,
+    "width_m": 3.973,
+    "depth_m": 0.14,
+    "reach_negative": 2.824,
+    "reach_positive": 1.149,
+    "x_midpoint_m": -0.8374999999999999,
+    "reach_difference_m": -1.6749999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 643,
+    "filename": "CaKo250-OpG3.5-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.5",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.5-I.csv",
+    "definition": ".freeobj(643) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG3.5-I.csv",
+    "status": "MEASURED",
+    "sha256": "716493481ac3d47d290b988351b029fd003ca632d38683390e07b1cc2cb6de29",
+    "bounds": {
+      "min_xyz": [
+        -3.643,
+        4.823,
+        -0.124
+      ],
+      "max_xyz": [
+        0.254,
+        6.441,
+        0.124
+      ],
+      "extent_xyz": [
+        3.897,
+        1.6179999999999994,
+        0.248
+      ],
+      "center_xyz": [
+        -1.6945,
+        5.632,
+        0.0
+      ]
+    },
+    "height_m": 1.6179999999999994,
+    "width_m": 3.897,
+    "depth_m": 0.248,
+    "reach_negative": 3.643,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.6945,
+    "reach_difference_m": -3.389,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 644,
+    "filename": "CaKo250-OpG3.5-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.5",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.5-O.csv",
+    "definition": ".freeobj(644) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG3.5-O.csv",
+    "status": "MEASURED",
+    "sha256": "3672fe65ad7bd30a6e94786be7957298abd5eafb62c0d205079793bc5b3d40f5",
+    "bounds": {
+      "min_xyz": [
+        -3.447,
+        4.642,
+        -0.063
+      ],
+      "max_xyz": [
+        1.587,
+        6.441,
+        0.063
+      ],
+      "extent_xyz": [
+        5.034,
+        1.7989999999999995,
+        0.126
+      ],
+      "center_xyz": [
+        -0.93,
+        5.5415,
+        0.0
+      ]
+    },
+    "height_m": 1.7989999999999995,
+    "width_m": 5.034,
+    "depth_m": 0.126,
+    "reach_negative": 3.447,
+    "reach_positive": 1.587,
+    "x_midpoint_m": -0.93,
+    "reach_difference_m": -1.86,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 645,
+    "filename": "CaKo250-OpG2.1-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "2.1",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-I.csv",
+    "definition": ".freeobj(645) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG2.1-I.csv",
+    "status": "MEASURED",
+    "sha256": "20af2e553b739c9876a08575eb8b9a44fd3eafdb604b7681e7bfa8c413172c18",
+    "bounds": {
+      "min_xyz": [
+        -1.958,
+        5.034,
+        -0.07
+      ],
+      "max_xyz": [
+        0.254,
+        6.441,
+        0.07
+      ],
+      "extent_xyz": [
+        2.2119999999999997,
+        1.407,
+        0.14
+      ],
+      "center_xyz": [
+        -0.852,
+        5.7375,
+        0.0
+      ]
+    },
+    "height_m": 1.407,
+    "width_m": 2.2119999999999997,
+    "depth_m": 0.14,
+    "reach_negative": 1.958,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -0.852,
+    "reach_difference_m": -1.704,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 646,
+    "filename": "CaKo250-OpG2.1-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "2.1",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-O.csv",
+    "definition": ".freeobj(646) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-OpG2.1-O.csv",
+    "status": "MEASURED",
+    "sha256": "58e59e909021dcdf596e7c56d27f4e601da5aaf6476d87c29488d6437c59020a",
+    "bounds": {
+      "min_xyz": [
+        -1.945,
+        5.066,
+        -0.07
+      ],
+      "max_xyz": [
+        1.147,
+        6.441,
+        0.07
+      ],
+      "extent_xyz": [
+        3.092,
+        1.375,
+        0.14
+      ],
+      "center_xyz": [
+        -0.399,
+        5.7535,
+        0.0
+      ]
+    },
+    "height_m": 1.375,
+    "width_m": 3.092,
+    "depth_m": 0.14,
+    "reach_negative": 1.945,
+    "reach_positive": 1.147,
+    "x_midpoint_m": -0.399,
+    "reach_difference_m": -0.798,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 647,
+    "filename": "CaKo250-Tn-I",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-Tn-I.csv",
+    "definition": ".freeobj(647) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-Tn-I.csv",
+    "status": "MEASURED",
+    "sha256": "7b76a5ad1fcb177784759a7b7dba5efc50a0b5a4660407e79c2a6abe959d9421",
+    "bounds": {
+      "min_xyz": [
+        -2.014,
+        4.9,
+        -0.069
+      ],
+      "max_xyz": [
+        0.246,
+        5.89,
+        0.071
+      ],
+      "extent_xyz": [
+        2.26,
+        0.9899999999999993,
+        0.14
+      ],
+      "center_xyz": [
+        -0.8839999999999999,
+        5.395,
+        0.000999999999999994
+      ]
+    },
+    "height_m": 0.9899999999999993,
+    "width_m": 2.26,
+    "depth_m": 0.14,
+    "reach_negative": 2.014,
+    "reach_positive": 0.246,
+    "x_midpoint_m": -0.8839999999999999,
+    "reach_difference_m": -1.7679999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 648,
+    "filename": "CaKo250-Tn-O",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-Tn-O.csv",
+    "definition": ".freeobj(648) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CaKo250-Tn-O.csv",
+    "status": "MEASURED",
+    "sha256": "b4633327f389c00b5da02ab909392c02741693eaaff8a5e9cac2a6e9b3c20463",
+    "bounds": {
+      "min_xyz": [
+        -2.025,
+        4.9,
+        -0.07
+      ],
+      "max_xyz": [
+        1.15,
+        5.89,
+        0.071
+      ],
+      "extent_xyz": [
+        3.175,
+        0.9899999999999993,
+        0.14100000000000001
+      ],
+      "center_xyz": [
+        -0.4375,
+        5.395,
+        0.0004999999999999935
+      ]
+    },
+    "height_m": 0.9899999999999993,
+    "width_m": 3.175,
+    "depth_m": 0.14100000000000001,
+    "reach_negative": 2.025,
+    "reach_positive": 1.15,
+    "x_midpoint_m": -0.4375,
+    "reach_difference_m": -0.875,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 655,
+    "filename": "G2.1-F",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "2.1",
+    "category4": "F",
+    "candidates": "일반철도/브래킷/G2.1-F.csv",
+    "definition": ".freeobj(655) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G2.1-F.csv",
+    "status": "MEASURED",
+    "sha256": "7725d85421c1de504fc03def6039f56383695545b18f14c3a75fe4d2ec69f266",
+    "bounds": {
+      "min_xyz": [
+        -1.997,
+        5.034,
+        -0.084
+      ],
+      "max_xyz": [
+        1.298,
+        6.215,
+        0.069
+      ],
+      "extent_xyz": [
+        3.295,
+        1.181,
+        0.15300000000000002
+      ],
+      "center_xyz": [
+        -0.34950000000000003,
+        5.624499999999999,
+        -0.0075
+      ]
+    },
+    "height_m": 1.181,
+    "width_m": 3.295,
+    "depth_m": 0.15300000000000002,
+    "reach_negative": 1.997,
+    "reach_positive": 1.298,
+    "x_midpoint_m": -0.34950000000000003,
+    "reach_difference_m": -0.6990000000000001,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 892,
+    "filename": "토공-I_곡선용",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/토공-I_곡선용.csv",
+    "definition": ".freeobj(892) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-I_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "eac61f25e431da07dae4219e4296580f46b64759c2554ea95b1895d9bff923a0",
+    "bounds": {
+      "min_xyz": [
+        -3.164,
+        4.995,
+        -0.134
+      ],
+      "max_xyz": [
+        -0.128,
+        7.024,
+        0.134
+      ],
+      "extent_xyz": [
+        3.036,
+        2.029,
+        0.268
+      ],
+      "center_xyz": [
+        -1.6460000000000001,
+        6.0095,
+        0.0
+      ]
+    },
+    "height_m": 2.029,
+    "width_m": 3.036,
+    "depth_m": 0.268,
+    "reach_negative": 3.164,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.6460000000000001,
+    "reach_difference_m": -3.164,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 893,
+    "filename": "토공-O_곡선용",
+    "railway": "고속철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/토공-O_곡선용.csv",
+    "definition": ".freeobj(893) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\토공-O_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "7a691ccbe94fefcda4cacf3b641ffd7eb09c50f4c37d80e33b921ab43ee7346b",
+    "bounds": {
+      "min_xyz": [
+        -3.151,
+        5.058,
+        -0.136
+      ],
+      "max_xyz": [
+        1.547,
+        7.032,
+        0.136
+      ],
+      "extent_xyz": [
+        4.6979999999999995,
+        1.9740000000000002,
+        0.272
+      ],
+      "center_xyz": [
+        -0.8019999999999999,
+        6.045,
+        0.0
+      ]
+    },
+    "height_m": 1.9740000000000002,
+    "width_m": 4.6979999999999995,
+    "depth_m": 0.272,
+    "reach_negative": 3.151,
+    "reach_positive": 1.547,
+    "x_midpoint_m": -0.8019999999999999,
+    "reach_difference_m": -1.6039999999999999,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 894,
+    "filename": "교량-I_곡선용",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/교량-I_곡선용.csv",
+    "definition": ".freeobj(894) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-I_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "4437085075bd44bd014939d5975a2a5c07c27d995b482033c8d27afa17615a9b",
+    "bounds": {
+      "min_xyz": [
+        -3.426,
+        4.937,
+        -0.169
+      ],
+      "max_xyz": [
+        -0.107,
+        7.086,
+        0.132
+      ],
+      "extent_xyz": [
+        3.319,
+        2.149,
+        0.30100000000000005
+      ],
+      "center_xyz": [
+        -1.7665000000000002,
+        6.0115,
+        -0.018500000000000003
+      ]
+    },
+    "height_m": 2.149,
+    "width_m": 3.319,
+    "depth_m": 0.30100000000000005,
+    "reach_negative": 3.426,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.7665000000000002,
+    "reach_difference_m": -3.426,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 895,
+    "filename": "교량-O_곡선용",
+    "railway": "고속철도",
+    "structure": "교량",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/교량-O_곡선용.csv",
+    "definition": ".freeobj(895) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\교량-O_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "da6f46599d08dc5132ae1491a9796e5426933eec990eb9b2798dc9f96ee8c569",
+    "bounds": {
+      "min_xyz": [
+        -3.405,
+        4.956,
+        -0.136
+      ],
+      "max_xyz": [
+        1.548,
+        7.069,
+        0.136
+      ],
+      "extent_xyz": [
+        4.952999999999999,
+        2.1129999999999995,
+        0.272
+      ],
+      "center_xyz": [
+        -0.9284999999999999,
+        6.0125,
+        0.0
+      ]
+    },
+    "height_m": 2.1129999999999995,
+    "width_m": 4.952999999999999,
+    "depth_m": 0.272,
+    "reach_negative": 3.405,
+    "reach_positive": 1.548,
+    "x_midpoint_m": -0.9284999999999999,
+    "reach_difference_m": -1.8569999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 896,
+    "filename": "터널-I_곡선용",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "고속철도/브래킷/터널-I_곡선용.csv",
+    "definition": ".freeobj(896) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-I_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "22eb41d6598a110715e2d16eb47258db53d797032fe724997d7bc3874b4a11e2",
+    "bounds": {
+      "min_xyz": [
+        -2.331,
+        4.943,
+        -0.116
+      ],
+      "max_xyz": [
+        -0.145,
+        6.997,
+        0.116
+      ],
+      "extent_xyz": [
+        2.186,
+        2.0540000000000003,
+        0.232
+      ],
+      "center_xyz": [
+        -1.238,
+        5.97,
+        0.0
+      ]
+    },
+    "height_m": 2.0540000000000003,
+    "width_m": 2.186,
+    "depth_m": 0.232,
+    "reach_negative": 2.331,
+    "reach_positive": 0,
+    "x_midpoint_m": -1.238,
+    "reach_difference_m": -2.331,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 897,
+    "filename": "터널-O_곡선용",
+    "railway": "고속철도",
+    "structure": "터널",
+    "category2": "브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "고속철도/브래킷/터널-O_곡선용.csv",
+    "definition": ".freeobj(897) 철도표준라이브러리\\전철전력\\고속철도\\브래킷\\터널-O_곡선용.csv",
+    "status": "MEASURED",
+    "sha256": "628e2fd21ccfb38c26765ee16ab130777fe8b440df52312e7c6fd84ca67fcd18",
+    "bounds": {
+      "min_xyz": [
+        -2.28,
+        4.999,
+        -0.116
+      ],
+      "max_xyz": [
+        1.575,
+        7.0,
+        0.116
+      ],
+      "extent_xyz": [
+        3.8549999999999995,
+        2.0010000000000003,
+        0.232
+      ],
+      "center_xyz": [
+        -0.3524999999999999,
+        5.999499999999999,
+        0.0
+      ]
+    },
+    "height_m": 2.0010000000000003,
+    "width_m": 3.8549999999999995,
+    "depth_m": 0.232,
+    "reach_negative": 2.28,
+    "reach_positive": 1.575,
+    "x_midpoint_m": -0.3524999999999999,
+    "reach_difference_m": -0.7049999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 976,
+    "filename": "CaKo250-Tn-I-L",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "cako250/터널용/CaKo250-Tn-I-L.csv",
+    "definition": ".freeobj(976) 철도표준라이브러리\\전철전력\\CAKO250\\터널용\\CaKo250-Tn-I-L.csv",
+    "status": "MEASURED",
+    "sha256": "637f3e7595d9383207e9853a7693f468fa5b9effb5ff5aee75ee435d0f79dac4",
+    "bounds": {
+      "min_xyz": [
+        -3.369,
+        4.489,
+        -0.33
+      ],
+      "max_xyz": [
+        2.71,
+        6.436,
+        0.33
+      ],
+      "extent_xyz": [
+        6.079000000000001,
+        1.947,
+        0.66
+      ],
+      "center_xyz": [
+        -0.3295000000000001,
+        5.4625,
+        0.0
+      ]
+    },
+    "height_m": 1.947,
+    "width_m": 6.079000000000001,
+    "depth_m": 0.66,
+    "reach_negative": 3.369,
+    "reach_positive": 2.71,
+    "x_midpoint_m": -0.3295000000000001,
+    "reach_difference_m": -0.6590000000000003,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 977,
+    "filename": "CaKo250-Tn-I-R",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "cako250/터널용/CaKo250-Tn-I-R.csv",
+    "definition": ".freeobj(977) 철도표준라이브러리\\전철전력\\CAKO250\\터널용\\CaKo250-Tn-I-R.csv",
+    "status": "MEASURED",
+    "sha256": "10cf6d7faa86611faa37a2b04ebe74e5e64ca21d0c7c690138f95f473844d6f8",
+    "bounds": {
+      "min_xyz": [
+        -2.71,
+        4.489,
+        -0.33
+      ],
+      "max_xyz": [
+        3.369,
+        6.436,
+        0.33
+      ],
+      "extent_xyz": [
+        6.079000000000001,
+        1.947,
+        0.66
+      ],
+      "center_xyz": [
+        0.3295000000000001,
+        5.4625,
+        0.0
+      ]
+    },
+    "height_m": 1.947,
+    "width_m": 6.079000000000001,
+    "depth_m": 0.66,
+    "reach_negative": 2.71,
+    "reach_positive": 3.369,
+    "x_midpoint_m": 0.3295000000000001,
+    "reach_difference_m": 0.6590000000000003,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 978,
+    "filename": "CaKo250-Tn-O-L",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "cako250/터널용/CaKo250-Tn-O-L.csv",
+    "definition": ".freeobj(978) 철도표준라이브러리\\전철전력\\CAKO250\\터널용\\CaKo250-Tn-O-L.csv",
+    "status": "MEASURED",
+    "sha256": "1768373f7d5e9d118d9e40e7bae8ca9ac43284e633a50c83df1a6c8c44a18215",
+    "bounds": {
+      "min_xyz": [
+        -3.369,
+        4.489,
+        -0.33
+      ],
+      "max_xyz": [
+        2.71,
+        6.544,
+        0.33
+      ],
+      "extent_xyz": [
+        6.079000000000001,
+        2.0549999999999997,
+        0.66
+      ],
+      "center_xyz": [
+        -0.3295000000000001,
+        5.5165,
+        0.0
+      ]
+    },
+    "height_m": 2.0549999999999997,
+    "width_m": 6.079000000000001,
+    "depth_m": 0.66,
+    "reach_negative": 3.369,
+    "reach_positive": 2.71,
+    "x_midpoint_m": -0.3295000000000001,
+    "reach_difference_m": -0.6590000000000003,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 979,
+    "filename": "CaKo250-Tn-O-R",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "일반용브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "cako250/터널용/CaKo250-Tn-O-R.csv",
+    "definition": ".freeobj(979) 철도표준라이브러리\\전철전력\\CAKO250\\터널용\\CaKo250-Tn-O-R.csv",
+    "status": "MEASURED",
+    "sha256": "fa23336d34e4ddae8675cc86795667a21885ce02d51d52365df32b15b2d949c1",
+    "bounds": {
+      "min_xyz": [
+        -2.71,
+        4.489,
+        -0.33
+      ],
+      "max_xyz": [
+        3.369,
+        6.544,
+        0.33
+      ],
+      "extent_xyz": [
+        6.079000000000001,
+        2.0549999999999997,
+        0.66
+      ],
+      "center_xyz": [
+        0.3295000000000001,
+        5.5165,
+        0.0
+      ]
+    },
+    "height_m": 2.0549999999999997,
+    "width_m": 6.079000000000001,
+    "depth_m": 0.66,
+    "reach_negative": 2.71,
+    "reach_positive": 3.369,
+    "x_midpoint_m": 0.3295000000000001,
+    "reach_difference_m": 0.6590000000000003,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1250,
+    "filename": "G2.1-I",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "2.1",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/G2.1-I.csv",
+    "definition": ".freeobj(1250) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G2.1-I.csv",
+    "status": "MEASURED",
+    "sha256": "3ac0965a4d093c34d711c3dcfe0666a5cd2f8c187cf563e4e3639221eaa4ebb3",
+    "bounds": {
+      "min_xyz": [
+        -1.997,
+        5.007,
+        -0.083
+      ],
+      "max_xyz": [
+        0.107,
+        6.213,
+        0.069
+      ],
+      "extent_xyz": [
+        2.104,
+        1.2060000000000004,
+        0.15200000000000002
+      ],
+      "center_xyz": [
+        -0.9450000000000001,
+        5.609999999999999,
+        -0.006999999999999999
+      ]
+    },
+    "height_m": 1.2060000000000004,
+    "width_m": 2.104,
+    "depth_m": 0.15200000000000002,
+    "reach_negative": 1.997,
+    "reach_positive": 0.107,
+    "x_midpoint_m": -0.9450000000000001,
+    "reach_difference_m": -1.8900000000000001,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1251,
+    "filename": "G2.1-O",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "2.1",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/G2.1-O.csv",
+    "definition": ".freeobj(1251) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G2.1-O.csv",
+    "status": "MEASURED",
+    "sha256": "c3f3a98867421a84a1dc4d615a74b986087546d594e03356a2f74d0437b81402",
+    "bounds": {
+      "min_xyz": [
+        -1.997,
+        5.034,
+        -0.084
+      ],
+      "max_xyz": [
+        1.298,
+        6.215,
+        0.069
+      ],
+      "extent_xyz": [
+        3.295,
+        1.181,
+        0.15300000000000002
+      ],
+      "center_xyz": [
+        -0.34950000000000003,
+        5.624499999999999,
+        -0.0075
+      ]
+    },
+    "height_m": 1.181,
+    "width_m": 3.295,
+    "depth_m": 0.15300000000000002,
+    "reach_negative": 1.997,
+    "reach_positive": 1.298,
+    "x_midpoint_m": -0.34950000000000003,
+    "reach_difference_m": -0.6990000000000001,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1252,
+    "filename": "G3.0-I",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "3.0",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/G3.0-I.csv",
+    "definition": ".freeobj(1252) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.0-I.csv",
+    "status": "MEASURED",
+    "sha256": "21c9368e6a78a77c5d4d86269648dd235d45fe10e64e858b202c31bf17811879",
+    "bounds": {
+      "min_xyz": [
+        -2.797,
+        5.034,
+        -0.082
+      ],
+      "max_xyz": [
+        0.37,
+        6.211,
+        0.069
+      ],
+      "extent_xyz": [
+        3.1670000000000003,
+        1.1770000000000005,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.2135,
+        5.6225000000000005,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.1770000000000005,
+    "width_m": 3.1670000000000003,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 2.797,
+    "reach_positive": 0.37,
+    "x_midpoint_m": -1.2135,
+    "reach_difference_m": -2.427,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1253,
+    "filename": "G3.0-O",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "3.0",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/G3.0-O.csv",
+    "definition": ".freeobj(1253) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.0-O.csv",
+    "status": "MEASURED",
+    "sha256": "59abb73d45b2a7fe3a38f985058deaa3aa3fe6c38e66e185ddcc75ea9765a22b",
+    "bounds": {
+      "min_xyz": [
+        -2.797,
+        5.034,
+        -0.082
+      ],
+      "max_xyz": [
+        1.609,
+        6.209,
+        0.069
+      ],
+      "extent_xyz": [
+        4.406000000000001,
+        1.1749999999999998,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -0.5940000000000001,
+        5.621499999999999,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.1749999999999998,
+    "width_m": 4.406000000000001,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 2.797,
+    "reach_positive": 1.609,
+    "x_midpoint_m": -0.5940000000000001,
+    "reach_difference_m": -1.1880000000000002,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1254,
+    "filename": "G3.5-I",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "3.5",
+    "category4": "I",
+    "candidates": "일반철도/브래킷/G3.5-I.csv",
+    "definition": ".freeobj(1254) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.5-I.csv",
+    "status": "MEASURED",
+    "sha256": "5217e23d53179f3db8c7cf6096a2b612bc255f90a4e14263090224175cd88d84",
+    "bounds": {
+      "min_xyz": [
+        -3.338,
+        4.834,
+        -0.082
+      ],
+      "max_xyz": [
+        0.37,
+        6.211,
+        0.069
+      ],
+      "extent_xyz": [
+        3.708,
+        1.3770000000000007,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.484,
+        5.5225,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.3770000000000007,
+    "width_m": 3.708,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 3.338,
+    "reach_positive": 0.37,
+    "x_midpoint_m": -1.484,
+    "reach_difference_m": -2.968,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1255,
+    "filename": "G3.5-O",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "3.5",
+    "category4": "O",
+    "candidates": "일반철도/브래킷/G3.5-O.csv",
+    "definition": ".freeobj(1255) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\G3.5-O.csv",
+    "status": "MEASURED",
+    "sha256": "331c0978a7bb5d8ebaee3f31e1ea8c3e6abc7d63f8f9eb68bb78bfdddbaf72bf",
+    "bounds": {
+      "min_xyz": [
+        -3.371,
+        4.835,
+        -0.082
+      ],
+      "max_xyz": [
+        1.311,
+        6.212,
+        0.069
+      ],
+      "extent_xyz": [
+        4.682,
+        1.3769999999999998,
+        0.15100000000000002
+      ],
+      "center_xyz": [
+        -1.03,
+        5.5235,
+        -0.006499999999999999
+      ]
+    },
+    "height_m": 1.3769999999999998,
+    "width_m": 4.682,
+    "depth_m": 0.15100000000000002,
+    "reach_negative": 3.371,
+    "reach_positive": 1.311,
+    "x_midpoint_m": -1.03,
+    "reach_difference_m": -2.06,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1256,
+    "filename": "하수강-복선",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category2": "브래킷",
+    "category3": "하수강용",
+    "category4": "IO",
+    "candidates": "일반철도/브래킷/하수강-복선.csv",
+    "definition": ".freeobj(1256) 철도표준라이브러리\\전철전력\\일반철도\\브래킷\\하수강-복선.csv",
+    "status": "MEASURED",
+    "sha256": "e9af37468f6ac43b2ab5e1fd9eafeb1514fa667b17f01932211f6c9d1cc12bf4",
+    "bounds": {
+      "min_xyz": [
+        -0.225,
+        4.903,
+        -0.075
+      ],
+      "max_xyz": [
+        5.588,
+        8.06,
+        0.075
+      ],
+      "extent_xyz": [
+        5.813,
+        3.157000000000001,
+        0.15
+      ],
+      "center_xyz": [
+        2.6815,
+        6.4815000000000005,
+        0.0
+      ]
+    },
+    "height_m": 3.157000000000001,
+    "width_m": 5.813,
+    "depth_m": 0.15,
+    "reach_negative": 0.225,
+    "reach_positive": 5.588,
+    "x_midpoint_m": 2.6815,
+    "reach_difference_m": 5.363,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1268,
+    "filename": "하수강-II",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "하수강브래킷",
+    "category3": "",
+    "category4": "II",
+    "candidates": "cako250/토공/브래킷/하수강-II.csv",
+    "definition": ".freeobj(1268) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\하수강-II.csv",
+    "status": "MEASURED",
+    "sha256": "42af659c2e77515c5e1c34c97f3c86cebc52b522fd976776c9e6c56450b81d0e",
+    "bounds": {
+      "min_xyz": [
+        -0.307,
+        4.892,
+        -0.075
+      ],
+      "max_xyz": [
+        4.607,
+        7.999,
+        0.075
+      ],
+      "extent_xyz": [
+        4.914000000000001,
+        3.1069999999999993,
+        0.15
+      ],
+      "center_xyz": [
+        2.15,
+        6.4455,
+        0.0
+      ]
+    },
+    "height_m": 3.1069999999999993,
+    "width_m": 4.914000000000001,
+    "depth_m": 0.15,
+    "reach_negative": 0.307,
+    "reach_positive": 4.607,
+    "x_midpoint_m": 2.15,
+    "reach_difference_m": 4.3,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1269,
+    "filename": "하수강-OO",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "하수강브래킷",
+    "category3": "",
+    "category4": "OO",
+    "candidates": "cako250/토공/브래킷/하수강-OO.csv",
+    "definition": ".freeobj(1269) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\하수강-OO.csv",
+    "status": "MEASURED",
+    "sha256": "78b857bbdb80e4b7abc0beb820b70df90695abfa1d2bd693c5ace0b96d04bdf5",
+    "bounds": {
+      "min_xyz": [
+        -1.27,
+        4.844,
+        -0.075
+      ],
+      "max_xyz": [
+        5.57,
+        7.999,
+        0.075
+      ],
+      "extent_xyz": [
+        6.84,
+        3.1549999999999994,
+        0.15
+      ],
+      "center_xyz": [
+        2.1500000000000004,
+        6.4215,
+        0.0
+      ]
+    },
+    "height_m": 3.1549999999999994,
+    "width_m": 6.84,
+    "depth_m": 0.15,
+    "reach_negative": 1.27,
+    "reach_positive": 5.57,
+    "x_midpoint_m": 2.1500000000000004,
+    "reach_difference_m": 4.300000000000001,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1270,
+    "filename": "I-G21",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "하수강브래킷",
+    "category3": "",
+    "category4": "I",
+    "candidates": "cako250/토공/브래킷/I-G21.csv",
+    "definition": ".freeobj(1270) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\I-G21.csv",
+    "status": "MEASURED",
+    "sha256": "768f4a118e6b80296c25f29fab1d7491327ae2c815f31122f927469cca1d1ab9",
+    "bounds": {
+      "min_xyz": [
+        -3.478,
+        4.853,
+        -0.275
+      ],
+      "max_xyz": [
+        0.254,
+        7.953,
+        0.275
+      ],
+      "extent_xyz": [
+        3.732,
+        3.1000000000000005,
+        0.55
+      ],
+      "center_xyz": [
+        -1.612,
+        6.4030000000000005,
+        0.0
+      ]
+    },
+    "height_m": 3.1000000000000005,
+    "width_m": 3.732,
+    "depth_m": 0.55,
+    "reach_negative": 3.478,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.612,
+    "reach_difference_m": -3.224,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1271,
+    "filename": "O-G21",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "하수강브래킷",
+    "category3": "",
+    "category4": "O",
+    "candidates": "cako250/토공/브래킷/O-G21.csv",
+    "definition": ".freeobj(1271) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\O-G21.csv",
+    "status": "MEASURED",
+    "sha256": "c1cd902316b5c703b1a505b14249fd526a6445e574d40eec5e93448a68b06901",
+    "bounds": {
+      "min_xyz": [
+        -3.478,
+        4.853,
+        -0.275
+      ],
+      "max_xyz": [
+        1.147,
+        7.953,
+        0.275
+      ],
+      "extent_xyz": [
+        4.625,
+        3.1000000000000005,
+        0.55
+      ],
+      "center_xyz": [
+        -1.1655000000000002,
+        6.4030000000000005,
+        0.0
+      ]
+    },
+    "height_m": 3.1000000000000005,
+    "width_m": 4.625,
+    "depth_m": 0.55,
+    "reach_negative": 3.478,
+    "reach_positive": 1.147,
+    "x_midpoint_m": -1.1655000000000002,
+    "reach_difference_m": -2.3310000000000004,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1272,
+    "filename": "I-G30",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.0",
+    "category4": "I",
+    "candidates": "cako250/토공/브래킷/I-G30.csv",
+    "definition": ".freeobj(1272) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\I-G30.csv",
+    "status": "MEASURED",
+    "sha256": "2ee61270544869972802a1ec12e9fa64e7ad3ede61e7476dc5c08adefbf20604",
+    "bounds": {
+      "min_xyz": [
+        -3.143,
+        4.853,
+        -0.124
+      ],
+      "max_xyz": [
+        0.254,
+        6.241,
+        0.124
+      ],
+      "extent_xyz": [
+        3.397,
+        1.388,
+        0.248
+      ],
+      "center_xyz": [
+        -1.4445,
+        5.547,
+        0.0
+      ]
+    },
+    "height_m": 1.388,
+    "width_m": 3.397,
+    "depth_m": 0.248,
+    "reach_negative": 3.143,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.4445,
+    "reach_difference_m": -2.889,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1274,
+    "filename": "I-G35",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.5",
+    "category4": "I",
+    "candidates": "cako250/토공/브래킷/I-G35.csv",
+    "definition": ".freeobj(1274) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\I-G35.csv",
+    "status": "MEASURED",
+    "sha256": "905e79dfe778ec65500052be6a0370d8b58778b5082250f9789c1700d0808cd0",
+    "bounds": {
+      "min_xyz": [
+        -3.567,
+        4.733,
+        -0.063
+      ],
+      "max_xyz": [
+        0.254,
+        6.441,
+        0.063
+      ],
+      "extent_xyz": [
+        3.821,
+        1.7080000000000002,
+        0.126
+      ],
+      "center_xyz": [
+        -1.6565,
+        5.587,
+        0.0
+      ]
+    },
+    "height_m": 1.7080000000000002,
+    "width_m": 3.821,
+    "depth_m": 0.126,
+    "reach_negative": 3.567,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.6565,
+    "reach_difference_m": -3.313,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1275,
+    "filename": "O-G35",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "일반용 브래킷",
+    "category3": "3.5",
+    "category4": "O",
+    "candidates": "cako250/토공/브래킷/O-G35.csv",
+    "definition": ".freeobj(1275) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\O-G35.csv",
+    "status": "MEASURED",
+    "sha256": "e4e7e21ebe8e02c05f44013fd18c04971f84adfef0cbf3486b0a47d0f9ab50b5",
+    "bounds": {
+      "min_xyz": [
+        -3.567,
+        4.553,
+        -0.063
+      ],
+      "max_xyz": [
+        1.587,
+        6.441,
+        0.063
+      ],
+      "extent_xyz": [
+        5.154,
+        1.888,
+        0.126
+      ],
+      "center_xyz": [
+        -0.9900000000000001,
+        5.497,
+        0.0
+      ]
+    },
+    "height_m": 1.888,
+    "width_m": 5.154,
+    "depth_m": 0.126,
+    "reach_negative": 3.567,
+    "reach_positive": 1.587,
+    "x_midpoint_m": -0.9900000000000001,
+    "reach_difference_m": -1.9800000000000002,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1276,
+    "filename": "하수강-IO",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "하수강브래킷",
+    "category3": "",
+    "category4": "IO",
+    "candidates": "cako250/토공/브래킷/하수강-IO.csv",
+    "definition": ".freeobj(1276) 철도표준라이브러리\\전철전력\\CAKO250\\토공\\브래킷\\하수강-IO.csv",
+    "status": "MEASURED",
+    "sha256": "4ce184989295084f61c0b40f167f25c7af402cc2d74c7546de98a5440647ce04",
+    "bounds": {
+      "min_xyz": [
+        -0.307,
+        4.844,
+        -0.075
+      ],
+      "max_xyz": [
+        5.57,
+        7.999,
+        0.075
+      ],
+      "extent_xyz": [
+        5.877000000000001,
+        3.1549999999999994,
+        0.15
+      ],
+      "center_xyz": [
+        2.6315,
+        6.4215,
+        0.0
+      ]
+    },
+    "height_m": 3.1549999999999994,
+    "width_m": 5.877000000000001,
+    "depth_m": 0.15,
+    "reach_negative": 0.307,
+    "reach_positive": 5.57,
+    "x_midpoint_m": 2.6315,
+    "reach_difference_m": 5.263,
+    "envelope_bias": "POSITIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1284,
+    "filename": "CAKO250-OPG3.0-F(S)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "3.0",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-F(S).csv",
+    "definition": ".freeobj(1284) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.0-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "24e3071a4cd5659ade58a0a367764d862c93b555148ec45d68fb1b8b4938b577",
+    "bounds": {
+      "min_xyz": [
+        -2.791,
+        5.067,
+        -0.07
+      ],
+      "max_xyz": [
+        0.152,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        2.943,
+        1.3019999999999996,
+        0.14
+      ],
+      "center_xyz": [
+        -1.3195,
+        5.718,
+        0.0
+      ]
+    },
+    "height_m": 1.3019999999999996,
+    "width_m": 2.943,
+    "depth_m": 0.14,
+    "reach_negative": 2.791,
+    "reach_positive": 0.152,
+    "x_midpoint_m": -1.3195,
+    "reach_difference_m": -2.639,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1285,
+    "filename": "CAKO250-OPG3.0-F(L)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "3.0",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-F(L).csv",
+    "definition": ".freeobj(1285) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.0-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "d81c9895a7aa751209e77b83ecb448026135fdc11a798ddf8b0747d84a7dd5d1",
+    "bounds": {
+      "min_xyz": [
+        -2.797,
+        5.066,
+        -0.07
+      ],
+      "max_xyz": [
+        0.626,
+        6.367,
+        0.07
+      ],
+      "extent_xyz": [
+        3.423,
+        1.3010000000000002,
+        0.14
+      ],
+      "center_xyz": [
+        -1.0855000000000001,
+        5.7165,
+        0.0
+      ]
+    },
+    "height_m": 1.3010000000000002,
+    "width_m": 3.423,
+    "depth_m": 0.14,
+    "reach_negative": 2.797,
+    "reach_positive": 0.626,
+    "x_midpoint_m": -1.0855000000000001,
+    "reach_difference_m": -2.1710000000000003,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1286,
+    "filename": "CAKO250-OPG3.5-F(S)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "3.5",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-F(S).csv",
+    "definition": ".freeobj(1286) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.5-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "8f457f883af3d7b51abfcf27c0a4209b9f8991ec014bba7d6883854b7a0ac94f",
+    "bounds": {
+      "min_xyz": [
+        -3.288,
+        4.867,
+        -0.071
+      ],
+      "max_xyz": [
+        0.254,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        3.542,
+        1.5019999999999998,
+        0.14100000000000001
+      ],
+      "center_xyz": [
+        -1.517,
+        5.618,
+        -0.0004999999999999935
+      ]
+    },
+    "height_m": 1.5019999999999998,
+    "width_m": 3.542,
+    "depth_m": 0.14100000000000001,
+    "reach_negative": 3.288,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.517,
+    "reach_difference_m": -3.034,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1287,
+    "filename": "CAKO250-OPG3.5-F(L)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "3.5",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-F(L).csv",
+    "definition": ".freeobj(1287) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.5-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "616e229e725e162758c0a85776d18abfc50b13d01be3dfbc153b213176874634",
+    "bounds": {
+      "min_xyz": [
+        -3.288,
+        4.867,
+        -0.071
+      ],
+      "max_xyz": [
+        0.6,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        3.888,
+        1.5019999999999998,
+        0.14100000000000001
+      ],
+      "center_xyz": [
+        -1.3439999999999999,
+        5.618,
+        -0.0004999999999999935
+      ]
+    },
+    "height_m": 1.5019999999999998,
+    "width_m": 3.888,
+    "depth_m": 0.14100000000000001,
+    "reach_negative": 3.288,
+    "reach_positive": 0.6,
+    "x_midpoint_m": -1.3439999999999999,
+    "reach_difference_m": -2.6879999999999997,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1288,
+    "filename": "CAKO250-OpG2.1-F(S)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "2.1",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-F(S).csv",
+    "definition": ".freeobj(1288) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OpG2.1-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "1c8ab2f25457999eef9abbc32b8e4f710ecb07cf63930cfafba9184acee64d9f",
+    "bounds": {
+      "min_xyz": [
+        -1.947,
+        5.071,
+        -0.07
+      ],
+      "max_xyz": [
+        0.145,
+        6.375,
+        0.07
+      ],
+      "extent_xyz": [
+        2.092,
+        1.3040000000000003,
+        0.14
+      ],
+      "center_xyz": [
+        -0.901,
+        5.723,
+        0.0
+      ]
+    },
+    "height_m": 1.3040000000000003,
+    "width_m": 2.092,
+    "depth_m": 0.14,
+    "reach_negative": 1.947,
+    "reach_positive": 0.145,
+    "x_midpoint_m": -0.901,
+    "reach_difference_m": -1.802,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1289,
+    "filename": "CAKO250-OpG2.1-F(L)",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "인상용 브래킷",
+    "category3": "2.1",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-F(L).csv",
+    "definition": ".freeobj(1289) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OpG2.1-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "ff3ae337440965449dbcaa10e511b1ea2349b4657e802826949e12c53148b480",
+    "bounds": {
+      "min_xyz": [
+        -1.947,
+        5.071,
+        -0.07
+      ],
+      "max_xyz": [
+        0.6,
+        6.375,
+        0.07
+      ],
+      "extent_xyz": [
+        2.547,
+        1.3040000000000003,
+        0.14
+      ],
+      "center_xyz": [
+        -0.6735,
+        5.723,
+        0.0
+      ]
+    },
+    "height_m": 1.3040000000000003,
+    "width_m": 2.547,
+    "depth_m": 0.14,
+    "reach_negative": 1.947,
+    "reach_positive": 0.6,
+    "x_midpoint_m": -0.6735,
+    "reach_difference_m": -1.347,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1290,
+    "filename": "CAKO250-Tn-F(S)",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "인상용브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-Tn-F(S).csv",
+    "definition": ".freeobj(1290) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-Tn-F(S).csv",
+    "status": "MEASURED",
+    "sha256": "519388f0c7569449249fe88de02f34c20839f5c34297f03cef36e570cae04245",
+    "bounds": {
+      "min_xyz": [
+        -1.939,
+        4.921,
+        -0.07
+      ],
+      "max_xyz": [
+        0.1,
+        5.82,
+        0.07
+      ],
+      "extent_xyz": [
+        2.039,
+        0.899,
+        0.14
+      ],
+      "center_xyz": [
+        -0.9195,
+        5.3705,
+        0.0
+      ]
+    },
+    "height_m": 0.899,
+    "width_m": 2.039,
+    "depth_m": 0.14,
+    "reach_negative": 1.939,
+    "reach_positive": 0.1,
+    "x_midpoint_m": -0.9195,
+    "reach_difference_m": -1.839,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1291,
+    "filename": "CAKO250-Tn-F(L)",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "인상용브래킷",
+    "category3": "",
+    "category4": "F",
+    "candidates": "cako250/브래킷/CAKO250-Tn-F(L).csv",
+    "definition": ".freeobj(1291) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-Tn-F(L).csv",
+    "status": "MEASURED",
+    "sha256": "317a64528bce8e6b5e29e49b006ad4fbbb0388f281b9973570d9fc7e194365c4",
+    "bounds": {
+      "min_xyz": [
+        -1.939,
+        4.921,
+        -0.07
+      ],
+      "max_xyz": [
+        0.498,
+        5.82,
+        0.07
+      ],
+      "extent_xyz": [
+        2.4370000000000003,
+        0.899,
+        0.14
+      ],
+      "center_xyz": [
+        -0.7205,
+        5.3705,
+        0.0
+      ]
+    },
+    "height_m": 0.899,
+    "width_m": 2.4370000000000003,
+    "depth_m": 0.14,
+    "reach_negative": 1.939,
+    "reach_positive": 0.498,
+    "x_midpoint_m": -0.7205,
+    "reach_difference_m": -1.441,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1296,
+    "filename": "CAKO250-OPG3.0-AJ-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "3.0",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-AJ-I.csv",
+    "definition": ".freeobj(1296) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.0-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "190eb9fd4eef02b7df611a93b152412efb52b866a74a944229bdc6b9bcec3acf",
+    "bounds": {
+      "min_xyz": [
+        -2.791,
+        5.067,
+        -0.07
+      ],
+      "max_xyz": [
+        0.254,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        3.045,
+        1.3019999999999996,
+        0.14
+      ],
+      "center_xyz": [
+        -1.2685,
+        5.718,
+        0.0
+      ]
+    },
+    "height_m": 1.3019999999999996,
+    "width_m": 3.045,
+    "depth_m": 0.14,
+    "reach_negative": 2.791,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.2685,
+    "reach_difference_m": -2.537,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1297,
+    "filename": "CAKO250-OPG3.0-AJ-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "3.0",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-AJ-O.csv",
+    "definition": ".freeobj(1297) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.0-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "6cafd7062ee890ffa3fa4c106473b9232a306ebc877562bb8eeacee5a6f97486",
+    "bounds": {
+      "min_xyz": [
+        -2.824,
+        5.066,
+        -0.07
+      ],
+      "max_xyz": [
+        1.064,
+        6.367,
+        0.07
+      ],
+      "extent_xyz": [
+        3.888,
+        1.3010000000000002,
+        0.14
+      ],
+      "center_xyz": [
+        -0.8799999999999999,
+        5.7165,
+        0.0
+      ]
+    },
+    "height_m": 1.3010000000000002,
+    "width_m": 3.888,
+    "depth_m": 0.14,
+    "reach_negative": 2.824,
+    "reach_positive": 1.064,
+    "x_midpoint_m": -0.8799999999999999,
+    "reach_difference_m": -1.7599999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1298,
+    "filename": "CAKO250-OPG3.5-AJ-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "3.5",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-AJ-I.csv",
+    "definition": ".freeobj(1298) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.5-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "e73d16e84d673c24c98f26d9b8bbfb7d35df08fde2ae09e3b42b1cd8ee28f817",
+    "bounds": {
+      "min_xyz": [
+        -3.288,
+        4.867,
+        -0.071
+      ],
+      "max_xyz": [
+        0.254,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        3.542,
+        1.5019999999999998,
+        0.14100000000000001
+      ],
+      "center_xyz": [
+        -1.517,
+        5.618,
+        -0.0004999999999999935
+      ]
+    },
+    "height_m": 1.5019999999999998,
+    "width_m": 3.542,
+    "depth_m": 0.14100000000000001,
+    "reach_negative": 3.288,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -1.517,
+    "reach_difference_m": -3.034,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1299,
+    "filename": "CAKO250-OPG3.5-AJ-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "3.5",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-AJ-O.csv",
+    "definition": ".freeobj(1299) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-OPG3.5-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "f91217b4841ab62219ca781e66961fd41c0fe78184a8537e3b2d395353c8d047",
+    "bounds": {
+      "min_xyz": [
+        -3.288,
+        4.864,
+        -0.07
+      ],
+      "max_xyz": [
+        1.125,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        4.413,
+        1.505,
+        0.14
+      ],
+      "center_xyz": [
+        -1.0815,
+        5.6165,
+        0.0
+      ]
+    },
+    "height_m": 1.505,
+    "width_m": 4.413,
+    "depth_m": 0.14,
+    "reach_negative": 3.288,
+    "reach_positive": 1.125,
+    "x_midpoint_m": -1.0815,
+    "reach_difference_m": -2.163,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1323,
+    "filename": "CAKO250-G2.1-AJ-I",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "2.1",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-G2.1-AJ-I.csv",
+    "definition": ".freeobj(1323) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-G2.1-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "cf95a492bf13134405cac2546dc92b8354ff93714a61d5b08754260b3ba572c3",
+    "bounds": {
+      "min_xyz": [
+        -1.958,
+        5.034,
+        -0.07
+      ],
+      "max_xyz": [
+        0.254,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        2.2119999999999997,
+        1.335,
+        0.14
+      ],
+      "center_xyz": [
+        -0.852,
+        5.701499999999999,
+        0.0
+      ]
+    },
+    "height_m": 1.335,
+    "width_m": 2.2119999999999997,
+    "depth_m": 0.14,
+    "reach_negative": 1.958,
+    "reach_positive": 0.254,
+    "x_midpoint_m": -0.852,
+    "reach_difference_m": -1.704,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1324,
+    "filename": "CAKO250-G2.1-AJ-O",
+    "railway": "CAKO250",
+    "structure": "토공",
+    "category2": "에어조인트용 브래킷",
+    "category3": "2.1",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-G2.1-AJ-O.csv",
+    "definition": ".freeobj(1324) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-G2.1-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "0588fbc310fb025489d4d6be4a25a5f28f2899f636c19b8a0761ce7670720e38",
+    "bounds": {
+      "min_xyz": [
+        -1.945,
+        5.066,
+        -0.07
+      ],
+      "max_xyz": [
+        1.049,
+        6.369,
+        0.07
+      ],
+      "extent_xyz": [
+        2.9939999999999998,
+        1.303,
+        0.14
+      ],
+      "center_xyz": [
+        -0.44800000000000006,
+        5.717499999999999,
+        0.0
+      ]
+    },
+    "height_m": 1.303,
+    "width_m": 2.9939999999999998,
+    "depth_m": 0.14,
+    "reach_negative": 1.945,
+    "reach_positive": 1.049,
+    "x_midpoint_m": -0.44800000000000006,
+    "reach_difference_m": -0.8960000000000001,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1325,
+    "filename": "CAKO250-Tn-AJ-I",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "에어조인트용브래킷",
+    "category3": "AJ",
+    "category4": "I",
+    "candidates": "cako250/브래킷/CAKO250-Tn-AJ-I.csv",
+    "definition": ".freeobj(1325) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-Tn-AJ-I.csv",
+    "status": "MEASURED",
+    "sha256": "0b60ac894f7e97302afcba8c46f9621705e0370754783cd0b061c767923396ad",
+    "bounds": {
+      "min_xyz": [
+        -2.014,
+        4.9,
+        -0.069
+      ],
+      "max_xyz": [
+        0.246,
+        5.817,
+        0.071
+      ],
+      "extent_xyz": [
+        2.26,
+        0.9169999999999998,
+        0.14
+      ],
+      "center_xyz": [
+        -0.8839999999999999,
+        5.3585,
+        0.000999999999999994
+      ]
+    },
+    "height_m": 0.9169999999999998,
+    "width_m": 2.26,
+    "depth_m": 0.14,
+    "reach_negative": 2.014,
+    "reach_positive": 0.246,
+    "x_midpoint_m": -0.8839999999999999,
+    "reach_difference_m": -1.7679999999999998,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1326,
+    "filename": "CAKO250-Tn-AJ-O",
+    "railway": "CAKO250",
+    "structure": "터널",
+    "category2": "에어조인트용브래킷",
+    "category3": "AJ",
+    "category4": "O",
+    "candidates": "cako250/브래킷/CAKO250-Tn-AJ-O.csv",
+    "definition": ".freeobj(1326) 철도표준라이브러리\\전철전력\\CAKO250\\브래킷\\CAKO250-Tn-AJ-O.csv",
+    "status": "MEASURED",
+    "sha256": "05f96069633362df56528e91d641ec8092d3aca9eb3f7de0fde51d837d096d60",
+    "bounds": {
+      "min_xyz": [
+        -2.025,
+        4.9,
+        -0.07
+      ],
+      "max_xyz": [
+        1.025,
+        5.817,
+        0.071
+      ],
+      "extent_xyz": [
+        3.05,
+        0.9169999999999998,
+        0.14100000000000001
+      ],
+      "center_xyz": [
+        -0.5,
+        5.3585,
+        0.0004999999999999935
+      ]
+    },
+    "height_m": 0.9169999999999998,
+    "width_m": 3.05,
+    "depth_m": 0.14100000000000001,
+    "reach_negative": 2.025,
+    "reach_positive": 1.025,
+    "x_midpoint_m": -0.5,
+    "reach_difference_m": -1.0,
+    "envelope_bias": "NEGATIVE_X",
+    "installation_anchors_verified": false
+  }
+]
