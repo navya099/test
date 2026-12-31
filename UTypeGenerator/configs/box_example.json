@@ -1,0 +1,9 @@
+{
+  "inner_width": 10.0,
+  "inner_height": 7.0,
+  "wall_thickness": 0.5,
+  "slab_thickness": 0.8,
+  "roof_thickness": 0.8,
+  "track_offset": 0.7,
+  "center_offset": 2.35
+}

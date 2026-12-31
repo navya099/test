@@ -54,3 +54,24 @@ This is a constant offset, not automatic variable track-spacing extraction.
 Replace all 12 objects in the existing UTYPE directory. Route Viewer verification
 is pending. Existing example retains zero offset. Internal seam checks are not
 an independent measurement of OpenBVE rendering.
+
+## U-05-A BOX section (2026-12-24)
+
+Independent section module; existing U-04-C-1 engine and CLI unchanged.
+
+```
+python -m unittest discover -s tests -v
+python -m utype.box_section configs/box_example.json -o box_preview/section.json
+```
+
+Coordinates are lateral right / vertical up in metres relative to Rail 0.
+Outer and inner loops are CCW; inner loop represents the void. For future
+3D meshing, inner surface winding must be reversed relative to outer.
+Default clear width 10 m, clear height 7 m measured from slab top, wall
+0.5 m, base and roof 0.8 m, track offset 0.7 m, center offset +2.35 m.
+Concrete area 24.6 m2. These are prototype dimensions, not clearance approval.
+U-type wall tops must match the BOX roof underside at the interface; the
+existing U-type example ends at 6 m, so it needs a 7 m interface profile
+(or a different BOX height) in U-05-C. No automatic transition yet.
+U-05-A outputs section JSON only; BOX mesh, CSV and runtime validation are
+subsequent stages. 23 tests passed in the build environment; Windows pending.
