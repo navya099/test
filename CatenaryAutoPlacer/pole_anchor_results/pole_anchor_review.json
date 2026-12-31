@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "catalog_sha256": "11c4b340dd4463c8ed92943861034a49b4aabef75ea9ca472e591c993f1325e3",
+  "objects": [
+    {
+      "index": 619,
+      "component": "pole",
+      "path": "고속철도/지지물/전주/H형주-208X202.csv",
+      "definition": ".freeobj(619) 철도표준라이브러리\\전철전력\\고속철도\\지지물\\전주\\H형주-208X202.csv",
+      "sha256": "2b6a8c7d99d7d743ccd109370535ebdd4d15c4b54e04d66f0f519526142a0c52",
+      "filename": "H형주-208X202",
+      "bounds": {
+        "min_xyz": [
+          -0.378,
+          -3.637,
+          -0.375
+        ],
+        "max_xyz": [
+          0.378,
+          7.178,
+          0.375
+        ],
+        "extent_xyz": [
+          0.756,
+          10.815,
+          0.75
+        ],
+        "center_xyz": [
+          0.0,
+          1.7705,
+          0.0
+        ]
+      },
+      "section_count": 218,
+      "sample_spacing_m": 0.04983870967741935,
+      "shaft_axis_xz_candidate": [
+        -0.0030000000000000027,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.25,
+        0.25
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -3.637,
+        -0.4971612903225813
+      ],
+      "transition_interval_y": [
+        -0.4971612903225813,
+        -0.4473225806451615
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 7.178,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 620,
+      "component": "pole",
+      "path": "고속철도/지지물/전주/H형주-250X255.csv",
+      "definition": ".freeobj(620) 철도표준라이브러리\\전철전력\\고속철도\\지지물\\전주\\H형주-250X255.csv",
+      "sha256": "ec249ddfae4a8d47a97e1d253b9ad41c3e375a0585f9e0cce92df1e87e587b9a",
+      "filename": "H형주-250X255",
+      "bounds": {
+        "min_xyz": [
+          -0.451,
+          0.069,
+          -0.375
+        ],
+        "max_xyz": [
+          0.302,
+          9.13,
+          0.375
+        ],
+        "extent_xyz": [
+          0.753,
+          9.061,
+          0.75
+        ],
+        "center_xyz": [
+          -0.07450000000000001,
+          4.599500000000001,
+          0.0
+        ]
+      },
+      "section_count": 183,
+      "sample_spacing_m": 0.04978571428571429,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.25,
+        0.25
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        0.069,
+        0.1187857142857143
+      ],
+      "transition_interval_y": [
+        0.1187857142857143,
+        0.1685714285714286
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 9.13,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1300,
+      "component": "pole",
+      "path": "공통/기둥/H형주_250x250_9m.csv",
+      "definition": ".freeobj(1300) 철도표준라이브러리\\전철전력\\공통\\기둥\\H형주_250x250_9m.csv",
+      "sha256": "29bc2bd049288d57f23bbeac28ae8ad4511fdc327db2c7862757d4b40b4bb19b",
+      "filename": "H형주_250x250_9m",
+      "bounds": {
+        "min_xyz": [
+          -0.326,
+          -0.381,
+          -0.325
+        ],
+        "max_xyz": [
+          0.324,
+          8.664,
+          0.325
+        ],
+        "extent_xyz": [
+          0.65,
+          9.045,
+          0.65
+        ],
+        "center_xyz": [
+          -0.0010000000000000009,
+          4.1415,
+          0.0
+        ]
+      },
+      "section_count": 182,
+      "sample_spacing_m": 0.04997237569060774,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.25,
+        0.25
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.33102762430939225
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.664,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1370,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P10-9m.csv",
+      "definition": ".freeobj(1370) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-9m.csv",
+      "sha256": "7961e49346fdf4d50c3e4349c9be06be437ef5edc6560296f47500129aa5c2ed",
+      "filename": "강관주-P10-9m",
+      "bounds": {
+        "min_xyz": [
+          -0.325,
+          -0.381,
+          -0.281
+        ],
+        "max_xyz": [
+          0.325,
+          8.619,
+          0.281
+        ],
+        "extent_xyz": [
+          0.65,
+          9.0,
+          0.562
+        ],
+        "center_xyz": [
+          0.0,
+          4.119,
+          0.0
+        ]
+      },
+      "section_count": 181,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.268,
+        0.232
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.331
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1371,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P10-8.5m.csv",
+      "definition": ".freeobj(1371) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-8.5m.csv",
+      "sha256": "68ec09f3b929d52447a3cf83d391c4ebd2ac4e49dba625c2a8f6e50ae104ef1b",
+      "filename": "강관주-P10-8.5m",
+      "bounds": {
+        "min_xyz": [
+          -0.325,
+          -0.381,
+          -0.281
+        ],
+        "max_xyz": [
+          0.325,
+          8.119,
+          0.281
+        ],
+        "extent_xyz": [
+          0.65,
+          8.5,
+          0.562
+        ],
+        "center_xyz": [
+          0.0,
+          3.8689999999999998,
+          0.0
+        ]
+      },
+      "section_count": 171,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.268,
+        0.232
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.331
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.119,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1372,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P10-8m.csv",
+      "definition": ".freeobj(1372) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-8m.csv",
+      "sha256": "06d2b698997f2d9e7903c968c5adde76bac24eeb26a5781ff00b33caa3ccbcf1",
+      "filename": "강관주-P10-8m",
+      "bounds": {
+        "min_xyz": [
+          -0.375,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          0.375,
+          7.619,
+          0.313
+        ],
+        "extent_xyz": [
+          0.75,
+          10.0,
+          0.649
+        ],
+        "center_xyz": [
+          0.0,
+          2.6189999999999998,
+          -0.01150000000000001
+        ]
+      },
+      "section_count": 201,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        -0.006500000000000006,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.267,
+        0.232
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -2.381,
+        -0.3809999999999998
+      ],
+      "transition_interval_y": [
+        -0.3809999999999998,
+        -0.33099999999999996
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 7.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1375,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P12-9m.csv",
+      "definition": ".freeobj(1375) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-9m.csv",
+      "sha256": "635ef4ca539644f2b7bf2f71db713c1fdc27b9bca048ff2a84cf1653a537afe2",
+      "filename": "강관주-P12-9m",
+      "bounds": {
+        "min_xyz": [
+          -0.332,
+          -0.381,
+          -0.281
+        ],
+        "max_xyz": [
+          0.318,
+          8.619,
+          0.281
+        ],
+        "extent_xyz": [
+          0.65,
+          9.0,
+          0.562
+        ],
+        "center_xyz": [
+          -0.007000000000000006,
+          4.119,
+          0.0
+        ]
+      },
+      "section_count": 181,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.318,
+        0.276
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.331
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1376,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P12-8.5m.csv",
+      "definition": ".freeobj(1376) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-8.5m.csv",
+      "sha256": "b972795d5ea48517ee2813b1d847c0efdeabffe119522f30e930496d26c4203d",
+      "filename": "강관주-P12-8.5m",
+      "bounds": {
+        "min_xyz": [
+          -0.332,
+          -0.381,
+          -0.281
+        ],
+        "max_xyz": [
+          0.318,
+          8.119,
+          0.281
+        ],
+        "extent_xyz": [
+          0.65,
+          8.5,
+          0.562
+        ],
+        "center_xyz": [
+          -0.007000000000000006,
+          3.8689999999999998,
+          0.0
+        ]
+      },
+      "section_count": 171,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.318,
+        0.276
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.331
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.119,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1377,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P12-8M.csv",
+      "definition": ".freeobj(1377) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-8m.csv",
+      "sha256": "c8495f3da677c509a1f67e8778de581e901fc62cbec0346c9088b0f7836c35d0",
+      "filename": "강관주-P12-8m",
+      "bounds": {
+        "min_xyz": [
+          -0.375,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          0.375,
+          7.619,
+          0.313
+        ],
+        "extent_xyz": [
+          0.75,
+          10.0,
+          0.649
+        ],
+        "center_xyz": [
+          0.0,
+          2.6189999999999998,
+          -0.01150000000000001
+        ]
+      },
+      "section_count": 201,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        -0.007000000000000006,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.32,
+        0.278
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -2.381,
+        -0.3809999999999998
+      ],
+      "transition_interval_y": [
+        -0.3809999999999998,
+        -0.33099999999999996
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 7.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1379,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P12-7m.csv",
+      "definition": ".freeobj(1379) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-7m.csv",
+      "sha256": "25f9278d92311661c4d9f3515685e8a3145029e99b822be3ce71a66d98b1b7f5",
+      "filename": "강관주-P12-7m",
+      "bounds": {
+        "min_xyz": [
+          -0.375,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          0.375,
+          6.619,
+          0.313
+        ],
+        "extent_xyz": [
+          0.75,
+          9.0,
+          0.649
+        ],
+        "center_xyz": [
+          0.0,
+          2.1189999999999998,
+          -0.01150000000000001
+        ]
+      },
+      "section_count": 181,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        -0.007000000000000006,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.32,
+        0.278
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -2.381,
+        -0.3809999999999998
+      ],
+      "transition_interval_y": [
+        -0.3809999999999998,
+        -0.33099999999999996
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 6.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1380,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P14-9m.csv",
+      "definition": ".freeobj(1380) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P14-9m.csv",
+      "sha256": "e4ed219e0ce7dedb32a0f5c4a2a60156214f15552be18efaa048996362357ea3",
+      "filename": "강관주-P14-9m",
+      "bounds": {
+        "min_xyz": [
+          -0.375,
+          -2.381,
+          -0.375
+        ],
+        "max_xyz": [
+          0.375,
+          8.651,
+          0.375
+        ],
+        "extent_xyz": [
+          0.75,
+          11.032,
+          0.75
+        ],
+        "center_xyz": [
+          0.0,
+          3.135,
+          0.0
+        ]
+      },
+      "section_count": 222,
+      "sample_spacing_m": 0.0499185520361991,
+      "shaft_axis_xz_candidate": [
+        -0.0010000000000000009,
+        0.0
+      ],
+      "shaft_width_xz_candidate": [
+        0.36,
+        0.312
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -2.381,
+        -0.38425791855203606
+      ],
+      "transition_interval_y": [
+        -0.38425791855203606,
+        -0.33433936651583673
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.651,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1385,
+      "component": "pole",
+      "path": "공통/기둥/강관주-P16-9m.csv",
+      "definition": ".freeobj(1385) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P16-9m.csv",
+      "sha256": "fdacbc5ed19aabc5ac87080a635984868dd759338cbd34b90eef4936851b0037",
+      "filename": "강관주-P16-9m",
+      "bounds": {
+        "min_xyz": [
+          -0.5,
+          -0.381,
+          -0.4330127018922193
+        ],
+        "max_xyz": [
+          0.5,
+          8.619,
+          0.43301270189221935
+        ],
+        "extent_xyz": [
+          1.0,
+          9.0,
+          0.8660254037844386
+        ],
+        "center_xyz": [
+          0.0,
+          4.119,
+          2.7755575615628914e-17
+        ]
+      },
+      "section_count": 181,
+      "sample_spacing_m": 0.05,
+      "shaft_axis_xz_candidate": [
+        0.0,
+        1.3877787807814457e-17
+      ],
+      "shaft_width_xz_candidate": [
+        0.4064,
+        0.35195272409799583
+      ],
+      "shaft_center_max_deviation_m": 0.0,
+      "lower_widened_region_candidate_y": [
+        -0.381,
+        -0.381
+      ],
+      "transition_interval_y": [
+        -0.381,
+        -0.331
+      ],
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "pole_top_y": 8.619,
+      "foundation_bottom_y": null,
+      "foundation_top_y": null,
+      "ground_reference_y": null,
+      "shaft_axis_xz": null,
+      "beam_connection_xyz": null,
+      "bracket_mount_zone": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    }
+  ]
+}

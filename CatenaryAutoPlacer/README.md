@@ -58,3 +58,7 @@ Run `python pipeline_runner.py --extraction-dir baseline --objects-zip <zip> --r
 
 ## C03-5-1 review preparation
 Run `python review_catalog.py integrated_results/geometry_catalog.json --objects-zip PATH -o NEW_DIRECTORY`. Open index.html for the object list and three local-axis wireframe SVG projections. Red dot is local origin, not an anchor. Review ledger is pending-only; editing, approval and anchor validation are future stages. Changed ZIP hashes stop generation; a failed run may leave partial files, use a new output directory. No texture, hidden-line removal or OpenBVE rendering. Existing pipeline is unchanged.
+
+## C03-5-2
+`python pole_anchor_analyzer.py integrated_results/geometry_catalog.json --objects-zip PATH -o NEW_DIR`
+Dense horizontal sections at <= 0.05 m by default; mid-height envelope median center and widths are provisional shaft candidates. Lower contiguous widened region uses 1.5x median width plus 0.01 m threshold; transition interval is sampling evidence, not a foundation or ground determination. No approval or placement is granted. Source ZIP identity and bounds checked. Output includes JSON, CSV and dense section evidence. Existing output directory rejected. No extra dependencies.
