@@ -90,3 +90,16 @@ Expected 12 objects (6 U-TYPE + 6 BOX), 1128 triangles. Contiguous 25 m aligned 
 
 Run `python main.py samples/bve_alignment.txt configs/composite_optimized.json --composite -o output_optimized`.
 The new boolean `remove_internal_caps` defaults to false for compatibility. With true, internal caps are removed, exposed BOX roof ends retained, and BOX outer edges split at mixed joints to avoid T-junctions. The 300 m example has 12 objects and 980 triangles (148 fewer). Individual optimized objects are intentionally open at internal joints; the assembled surface is closed. Tests reconstruct exported CSV geometry in a common frame and weld rounded coordinates (5 decimal places) for topology checks. Actual Route Viewer rendering remains to be verified. Standalone modes are unchanged.
+
+## U-05-E regression
+
+Engine source unchanged from U-05-D. Run `python -m unittest discover -s tests -v`.
+The new matrix covers 189 constant-radius/grade/offset combinations and four
+variable-radius/grade cases, with U/BOX/U transitions. Synthetic anchors use
+chord midpoint directions; this is not an OpenBVE runtime emulator. CSV vertices
+are restored to world coordinates and welded at five decimal places, checked
+for closed oriented topology, duplicate triangles and seam tolerance 1e-5 m.
+Asymmetric walls are tested only in the standalone U generator; composite
+configuration still uses symmetric heights. No new cant support.
+For real-route bidirectional preview:
+`python main.py samples/bve_alignment.txt configs/composite_bidirectional.json --composite -o output_bidirectional`

@@ -1,0 +1,33 @@
+{
+  "inner_width": 10.0,
+  "wall_thickness": 0.5,
+  "slab_thickness": 0.8,
+  "track_offset": 0.7,
+  "center_offset": 2.35,
+  "sample_interval": 5,
+  "chunk_length": 25,
+  "segments": [
+    {
+      "type": "utype",
+      "start_sta": 1800,
+      "end_sta": 1900,
+      "start_height": 0.5,
+      "end_height": 7
+    },
+    {
+      "type": "box",
+      "start_sta": 1900,
+      "end_sta": 2000,
+      "inner_height": 7,
+      "roof_thickness": 0.8
+    },
+    {
+      "type": "utype",
+      "start_sta": 2000,
+      "end_sta": 2100,
+      "start_height": 7,
+      "end_height": 0.5
+    }
+  ],
+  "remove_internal_caps": true
+}
