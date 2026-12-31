@@ -1,0 +1,392 @@
+{
+  "summary": {
+    "status": "PASS",
+    "input_mode": "extraction_snapshot",
+    "error": null,
+    "baseline_checks": 60,
+    "repeat_checks": 33,
+    "peak_memory_supported": false
+  },
+  "comparisons": [
+    {
+      "run": 1,
+      "file": "beam_results/beam_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "beam_results/beam_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "beam_results/beam_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "beam_results/beam_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "beam_results/beam_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "bracket_results/bracket_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "bracket_results/bracket_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "bracket_results/bracket_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "bracket_results/bracket_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "bracket_results/bracket_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "geometry_results/geometry_report.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "geometry_results/geometry_report.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "geometry_results/geometry_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/geometry_catalog.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/geometry_catalog.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/integration_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/placement_readiness.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/review_required.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "integrated_results/validation.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "pole_results/pole_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "pole_results/pole_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "pole_results/pole_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "pole_results/pole_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "pole_results/pole_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/beams.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/brackets.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/catalog.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/excluded.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/poles.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 1,
+      "file": "results/validation.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "beam_results/beam_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "beam_results/beam_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "beam_results/beam_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "beam_results/beam_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "beam_results/beam_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "bracket_results/bracket_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "bracket_results/bracket_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "bracket_results/bracket_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "bracket_results/bracket_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "bracket_results/bracket_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "geometry_results/geometry_report.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "geometry_results/geometry_report.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "geometry_results/geometry_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/geometry_catalog.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/geometry_catalog.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/integration_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/placement_readiness.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/review_required.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "integrated_results/validation.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "pole_results/pole_anchor_candidates.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "pole_results/pole_cross_sections.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "pole_results/pole_geometry.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "pole_results/pole_geometry.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "pole_results/pole_summary.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/beams.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/brackets.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/catalog.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/excluded.csv",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/poles.json",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "run": 2,
+      "file": "results/validation.json",
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "metrics": [
+    {
+      "stage": "unit_tests",
+      "seconds": 2.113108,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/catalog",
+      "seconds": 1.198758,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/geometry",
+      "seconds": 2.083431,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/pole",
+      "seconds": 1.158929,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/beam",
+      "seconds": 1.288157,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/bracket",
+      "seconds": 3.126867,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_01/integration",
+      "seconds": 1.783689,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/catalog",
+      "seconds": 1.173306,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/geometry",
+      "seconds": 2.010765,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/pole",
+      "seconds": 1.191744,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/beam",
+      "seconds": 1.50772,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/bracket",
+      "seconds": 3.005285,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    },
+    {
+      "stage": "run_02/integration",
+      "seconds": 1.128543,
+      "exit_code": 0,
+      "peak_memory_bytes": null
+    }
+  ]
+}

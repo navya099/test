@@ -52,3 +52,6 @@ The builder checks index coverage, identity, archive object SHA256, bounds and s
 
 ## C03-4-6-FIX1
 Integration JSON files now use explicit UTF-8 bytes and LF, retaining the existing serialization options. CSV output already uses explicit newline handling and is unchanged. All six integration outputs match the original Linux baseline byte-for-byte. Windows hash verification remains pending. Run the same CLI and unittest commands as C03-4-6.
+
+## C03-4-7
+Run `python pipeline_runner.py --extraction-dir baseline --objects-zip <zip> --repeat 2 -o <new-directory>` or replace `--extraction-dir baseline` with `--index-xlsx <xlsx>` for full extraction. Output must not exist. Legacy JSON outputs are normalized to LF before downstream hashing; frozen modules are unchanged. Strict comparison requires exact bytes. Cloud snapshot run passed 60 baseline and 33 repeat comparisons. Available XLSX copies did not reproduce the approved 106 matches (43 and 0 respectively); full XLSX validation requires the Windows original. Peak memory is not measured (null). Execution logs and timing are diagnostic, not deterministic artifacts.

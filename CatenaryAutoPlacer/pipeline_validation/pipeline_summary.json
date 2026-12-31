@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "input_mode": "extraction_snapshot",
+  "error": null,
+  "baseline_checks": 60,
+  "repeat_checks": 33,
+  "peak_memory_supported": false
+}
