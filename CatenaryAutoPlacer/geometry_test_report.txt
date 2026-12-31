@@ -15,8 +15,18 @@ test_encoding (test_geometry.GeometryTests.test_encoding) ... ok
 test_mesh_scope (test_geometry.GeometryTests.test_mesh_scope) ... ok
 test_nonfinite (test_geometry.GeometryTests.test_nonfinite) ... ok
 test_unsupported_transform (test_geometry.GeometryTests.test_unsupported_transform) ... ok
+test_cube (test_transforms.TransformTests.test_cube) ... ok
+test_cylinder (test_transforms.TransformTests.test_cylinder) ... ok
+test_future_vertex (test_transforms.TransformTests.test_future_vertex) ... ok
+test_invalid (test_transforms.TransformTests.test_invalid) ... ok
+test_open_cylinder (test_transforms.TransformTests.test_open_cylinder) ... ok
+test_order (test_transforms.TransformTests.test_order) ... ok
+test_rotate (test_transforms.TransformTests.test_rotate) ... ok
+test_scope (test_transforms.TransformTests.test_scope) ... ok
+test_shear (test_transforms.TransformTests.test_shear) ... ok
+test_translate (test_transforms.TransformTests.test_translate) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.087s
+Ran 27 tests in 0.145s
 
 OK

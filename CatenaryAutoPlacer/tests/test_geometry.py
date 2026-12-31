@@ -8,7 +8,7 @@ class GeometryTests(unittest.TestCase):
     def test_mesh_scope(self):
         with self.assertRaises(ValueError): parse(b'CreateMeshBuilder\nAddVertex,0,0,0\nCreateMeshBuilder\nAddFace,0,0,0')
     def test_unsupported_transform(self):
-        with self.assertRaisesRegex(ValueError,'Unsupported command'): parse(b'CreateMeshBuilder\nAddVertex,0,0,0\nTranslate,1,2,3')
+        with self.assertRaisesRegex(ValueError,'Unsupported command'): parse(b'CreateMeshBuilder\nAddVertex,0,0,0\nUnknownTransform,1,2,3')
     def test_nonfinite(self):
         with self.assertRaises(ValueError): parse(b'CreateMeshBuilder\nAddVertex,nan,0,0')
     def test_encoding(self):

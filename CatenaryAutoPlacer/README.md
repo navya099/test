@@ -26,3 +26,7 @@ python -m unittest discover -s tests -v
 ```
 
 Python standard library only for geometry analysis. Exact case-insensitive archive path match; no filename fallback. Reports JSON/CSV bounding boxes in object-local XYZ, mesh/vertex/face counts and SHA-256. Unsupported commands fail closed and mark REVIEW. Transform and primitive support is deferred to C03-4-2. No installation anchors inferred; catalog remains unchanged. Texture/material rendering is not validated. Included report is from the uploaded archive, not the local Windows archive.
+
+## C03-4-2
+Adds position-only Translate/Rotate/Scale/Mirror/Shear and All variants, Cube and Cylinder. Explicit numeric arguments required. Cube uses half extents; cylinder uses centered height and signed end radii. Synthetic tests check these conventions; exact OpenBVE primitive tessellation, winding, normals and rendering are not verified. Not a full object renderer. Installation anchors remain unverified.
+Run the same geometry_analyzer.py command as C03-4-1 and `python -m unittest discover -s tests -v` (27 tests). Actual 106-object JSON report is identical to C03-4-1.

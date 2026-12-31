@@ -1,6 +1,7 @@
 """Strict CSV mesh reader for the commands observed in the C03-3 assets."""
 import csv
 import math
+from .transforms import transform, primitive
 
 NON_GEOMETRY = {'setcolor', 'loadtexture', 'settexturecoordinates'}
 
@@ -44,6 +45,20 @@ def parse(data):
                     if len(face) < 3 or any(i < 0 or i >= len(mesh['vertices']) for i in face):
                         raise ValueError('Invalid local face indices')
                     mesh['faces'].append(face)
+            elif cmd.removesuffix('all') in {'translate','rotate','scale','mirror','shear'}:
+                if not meshes: raise ValueError('Missing mesh builder')
+                fn = transform(cmd.removesuffix('all'), args)
+                for mesh in (meshes if cmd.endswith('all') else meshes[-1:]):
+                    mesh['vertices'] = [fn(v) for v in mesh['vertices']]
+                    if not all(math.isfinite(x) for v in mesh['vertices'] for x in v):
+                        raise ValueError('Nonfinite transformed vertex')
+            elif cmd in {'cube','cylinder'}:
+                if not meshes: raise ValueError('Missing mesh builder')
+                mesh = meshes[-1]
+                vertices, faces = primitive(cmd,args)
+                offset = len(mesh['vertices'])
+                mesh['vertices'].extend(vertices)
+                mesh['faces'].extend(tuple(i+offset for i in f) for f in faces)
             elif cmd not in NON_GEOMETRY:
                 raise ValueError('Unsupported command: ' + cmd)
         except ValueError as exc:
