@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "results/catalog.json": "65b597cf6ad339b401832c509b8ae14d6595d5820baf3fd2c2318bdf574a37ea",
+    "geometry_results/geometry_report.json": "9044ad8332f9901c05c484eee93e01223635581a53e3b8f88c3e19969e4557ff",
+    "pole_results/pole_geometry.json": "1991e03de450e8ce7ab413a596ba90e5b09080f745c7f2bccfdb48d504fc4ca5",
+    "pole_results/pole_cross_sections.json": "2cb19dd3488eb919d24d3c7d45fff78104721d18abfa68b08d8407064196b14f",
+    "pole_results/pole_anchor_candidates.json": "6c6efc3ba888ef9aa89e86e80f0edc309c403e84cdf520e20804fa8d0cd72376",
+    "beam_results/beam_geometry.json": "6a2c4944ec964456d997cea87a0b50777ea18e1dde7e8ef2fe5a2aa84b7d2544",
+    "beam_results/beam_cross_sections.json": "f825f6eb177bfe707108d46fe2e5f6f0125490577d46ae64b5b892b98fedc263",
+    "beam_results/beam_anchor_candidates.json": "1d2aba518aeb0d05359b7c9dd517b5e62689eb3c2a4a1438bc190cc44a2c7181",
+    "bracket_results/bracket_geometry.json": "9a5570aaa16d57acb8dc7017a1046b834f77c71da56a120f82e1b5b4c40a24a9",
+    "bracket_results/bracket_cross_sections.json": "b2562ad03fac400ce487e2138326489dcb22a04d3cf704da0d743115445543b5",
+    "bracket_results/bracket_anchor_candidates.json": "73b412f6fe68549a344b6d3732aac60bfb23182d3f1ce750dc503de2613c76f9"
+  },
+  "object_hashes_checked": 106
+}

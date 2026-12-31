@@ -1,0 +1,13 @@
+{
+  "objects": 106,
+  "components": {
+    "bracket": 72,
+    "pole": 12,
+    "beam": 22
+  },
+  "special_review": 9,
+  "placement_ready": 0,
+  "geometry_verified": 0,
+  "anchors_verified": 0,
+  "sections": 1602
+}

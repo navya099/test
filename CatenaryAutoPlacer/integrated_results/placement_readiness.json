@@ -1,0 +1,859 @@
+[
+  {
+    "index": 570,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 571,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 572,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 573,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 574,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 575,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 578,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 579,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 580,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 581,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 619,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 620,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 629,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 630,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 631,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 632,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 633,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 634,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 635,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 636,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 637,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 638,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 639,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 640,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 641,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 642,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 643,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 644,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 645,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 646,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 647,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 648,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 655,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 892,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 893,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 894,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 895,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 896,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 897,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 976,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 977,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 978,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 979,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1130,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POSSIBLE_ASSEMBLY"
+    ]
+  },
+  {
+    "index": 1131,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POSSIBLE_ASSEMBLY"
+    ]
+  },
+  {
+    "index": 1132,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POSSIBLE_ASSEMBLY"
+    ]
+  },
+  {
+    "index": 1133,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POSSIBLE_ASSEMBLY"
+    ]
+  },
+  {
+    "index": 1137,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1139,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1140,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1141,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1142,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1143,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1144,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1145,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "KNOWN_BEAM_ASYMMETRY"
+    ]
+  },
+  {
+    "index": 1146,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1147,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1148,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1149,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1150,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1151,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1177,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1178,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1179,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1180,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1250,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1251,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1252,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1253,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1254,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1255,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1256,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1268,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1269,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1270,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1271,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1272,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1274,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1275,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1276,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1284,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1285,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1286,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1287,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1288,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1289,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1290,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1291,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1296,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1297,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1298,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1299,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1300,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1323,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1324,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1325,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1326,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1370,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1371,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1372,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POLE_HEIGHT_DIFFERENCE"
+    ]
+  },
+  {
+    "index": 1375,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1376,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  },
+  {
+    "index": 1377,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POLE_HEIGHT_DIFFERENCE"
+    ]
+  },
+  {
+    "index": 1379,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POLE_HEIGHT_DIFFERENCE"
+    ]
+  },
+  {
+    "index": 1380,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED",
+      "POLE_HEIGHT_DIFFERENCE"
+    ]
+  },
+  {
+    "index": 1385,
+    "placement_ready": false,
+    "placement_blockers": [
+      "GEOMETRY_UNVERIFIED",
+      "ANCHORS_UNVERIFIED"
+    ]
+  }
+]

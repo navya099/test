@@ -45,3 +45,7 @@ The X-normal face-edge sections are sampled at 0, 5, 10, 25, 50, 75, 90, 95, 100
 ## C03-4-5 — Bracket measurement
 Run `python bracket_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o bracket_results`.
 72 objects expected. X/Y sections: nine relative levels per axis. Reach is measured from local origin, not a mounting point. Envelope bias is not installation direction. All functional anchors and rotation remain null pending review. Run `python -m unittest discover -s tests -v` (46 tests). Prior geometry, pole and beam outputs were regenerated and compared byte-for-byte; see bracket_regression_report.json.
+
+## C03-4-6
+Run `python geometry_catalog_builder.py --objects-zip PATH --root . -o integrated_results`.
+The builder checks index coverage, identity, archive object SHA256, bounds and section candidate consistency. All objects remain blocked for placement. Review rules: pole filename height difference >0.1m, beam height >3m (heuristic, not assembly proof), known 1145 asymmetry. Source report hashes are recorded, not independently authenticated; section geometry is not recalculated by integration. Query with catalog.geometry_loader.GeometryCatalog. Regression compares unchanged baseline files byte-for-byte, excluding README. Use a fresh output directory.
