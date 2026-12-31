@@ -79,3 +79,9 @@ subsequent stages. 23 tests passed in the build environment; Windows pending.
 ## U-05-B BOX standalone mesh
 Run `python main.py samples/bve_alignment.txt configs/box_mesh_example.json --box -o output_box`.
 Copy box CSVs to Railway/Object/BOX and merge generated route fragments into a test route (replace overlapping U-TYPE placements, do not overlay them). Default indices 11000–11011. Each chunk has hollow ring end caps; shared caps remain until U-05-D. Rail 0, 25 m block frame, fixed dimensions and center offset only. Python seam validation is not runtime validation. No BOX/U transition or cant compensation yet. Use a separate clean output directory.
+
+## U-05-C composite preview
+
+`python main.py samples/bve_alignment.txt configs/composite_example.json --composite -o output_composite`
+
+Expected 12 objects (6 U-TYPE + 6 BOX), 1128 triangles. Contiguous 25 m aligned segments only. Common section dimensions are shared; U endpoint heights adjacent to BOX are automatically set to BOX inner height, with changes recorded in junction_report.json. The existing section generators independently evaluate the same alignment station; six shared corner coordinates are compared in the reference world frame (not a runtime emulator). Outer U wall tops meet the BOX outer wall along its edge, not at BOX corner vertices. Internal caps remain until U-05-D. Use COMPOSITE object directory and indices 12000–12011 by default. Replace previous test route fragments rather than overlaying them. Use a fresh output directory. No runtime verification yet. Existing literal-only collision scan does not resolve includes.
