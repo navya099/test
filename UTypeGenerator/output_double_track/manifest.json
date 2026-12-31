@@ -1,0 +1,98 @@
+[
+  {
+    "index": 0,
+    "file": "utype_0000.csv",
+    "start_sta": 1800.0,
+    "end_sta": 1825.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 1,
+    "file": "utype_0001.csv",
+    "start_sta": 1825.0,
+    "end_sta": 1850.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 2,
+    "file": "utype_0002.csv",
+    "start_sta": 1850.0,
+    "end_sta": 1875.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 3,
+    "file": "utype_0003.csv",
+    "start_sta": 1875.0,
+    "end_sta": 1900.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 4,
+    "file": "utype_0004.csv",
+    "start_sta": 1900.0,
+    "end_sta": 1925.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 5,
+    "file": "utype_0005.csv",
+    "start_sta": 1925.0,
+    "end_sta": 1950.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 6,
+    "file": "utype_0006.csv",
+    "start_sta": 1950.0,
+    "end_sta": 1975.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 7,
+    "file": "utype_0007.csv",
+    "start_sta": 1975.0,
+    "end_sta": 2000.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 8,
+    "file": "utype_0008.csv",
+    "start_sta": 2000.0,
+    "end_sta": 2025.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 9,
+    "file": "utype_0009.csv",
+    "start_sta": 2025.0,
+    "end_sta": 2050.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 10,
+    "file": "utype_0010.csv",
+    "start_sta": 2050.0,
+    "end_sta": 2075.0,
+    "vertices": 48,
+    "triangles": 92
+  },
+  {
+    "index": 11,
+    "file": "utype_0011.csv",
+    "start_sta": 2075.0,
+    "end_sta": 2100.0,
+    "vertices": 48,
+    "triangles": 92
+  }
+]

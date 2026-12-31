@@ -1,0 +1,28 @@
+{
+  "start_sta": 1800,
+  "end_sta": 2100,
+  "inner_width": 10.0,
+  "wall_thickness": 0.5,
+  "slab_thickness": 0.8,
+  "track_offset": 0.7,
+  "sample_interval": 5.0,
+  "object_length": 25.0,
+  "wall_profile": [
+    {
+      "sta": 1800,
+      "left": 0.5,
+      "right": 0.5
+    },
+    {
+      "sta": 1950,
+      "left": 3.0,
+      "right": 3.5
+    },
+    {
+      "sta": 2100,
+      "left": 6.0,
+      "right": 6.0
+    }
+  ],
+  "center_offset": 2.35
+}

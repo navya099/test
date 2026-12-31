@@ -1,0 +1,25 @@
+; Insert registration before Track commands; merge placements by station.
+Structure.FreeObj(10000).Load UTYPE\utype_0000.csv
+Structure.FreeObj(10001).Load UTYPE\utype_0001.csv
+Structure.FreeObj(10002).Load UTYPE\utype_0002.csv
+Structure.FreeObj(10003).Load UTYPE\utype_0003.csv
+Structure.FreeObj(10004).Load UTYPE\utype_0004.csv
+Structure.FreeObj(10005).Load UTYPE\utype_0005.csv
+Structure.FreeObj(10006).Load UTYPE\utype_0006.csv
+Structure.FreeObj(10007).Load UTYPE\utype_0007.csv
+Structure.FreeObj(10008).Load UTYPE\utype_0008.csv
+Structure.FreeObj(10009).Load UTYPE\utype_0009.csv
+Structure.FreeObj(10010).Load UTYPE\utype_0010.csv
+Structure.FreeObj(10011).Load UTYPE\utype_0011.csv
+1800.000000000, Track.FreeObj 0;10000;0;0;0;0;0
+1825.000000000, Track.FreeObj 0;10001;0;0;0;0;0
+1850.000000000, Track.FreeObj 0;10002;0;0;0;0;0
+1875.000000000, Track.FreeObj 0;10003;0;0;0;0;0
+1900.000000000, Track.FreeObj 0;10004;0;0;0;0;0
+1925.000000000, Track.FreeObj 0;10005;0;0;0;0;0
+1950.000000000, Track.FreeObj 0;10006;0;0;0;0;0
+1975.000000000, Track.FreeObj 0;10007;0;0;0;0;0
+2000.000000000, Track.FreeObj 0;10008;0;0;0;0;0
+2025.000000000, Track.FreeObj 0;10009;0;0;0;0;0
+2050.000000000, Track.FreeObj 0;10010;0;0;0;0;0
+2075.000000000, Track.FreeObj 0;10011;0;0;0;0;0

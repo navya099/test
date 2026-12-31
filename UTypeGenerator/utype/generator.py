@@ -10,15 +10,22 @@ def lerp_profile(sta, profile, key):
             return a[key]+t*(b[key]-a[key])
     return float(profile[-1][key])
 
+def center_offset(cfg):
+    value = cfg.get("center_offset", 0.0)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError("center_offset must be a finite number in metres")
+    return float(value)
+
 def make_chunk(alignment, stations, cfg):
     """Return vertices in OpenBVE object local coordinates (right, up, forward).
-    Local +Z is tangent at chunk start; all vertex elevations relative to anchor Z.
+    Default output uses the Rail 0 block frame; center_offset is positive right.
     """
     origin=alignment.at(stations[0]); theta=origin.bearing
     forward=(math.cos(theta),math.sin(theta))
     right=(math.sin(theta),-math.cos(theta))
     half=cfg['inner_width']/2; thick=cfg['wall_thickness']
     offset=cfg['track_offset']; slab=cfg['slab_thickness']
+    shift=center_offset(cfg)
     vertices=[]
     # Counterclockwise outline in local XY; OpenBVE uses left-handed XYZ.
     # Retain only the exterior boundary of the joined slab and walls.
@@ -33,6 +40,7 @@ def make_chunk(alignment, stations, cfg):
                (half+thick,base+r),(half,base+r),(half,base),
                (-half,base),(-half,base+l),(-half-thick,base+l)]
         for lateral,height in cross:
+            lateral += shift
             wx=p.x-origin.x+section_right[0]*lateral
             wy=p.y-origin.y+section_right[1]*lateral
             vertices.append((wx*right[0]+wy*right[1],height,wx*forward[0]+wy*forward[1]))
@@ -66,6 +74,7 @@ def write_csv(path,vertices,faces,rgba=(170,170,170)):
 def generate(alignment_path,config_path,out_dir,route=None):
     a=Alignment.load(alignment_path)
     cfg=json.loads(Path(config_path).read_text(encoding='utf-8'))
+    center_offset(cfg)
     start,end=float(cfg['start_sta']),float(cfg['end_sta'])
     step=float(cfg['sample_interval']); chunk=float(cfg['object_length'])
     if min(cfg['inner_width'],cfg['wall_thickness'],cfg['slab_thickness'],chunk,step)<=0 or cfg['track_offset']<0:

@@ -39,3 +39,18 @@ Copy object CSV files to Railway/Object/UTYPE. Insert route_structure.txt before
 
 ## U-04-B-FIX1
 Default export uses inverse rail-0 block chord yaw and grade pitch, based on OpenBVE CsvRwRouteParser.ApplyRouteData.cs (master, inspected 2026-12-24). Original alignment and mesh topology unchanged. Assumes 25 m original anchors, block-aligned starts, chunk lengths divisible by 25 m, and a matching route without placement compatibility hacks. A following anchor is required for each object start. `openbve.frame_mode: "legacy"` restores preview export for comparison only. Runtime validation remains required; the seam report is a mathematical model, not a RouteViewer measurement. Existing route fragments remain unchanged. Replace all generated objects together. Existing route errors and Include collision checks are not resolved by this patch.
+
+## U-04-C-1: structure center offset
+
+`center_offset` (metres) defaults to 0; positive shifts right of Rail 0,
+negative shifts left. Applied at every sampled section before block-frame
+conversion. Width, wall heights, vertical offset and FreeObj commands remain unchanged.
+For the supplied route, 수서정거장.txt declares Rail 1 at +4.7 m at STA 0;
+`configs/utype_double_track.json` uses +2.35 m for STA 1800–2100.
+This is a constant offset, not automatic variable track-spacing extraction.
+
+    python main.py samples/bve_alignment.txt configs/utype_double_track.json -o output_double_track
+
+Replace all 12 objects in the existing UTYPE directory. Route Viewer verification
+is pending. Existing example retains zero offset. Internal seam checks are not
+an independent measurement of OpenBVE rendering.
