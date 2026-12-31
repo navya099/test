@@ -1,0 +1,12 @@
+Structure.FreeObj(10000).Load UTYPE\utype_0000.csv
+Structure.FreeObj(10001).Load UTYPE\utype_0001.csv
+Structure.FreeObj(10002).Load UTYPE\utype_0002.csv
+Structure.FreeObj(10003).Load UTYPE\utype_0003.csv
+Structure.FreeObj(10004).Load UTYPE\utype_0004.csv
+Structure.FreeObj(10005).Load UTYPE\utype_0005.csv
+Structure.FreeObj(10006).Load UTYPE\utype_0006.csv
+Structure.FreeObj(10007).Load UTYPE\utype_0007.csv
+Structure.FreeObj(10008).Load UTYPE\utype_0008.csv
+Structure.FreeObj(10009).Load UTYPE\utype_0009.csv
+Structure.FreeObj(10010).Load UTYPE\utype_0010.csv
+Structure.FreeObj(10011).Load UTYPE\utype_0011.csv

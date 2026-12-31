@@ -1,0 +1,20 @@
+{
+  "reference_frame": "horizontal tangent; not runtime verified",
+  "max_reference_seam_m": 4.547508203201813e-13,
+  "indices": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011
+  ],
+  "collision_check": "literal declarations and explicit reserved indices only",
+  "runtime_verified": false
+}

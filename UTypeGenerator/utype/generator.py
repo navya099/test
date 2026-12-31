@@ -60,7 +60,7 @@ def write_csv(path,vertices,faces,rgba=(170,170,170)):
         for a,b,c in faces: f.write(f'AddFace,{a},{b},{c}\n')
         f.write(f'SetColor,{rgba[0]},{rgba[1]},{rgba[2]},255\n')
 
-def generate(alignment_path,config_path,out_dir):
+def generate(alignment_path,config_path,out_dir,route=None):
     a=Alignment.load(alignment_path)
     cfg=json.loads(Path(config_path).read_text(encoding='utf-8'))
     start,end=float(cfg['start_sta']),float(cfg['end_sta'])
@@ -73,22 +73,21 @@ def generate(alignment_path,config_path,out_dir):
     if profile[0]['sta']>start or profile[-1]['sta']<end:
         raise ValueError('Wall profile must cover structure range')
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
-    manifest=[]; s=start; n=0
+    from .placement import settings, seam, write_fragments
+    opts=settings(cfg,route)
+    manifest=[]; s=start; n=0; previous=None; max_error=0.0
     while s<end-1e-8:
         e=min(s+chunk,end)
         stations=a.stations(s,e,step)
         vertices,faces=make_chunk(a,stations,cfg)
+        if previous is not None: max_error=max(max_error,seam(a,previous,(s,vertices)))
+        previous=(s,vertices)
         name=f'utype_{n:04d}.csv'
         write_csv(output/name,vertices,faces)
         manifest.append({'index':n,'file':name,'start_sta':s,'end_sta':e,
                          'vertices':len(vertices),'triangles':len(faces)})
         s=e; n+=1
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8')
-    # Index assignment depends on the target route's existing object declarations.
-    # Produce a separate template, do not silently inject into the user's route.
-    with open(output/'route_freeobj_template.txt','w',encoding='utf-8') as f:
-        f.write('; Assign unused FreeObj indices and adapt object paths to your route.\n')
-        f.write('; Each object is built in the tangent frame at its own start STA.\n')
-        for row in manifest:
-            f.write(f"; STA {row['start_sta']:.3f}: object {row['file']} (declare index, then place via Track.FreeObj)\n")
+    if max_error>1e-6: raise ValueError(f'Reference seam error: {max_error}')
+    write_fragments(output,manifest,opts,max_error)
     return manifest

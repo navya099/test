@@ -32,3 +32,7 @@ orientation, duplicate and degenerate faces). Alignment core unchanged.
 Sample: 12 objects, 48 vertices and 92 triangles per object.
 Zero wall heights are explicitly rejected in this build; transition topology
 for zero height is deferred. Object Viewer and route placement remain unverified.
+
+## U-04-B preview
+Optional config: `"openbve": {"freeobj_start_index": 10000, "object_directory": "UTYPE", "rail_index": 0, "reserved_indices": []}`.
+Copy object CSV files to Railway/Object/UTYPE. Insert route_structure.txt before Track commands and merge route_track.txt by station into a COPY of the source route. Default assumes meter units. `--route path.csv` scans literal FreeObj declarations only (not Include, macros, conditional directives); use reserved_indices for all other occupied indices. Optional route_encoding sets the scan encoding. Existing route is never modified. Collision errors may leave generated meshes in output; use a fresh output directory. The reference seam check uses the original horizontal tangent frame, not the actual OpenBVE block/chord/pitch transformation. Zero rotations are provisional; actual route testing is required. No support for nonzero rail index yet.
