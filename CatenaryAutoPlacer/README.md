@@ -30,3 +30,9 @@ Python standard library only for geometry analysis. Exact case-insensitive archi
 ## C03-4-2
 Adds position-only Translate/Rotate/Scale/Mirror/Shear and All variants, Cube and Cylinder. Explicit numeric arguments required. Cube uses half extents; cylinder uses centered height and signed end radii. Synthetic tests check these conventions; exact OpenBVE primitive tessellation, winding, normals and rendering are not verified. Not a full object renderer. Installation anchors remain unverified.
 Run the same geometry_analyzer.py command as C03-4-1 and `python -m unittest discover -s tests -v` (27 tests). Actual 106-object JSON report is identical to C03-4-1.
+
+## C03-4-3 pole analysis
+
+Run `python pole_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o pole_results`.
+Run `python -m unittest discover -s tests -v` (33 tests).
+Y is vertical; dimensions are full vertex envelopes, including attachments and foundations. Nine horizontal planes at 0, 5, 10, 25, 50, 75, 90, 95, 100 percent of height intersect face edges. Section envelope centers are candidates, not fitted structural axes or approved anchors. Origin is local (0,0,0). Installation and beam connection anchors remain null. No placement is generated. Existing parser exposes meshes via parse_meshes; parse output is unchanged. All 106 geometry report records matched the prior JSON byte-for-byte in the container. Windows and visual checks pending.

@@ -5,7 +5,7 @@ from .transforms import transform, primitive
 
 NON_GEOMETRY = {'setcolor', 'loadtexture', 'settexturecoordinates'}
 
-def parse(data):
+def parse_meshes(data):
     for encoding in ('utf-8-sig', 'cp949') if not data.startswith((b'\xff\xfe', b'\xfe\xff')) else ('utf-16',):
         try:
             text = data.decode(encoding)
@@ -63,6 +63,10 @@ def parse(data):
                 raise ValueError('Unsupported command: ' + cmd)
         except ValueError as exc:
             raise ValueError(f'Line {number}: {exc}') from exc
+    return meshes
+
+def parse(data):
+    meshes = parse_meshes(data)
     vertices = [v for m in meshes for v in m['vertices']]
     if not vertices:
         raise ValueError('No vertices')

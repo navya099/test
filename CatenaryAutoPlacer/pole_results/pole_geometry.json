@@ -1,0 +1,434 @@
+[
+  {
+    "index": 619,
+    "filename": "H형주-208X202",
+    "railway": "고속철도",
+    "structure": "토공",
+    "candidates": "고속철도/지지물/전주/H형주-208X202.csv",
+    "definition": ".freeobj(619) 철도표준라이브러리\\전철전력\\고속철도\\지지물\\전주\\H형주-208X202.csv",
+    "status": "MEASURED",
+    "sha256": "2b6a8c7d99d7d743ccd109370535ebdd4d15c4b54e04d66f0f519526142a0c52",
+    "bounds": {
+      "min_xyz": [
+        -0.378,
+        -3.637,
+        -0.375
+      ],
+      "max_xyz": [
+        0.378,
+        7.178,
+        0.375
+      ],
+      "extent_xyz": [
+        0.756,
+        10.815,
+        0.75
+      ],
+      "center_xyz": [
+        0.0,
+        1.7705,
+        0.0
+      ]
+    },
+    "height_m": 10.815,
+    "width_m": 0.756,
+    "depth_m": 0.75,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 620,
+    "filename": "H형주-250X255",
+    "railway": "고속철도",
+    "structure": "토공",
+    "candidates": "고속철도/지지물/전주/H형주-250X255.csv",
+    "definition": ".freeobj(620) 철도표준라이브러리\\전철전력\\고속철도\\지지물\\전주\\H형주-250X255.csv",
+    "status": "MEASURED",
+    "sha256": "ec249ddfae4a8d47a97e1d253b9ad41c3e375a0585f9e0cce92df1e87e587b9a",
+    "bounds": {
+      "min_xyz": [
+        -0.451,
+        0.069,
+        -0.375
+      ],
+      "max_xyz": [
+        0.302,
+        9.13,
+        0.375
+      ],
+      "extent_xyz": [
+        0.753,
+        9.061,
+        0.75
+      ],
+      "center_xyz": [
+        -0.07450000000000001,
+        4.599500000000001,
+        0.0
+      ]
+    },
+    "height_m": 9.061,
+    "width_m": 0.753,
+    "depth_m": 0.75,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1300,
+    "filename": "H형주_250x250_9m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/H형주_250x250_9m.csv",
+    "definition": ".freeobj(1300) 철도표준라이브러리\\전철전력\\공통\\기둥\\H형주_250x250_9m.csv",
+    "status": "MEASURED",
+    "sha256": "29bc2bd049288d57f23bbeac28ae8ad4511fdc327db2c7862757d4b40b4bb19b",
+    "bounds": {
+      "min_xyz": [
+        -0.326,
+        -0.381,
+        -0.325
+      ],
+      "max_xyz": [
+        0.324,
+        8.664,
+        0.325
+      ],
+      "extent_xyz": [
+        0.65,
+        9.045,
+        0.65
+      ],
+      "center_xyz": [
+        -0.0010000000000000009,
+        4.1415,
+        0.0
+      ]
+    },
+    "height_m": 9.045,
+    "width_m": 0.65,
+    "depth_m": 0.65,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1370,
+    "filename": "강관주-P10-9m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P10-9m.csv",
+    "definition": ".freeobj(1370) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-9m.csv",
+    "status": "MEASURED",
+    "sha256": "7961e49346fdf4d50c3e4349c9be06be437ef5edc6560296f47500129aa5c2ed",
+    "bounds": {
+      "min_xyz": [
+        -0.325,
+        -0.381,
+        -0.281
+      ],
+      "max_xyz": [
+        0.325,
+        8.619,
+        0.281
+      ],
+      "extent_xyz": [
+        0.65,
+        9.0,
+        0.562
+      ],
+      "center_xyz": [
+        0.0,
+        4.119,
+        0.0
+      ]
+    },
+    "height_m": 9.0,
+    "width_m": 0.65,
+    "depth_m": 0.562,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1371,
+    "filename": "강관주-P10-8.5m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P10-8.5m.csv",
+    "definition": ".freeobj(1371) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-8.5m.csv",
+    "status": "MEASURED",
+    "sha256": "68ec09f3b929d52447a3cf83d391c4ebd2ac4e49dba625c2a8f6e50ae104ef1b",
+    "bounds": {
+      "min_xyz": [
+        -0.325,
+        -0.381,
+        -0.281
+      ],
+      "max_xyz": [
+        0.325,
+        8.119,
+        0.281
+      ],
+      "extent_xyz": [
+        0.65,
+        8.5,
+        0.562
+      ],
+      "center_xyz": [
+        0.0,
+        3.8689999999999998,
+        0.0
+      ]
+    },
+    "height_m": 8.5,
+    "width_m": 0.65,
+    "depth_m": 0.562,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1372,
+    "filename": "강관주-P10-8m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P10-8m.csv",
+    "definition": ".freeobj(1372) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P10-8m.csv",
+    "status": "MEASURED",
+    "sha256": "06d2b698997f2d9e7903c968c5adde76bac24eeb26a5781ff00b33caa3ccbcf1",
+    "bounds": {
+      "min_xyz": [
+        -0.375,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        0.375,
+        7.619,
+        0.313
+      ],
+      "extent_xyz": [
+        0.75,
+        10.0,
+        0.649
+      ],
+      "center_xyz": [
+        0.0,
+        2.6189999999999998,
+        -0.01150000000000001
+      ]
+    },
+    "height_m": 10.0,
+    "width_m": 0.75,
+    "depth_m": 0.649,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1375,
+    "filename": "강관주-P12-9m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P12-9m.csv",
+    "definition": ".freeobj(1375) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-9m.csv",
+    "status": "MEASURED",
+    "sha256": "635ef4ca539644f2b7bf2f71db713c1fdc27b9bca048ff2a84cf1653a537afe2",
+    "bounds": {
+      "min_xyz": [
+        -0.332,
+        -0.381,
+        -0.281
+      ],
+      "max_xyz": [
+        0.318,
+        8.619,
+        0.281
+      ],
+      "extent_xyz": [
+        0.65,
+        9.0,
+        0.562
+      ],
+      "center_xyz": [
+        -0.007000000000000006,
+        4.119,
+        0.0
+      ]
+    },
+    "height_m": 9.0,
+    "width_m": 0.65,
+    "depth_m": 0.562,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1376,
+    "filename": "강관주-P12-8.5m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P12-8.5m.csv",
+    "definition": ".freeobj(1376) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-8.5m.csv",
+    "status": "MEASURED",
+    "sha256": "b972795d5ea48517ee2813b1d847c0efdeabffe119522f30e930496d26c4203d",
+    "bounds": {
+      "min_xyz": [
+        -0.332,
+        -0.381,
+        -0.281
+      ],
+      "max_xyz": [
+        0.318,
+        8.119,
+        0.281
+      ],
+      "extent_xyz": [
+        0.65,
+        8.5,
+        0.562
+      ],
+      "center_xyz": [
+        -0.007000000000000006,
+        3.8689999999999998,
+        0.0
+      ]
+    },
+    "height_m": 8.5,
+    "width_m": 0.65,
+    "depth_m": 0.562,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1377,
+    "filename": "강관주-P12-8m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P12-8M.csv",
+    "definition": ".freeobj(1377) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-8m.csv",
+    "status": "MEASURED",
+    "sha256": "c8495f3da677c509a1f67e8778de581e901fc62cbec0346c9088b0f7836c35d0",
+    "bounds": {
+      "min_xyz": [
+        -0.375,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        0.375,
+        7.619,
+        0.313
+      ],
+      "extent_xyz": [
+        0.75,
+        10.0,
+        0.649
+      ],
+      "center_xyz": [
+        0.0,
+        2.6189999999999998,
+        -0.01150000000000001
+      ]
+    },
+    "height_m": 10.0,
+    "width_m": 0.75,
+    "depth_m": 0.649,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1379,
+    "filename": "강관주-P12-7m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P12-7m.csv",
+    "definition": ".freeobj(1379) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P12-7m.csv",
+    "status": "MEASURED",
+    "sha256": "25f9278d92311661c4d9f3515685e8a3145029e99b822be3ce71a66d98b1b7f5",
+    "bounds": {
+      "min_xyz": [
+        -0.375,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        0.375,
+        6.619,
+        0.313
+      ],
+      "extent_xyz": [
+        0.75,
+        9.0,
+        0.649
+      ],
+      "center_xyz": [
+        0.0,
+        2.1189999999999998,
+        -0.01150000000000001
+      ]
+    },
+    "height_m": 9.0,
+    "width_m": 0.75,
+    "depth_m": 0.649,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1380,
+    "filename": "강관주-P14-9m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P14-9m.csv",
+    "definition": ".freeobj(1380) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P14-9m.csv",
+    "status": "MEASURED",
+    "sha256": "e4ed219e0ce7dedb32a0f5c4a2a60156214f15552be18efaa048996362357ea3",
+    "bounds": {
+      "min_xyz": [
+        -0.375,
+        -2.381,
+        -0.375
+      ],
+      "max_xyz": [
+        0.375,
+        8.651,
+        0.375
+      ],
+      "extent_xyz": [
+        0.75,
+        11.032,
+        0.75
+      ],
+      "center_xyz": [
+        0.0,
+        3.135,
+        0.0
+      ]
+    },
+    "height_m": 11.032,
+    "width_m": 0.75,
+    "depth_m": 0.75,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1385,
+    "filename": "강관주-P16-9m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "candidates": "공통/기둥/강관주-P16-9m.csv",
+    "definition": ".freeobj(1385) 철도표준라이브러리\\전철전력\\공통\\기둥\\강관주-P16-9m.csv",
+    "status": "MEASURED",
+    "sha256": "fdacbc5ed19aabc5ac87080a635984868dd759338cbd34b90eef4936851b0037",
+    "bounds": {
+      "min_xyz": [
+        -0.5,
+        -0.381,
+        -0.4330127018922193
+      ],
+      "max_xyz": [
+        0.5,
+        8.619,
+        0.43301270189221935
+      ],
+      "extent_xyz": [
+        1.0,
+        9.0,
+        0.8660254037844386
+      ],
+      "center_xyz": [
+        0.0,
+        4.119,
+        2.7755575615628914e-17
+      ]
+    },
+    "height_m": 9.0,
+    "width_m": 1.0,
+    "depth_m": 0.8660254037844386,
+    "installation_anchors_verified": false
+  }
+]
