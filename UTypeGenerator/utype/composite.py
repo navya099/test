@@ -45,6 +45,8 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
     if opts[0]+count-1>2147483647 or any(opts[0]<=i<opts[0]+count for i in opts[2]): raise ValueError('FreeObj index collision or overflow')
     from .materials import report_enabled, classify_faces, object_report, write_report
     material_enabled=report_enabled(cfg); material_objects=[]
+    from . import uv
+    uv_opts=uv.settings(cfg); uv_objects=[]
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
     rows=[]; previous=None; max_error=0.; joins=[]
     removed=0
@@ -74,7 +76,10 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
                 if kind=="box":
                     mixed=[i for i,n in ((0,start_neighbor),(section_count-1,end_neighbor)) if n=="utype"]
                 removed+=before-len(f)
-            if material_enabled: material_objects.append(object_report(name,classify_faces(kind,f,section_count,inserted,mixed)))
+            if material_enabled or uv_opts:
+                labels=classify_faces(kind,f,section_count,inserted,mixed)
+                if material_enabled: material_objects.append(object_report(name,labels))
+                if uv_opts: uv_objects.append(uv.object_uv(name,a,a.stations(s,e,step),v,f,labels,local,uv_opts,inserted))
             write_csv(output/name,v,f)
             rows.append(dict(index=len(rows),type=kind,file=name,start_sta=s,end_sta=e,vertices=len(v),triangles=len(f)))
             s=e
@@ -82,4 +87,5 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
     write_fragments(output,rows,opts,max_error)
     (output/'junction_report.json').write_text(json.dumps(dict(joins=joins,height_adjustments=adjustments,internal_caps_retained=not optimize,triangles_removed=removed),indent=2),encoding='utf-8')
     if material_enabled: write_report(output,material_objects)
+    if uv_opts: uv.write_report(output,uv_objects,uv_opts)
     return rows
