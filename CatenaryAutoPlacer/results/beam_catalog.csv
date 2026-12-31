@@ -1,0 +1,3 @@
+﻿source_row,freeobj_index,component,object_path,filename,comment,domain,category1,railway,structure,category2,category3,category4,definition,zip_status,zip_match_count,zip_match
+182,180,beam,경부고속철도\전철전력\역구내용\역구내빔.csv,역구내빔,역구내빔 조립체,전차선,지지물,고속철도,토공,빔,역구내,,.freeobj(180) 경부고속철도\전철전력\역구내용\역구내빔.csv,NOT_FOUND,0,
+183,181,beam,경부고속철도\전철전력\건넘선용\건넘선빔.csv,건넘선빔,건넘선 빔 조립체,전차선,지지물,고속철도,토공,빔,건넘선,,.freeobj(181) 경부고속철도\전철전력\건넘선용\건넘선빔.csv,NOT_FOUND,0,

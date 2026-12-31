@@ -1,0 +1,44 @@
+{
+  "source_xlsx": "/mnt/data/오브젝트인덱스(1).xlsx",
+  "sheet": "freeobj",
+  "selected": 39,
+  "components": {
+    "beam": 2,
+    "bracket": 33,
+    "pole": 4
+  },
+  "railway": {
+    "고속철도": 30,
+    "일반철도": 9
+  },
+  "structure": {
+    "토공": 19,
+    "교량": 10,
+    "터널": 10
+  },
+  "zip_status": {
+    "NOT_FOUND": 14,
+    "FILENAME_ONLY": 25
+  },
+  "excluded": {
+    "빔조립체": 106,
+    "OTHER_CLASSIFICATION": 814,
+    "전주조립체": 87
+  },
+  "empty_path_or_name_rows": {
+    "beam": 108,
+    "bracket": 10,
+    "pole": 48
+  },
+  "errors": [],
+  "rules": {
+    "pole": "1차분류=지지물 AND 2차분류=전주",
+    "beam": "1차분류=지지물 AND 2차분류=빔",
+    "bracket": "1차분류=브래킷 AND 2차분류=브래킷",
+    "excluded": [
+      "전주조립체",
+      "빔조립체"
+    ],
+    "format": "FreeObj only"
+  }
+}

@@ -1,0 +1,5 @@
+﻿source_row,freeobj_index,component,object_path,filename,comment,domain,category1,railway,structure,category2,category3,category4,definition,zip_status,zip_match_count,zip_match
+621,619,pole,철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-208X202.csv,H형주-208X202,고속철도 전주,전차선,지지물,고속철도,토공,전주,H형주,208,.freeobj(619) 철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-208X202.csv,FILENAME_ONLY,1,고속철도/지지물/전주/H형주-208X202.csv
+622,620,pole,철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-250X255.csv,H형주-250X255,고속철도 전주,전차선,지지물,고속철도,토공,전주,H형주,250,.freeobj(620) 철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-250X255.csv,FILENAME_ONLY,1,고속철도/지지물/전주/H형주-250X255.csv
+623,621,pole,철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-300X305.csv,H형주-300X305,고속철도 전주,전차선,지지물,고속철도,토공,전주,H형주,300,.freeobj(621) 철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-300X305.csv,NOT_FOUND,0,
+624,622,pole,철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-310X305.csv,H형주-310X305,고속철도 전주,전차선,지지물,고속철도,토공,전주,H형주,310,.freeobj(622) 철도표준라이브러리\전철전력\고속철도\지지물\전주\H형주-310X305.csv,NOT_FOUND,0,
