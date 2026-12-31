@@ -55,3 +55,6 @@ Integration JSON files now use explicit UTF-8 bytes and LF, retaining the existi
 
 ## C03-4-7
 Run `python pipeline_runner.py --extraction-dir baseline --objects-zip <zip> --repeat 2 -o <new-directory>` or replace `--extraction-dir baseline` with `--index-xlsx <xlsx>` for full extraction. Output must not exist. Legacy JSON outputs are normalized to LF before downstream hashing; frozen modules are unchanged. Strict comparison requires exact bytes. Cloud snapshot run passed 60 baseline and 33 repeat comparisons. Available XLSX copies did not reproduce the approved 106 matches (43 and 0 respectively); full XLSX validation requires the Windows original. Peak memory is not measured (null). Execution logs and timing are diagnostic, not deterministic artifacts.
+
+## C03-5-1 review preparation
+Run `python review_catalog.py integrated_results/geometry_catalog.json --objects-zip PATH -o NEW_DIRECTORY`. Open index.html for the object list and three local-axis wireframe SVG projections. Red dot is local origin, not an anchor. Review ledger is pending-only; editing, approval and anchor validation are future stages. Changed ZIP hashes stop generation; a failed run may leave partial files, use a new output directory. No texture, hidden-line removal or OpenBVE rendering. Existing pipeline is unchanged.
