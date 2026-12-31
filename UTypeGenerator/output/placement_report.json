@@ -1,6 +1,6 @@
 {
-  "reference_frame": "horizontal tangent; not runtime verified",
-  "max_reference_seam_m": 4.547508203201813e-13,
+  "reference_frame": "block; not runtime verified",
+  "max_reference_seam_m": 2.273892874185396e-13,
   "indices": [
     10000,
     10001,

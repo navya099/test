@@ -20,11 +20,13 @@ def world(p,v):
     x,y,z=v; c=math.cos(p.bearing); s=math.sin(p.bearing)
     return (p.x+s*x+c*z,p.y-c*x+s*z,p.z+y)
 
-def seam(a, previous, current):
+def seam(a, previous, current, mode="block"):
+    from .frame import from_block
+    transform = (lambda sta,v: from_block(a,sta,v)) if mode=="block" else (lambda sta,v: world(a.at(sta),v))
     p,vs=previous; q,ws=current
-    return max(math.dist(world(a.at(p),v),world(a.at(q),w)) for v,w in zip(vs[-8:],ws[:8]))
+    return max(math.dist(transform(p,v),transform(q,w)) for v,w in zip(vs[-8:],ws[:8]))
 
-def write_fragments(output,manifest,opts,max_error):
+def write_fragments(output,manifest,opts,max_error,mode="block"):
     start,directory,reserved=opts
     if start+len(manifest)-1>2147483647: raise ValueError('FreeObj index overflow')
     ids=set(range(start,start+len(manifest)))
@@ -36,4 +38,4 @@ def write_fragments(output,manifest,opts,max_error):
     for name,lines in [('route_structure.txt',structure),('route_track.txt',track)]:
         (output/name).write_text('\n'.join(lines)+'\n',encoding='utf-8')
     (output/'route_freeobj_template.txt').write_text('; Insert registration before Track commands; merge placements by station.\n'+'\n'.join(structure+track)+'\n',encoding='utf-8')
-    (output/'placement_report.json').write_text(json.dumps({'reference_frame':'horizontal tangent; not runtime verified','max_reference_seam_m':max_error,'indices':sorted(ids),'collision_check':'literal declarations and explicit reserved indices only','runtime_verified':False},indent=2),encoding='utf-8')
+    (output/'placement_report.json').write_text(json.dumps({'reference_frame':mode + '; not runtime verified','max_reference_seam_m':max_error,'indices':sorted(ids),'collision_check':'literal declarations and explicit reserved indices only','runtime_verified':False},indent=2),encoding='utf-8')

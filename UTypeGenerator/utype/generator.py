@@ -50,6 +50,9 @@ def make_chunk(alignment, stations, cfg):
             faces.append(f[::-1] if reverse else f)
     from .validation import validate_mesh
     validate_mesh(vertices,faces)
+    if cfg.get("openbve",{}).get("frame_mode","block") == "block":
+        from .frame import to_block
+        vertices=[to_block(alignment,stations[0],v) for v in vertices]
     return vertices,faces
 
 def write_csv(path,vertices,faces,rgba=(170,170,170)):
@@ -75,12 +78,15 @@ def generate(alignment_path,config_path,out_dir,route=None):
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
     from .placement import settings, seam, write_fragments
     opts=settings(cfg,route)
+    mode=cfg.get("openbve",{}).get("frame_mode","block")
+    if mode not in ("block","legacy"): raise ValueError("Invalid frame_mode")
+    if mode=="block" and (abs(start/25-round(start/25))>1e-8 or abs(chunk/25-round(chunk/25))>1e-8): raise ValueError("Block mode requires 25 m aligned start and chunk length")
     manifest=[]; s=start; n=0; previous=None; max_error=0.0
     while s<end-1e-8:
         e=min(s+chunk,end)
         stations=a.stations(s,e,step)
         vertices,faces=make_chunk(a,stations,cfg)
-        if previous is not None: max_error=max(max_error,seam(a,previous,(s,vertices)))
+        if previous is not None: max_error=max(max_error,seam(a,previous,(s,vertices),mode))
         previous=(s,vertices)
         name=f'utype_{n:04d}.csv'
         write_csv(output/name,vertices,faces)
@@ -89,5 +95,5 @@ def generate(alignment_path,config_path,out_dir,route=None):
         s=e; n+=1
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8')
     if max_error>1e-6: raise ValueError(f'Reference seam error: {max_error}')
-    write_fragments(output,manifest,opts,max_error)
+    write_fragments(output,manifest,opts,max_error,mode)
     return manifest
