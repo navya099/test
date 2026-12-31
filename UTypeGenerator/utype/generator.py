@@ -84,6 +84,8 @@ def generate(alignment_path,config_path,out_dir,route=None):
         raise ValueError('Wall profile must be strictly increasing')
     if profile[0]['sta']>start or profile[-1]['sta']<end:
         raise ValueError('Wall profile must cover structure range')
+    from .materials import report_enabled, classify_faces, object_report, write_report
+    material_enabled=report_enabled(cfg); material_objects=[]
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
     from .placement import settings, seam, write_fragments
     opts=settings(cfg,route)
@@ -98,6 +100,7 @@ def generate(alignment_path,config_path,out_dir,route=None):
         if previous is not None: max_error=max(max_error,seam(a,previous,(s,vertices),mode))
         previous=(s,vertices)
         name=f'utype_{n:04d}.csv'
+        if material_enabled: material_objects.append(object_report(name,classify_faces("utype",faces,len(stations))))
         write_csv(output/name,vertices,faces)
         manifest.append({'index':n,'file':name,'start_sta':s,'end_sta':e,
                          'vertices':len(vertices),'triangles':len(faces)})
@@ -105,4 +108,5 @@ def generate(alignment_path,config_path,out_dir,route=None):
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8')
     if max_error>1e-6: raise ValueError(f'Reference seam error: {max_error}')
     write_fragments(output,manifest,opts,max_error,mode)
+    if material_enabled: write_report(output,material_objects)
     return manifest

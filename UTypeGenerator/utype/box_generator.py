@@ -46,16 +46,20 @@ def generate_box(alignment_path, config_path, out_dir, route=None):
     if step<0.01: raise ValueError('Sample interval must be at least 0.01 m')
     opts=settings(cfg,route); count=math.ceil((end-start)/chunk)
     if opts[0]+count-1>2147483647 or any(opts[0]<=i<opts[0]+count for i in opts[2]): raise ValueError('FreeObj index collision or overflow')
+    from .materials import report_enabled, classify_faces, object_report, write_report
+    material_enabled=report_enabled(cfg); material_objects=[]
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
     rows=[]; previous=None; error=0.; s=start
     while s<end:
         e=min(s+chunk,end); v,f=make_chunk(a,a.stations(s,e,step),cfg)
         if previous: error=max(error,seam(a,previous,(s,v)))
         previous=(s,v); name=f'box_{len(rows):04d}.csv'
+        if material_enabled: material_objects.append(object_report(name,classify_faces("box",f,len(v)//8)))
         write_csv(output/name,v,f)
         rows.append(dict(index=len(rows),file=name,start_sta=s,end_sta=e,vertices=len(v),triangles=len(f)))
         s=e
     if error>1e-6: raise ValueError(f'BOX seam error: {error}')
     (output/'manifest.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
     write_fragments(output,rows,opts,error)
+    if material_enabled: write_report(output,material_objects)
     return rows

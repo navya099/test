@@ -1,5 +1,5 @@
 """Remove internal caps; split BOX outer edges at mixed junctions to avoid T-junctions."""
-def optimize_caps(kind, vertices, faces, start_neighbor, end_neighbor, cfg):
+def optimize_caps(kind, vertices, faces, start_neighbor, end_neighbor, cfg, inserted=None):
     v=list(vertices); f=list(faces); last=len(v)-8
     for base,neighbor,reverse in ((0,start_neighbor,True),(last,end_neighbor,False)):
         if neighbor is None: continue
@@ -12,6 +12,7 @@ def optimize_caps(kind, vertices, faces, start_neighbor, end_neighbor, cfg):
         for low,high in ((1,2),(0,3)):
             a,b=base+low,base+high; k=len(v)
             v.append(tuple(x+(y-x)*ratio for x,y in zip(v[a],v[b])))
+            if inserted is not None: inserted[k]=(a,b)
             new.append(k); split=[]; hits=0
             for t in f:
                 if a in t and b in t:

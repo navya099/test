@@ -103,3 +103,9 @@ Asymmetric walls are tested only in the standalone U generator; composite
 configuration still uses symmetric heights. No new cant support.
 For real-route bidirectional preview:
 `python main.py samples/bve_alignment.txt configs/composite_bidirectional.json --composite -o output_bidirectional`
+
+## U-06-A: semantic surface classification
+
+Set `"material_report": true` in any generation config to emit `material_report.json`.
+Example: `python main.py samples/bve_alignment.txt configs/composite_materials.json --composite -o output_materials`.
+The report maps each zero-based AddFace ordinal to a semantic surface ID, with per-object and total counts. Classification uses section topology, including provenance of vertices inserted by cap optimization, not local normal thresholds. Closed end caps use structure_end_start/end; exposed roof-only caps use roof_end_start/end. Closed BOX end caps are not subdivided into individual materials in this stage. CSV geometry, placement and colors are unchanged. No UV, texture files or actual material rendering yet. Use a fresh output directory to avoid stale reports when disabling the option.
