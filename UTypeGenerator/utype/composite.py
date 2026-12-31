@@ -15,6 +15,8 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
     step=positive(cfg,'sample_interval'); chunk=positive(cfg,'chunk_length')
     if step<.01 or chunk%25 or cfg.get('openbve',{}).get('frame_mode','block')!='block':
         raise ValueError('Requires block frame, 25 m aligned chunks and sample interval >= .01 m')
+    optimize=cfg.get("remove_internal_caps",False)
+    if type(optimize) is not bool: raise ValueError("remove_internal_caps must be boolean")
     segments=cfg['segments']
     if not isinstance(segments,list) or not segments: raise ValueError('Empty segments')
     plans=[]; adjustments=[]
@@ -43,7 +45,8 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
     if opts[0]+count-1>2147483647 or any(opts[0]<=i<opts[0]+count for i in opts[2]): raise ValueError('FreeObj index collision or overflow')
     output=Path(out_dir); output.mkdir(parents=True,exist_ok=True)
     rows=[]; previous=None; max_error=0.; joins=[]
-    for kind,s,end,local in plans:
+    removed=0
+    for pi,(kind,s,end,local) in enumerate(plans):
         while s<end:
             e=min(s+chunk,end); v,f=(u_chunk if kind=='utype' else b_chunk)(a,a.stations(s,e,step),local)
             if previous:
@@ -59,10 +62,17 @@ def generate_composite(alignment_path, config_path, out_dir, route=None):
                 max_error=max(max_error,error)
                 if error>1e-6: raise ValueError(f'Seam mismatch at {s}: {error}')
             previous=(kind,s,v); name=f'{kind}_{len(rows):04d}.csv'
+            if optimize:
+                from .cap_optimizer import optimize_caps
+                before=len(f)
+                start_neighbor=rows[-1]["type"] if rows else None
+                end_neighbor=kind if e<end else (plans[pi+1][0] if pi+1<len(plans) else None)
+                v,f=optimize_caps(kind,v,f,start_neighbor,end_neighbor,local)
+                removed+=before-len(f)
             write_csv(output/name,v,f)
             rows.append(dict(index=len(rows),type=kind,file=name,start_sta=s,end_sta=e,vertices=len(v),triangles=len(f)))
             s=e
     (output/'manifest.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
     write_fragments(output,rows,opts,max_error)
-    (output/'junction_report.json').write_text(json.dumps(dict(joins=joins,height_adjustments=adjustments,internal_caps_retained=True),indent=2),encoding='utf-8')
+    (output/'junction_report.json').write_text(json.dumps(dict(joins=joins,height_adjustments=adjustments,internal_caps_retained=not optimize,triangles_removed=removed),indent=2),encoding='utf-8')
     return rows

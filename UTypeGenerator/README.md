@@ -85,3 +85,8 @@ Copy box CSVs to Railway/Object/BOX and merge generated route fragments into a t
 `python main.py samples/bve_alignment.txt configs/composite_example.json --composite -o output_composite`
 
 Expected 12 objects (6 U-TYPE + 6 BOX), 1128 triangles. Contiguous 25 m aligned segments only. Common section dimensions are shared; U endpoint heights adjacent to BOX are automatically set to BOX inner height, with changes recorded in junction_report.json. The existing section generators independently evaluate the same alignment station; six shared corner coordinates are compared in the reference world frame (not a runtime emulator). Outer U wall tops meet the BOX outer wall along its edge, not at BOX corner vertices. Internal caps remain until U-05-D. Use COMPOSITE object directory and indices 12000–12011 by default. Replace previous test route fragments rather than overlaying them. Use a fresh output directory. No runtime verification yet. Existing literal-only collision scan does not resolve includes.
+
+## U-05-D optional internal cap optimization
+
+Run `python main.py samples/bve_alignment.txt configs/composite_optimized.json --composite -o output_optimized`.
+The new boolean `remove_internal_caps` defaults to false for compatibility. With true, internal caps are removed, exposed BOX roof ends retained, and BOX outer edges split at mixed joints to avoid T-junctions. The 300 m example has 12 objects and 980 triangles (148 fewer). Individual optimized objects are intentionally open at internal joints; the assembled surface is closed. Tests reconstruct exported CSV geometry in a common frame and weld rounded coordinates (5 decimal places) for topology checks. Actual Route Viewer rendering remains to be verified. Standalone modes are unchanged.
