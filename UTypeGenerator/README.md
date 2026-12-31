@@ -75,3 +75,7 @@ existing U-type example ends at 6 m, so it needs a 7 m interface profile
 (or a different BOX height) in U-05-C. No automatic transition yet.
 U-05-A outputs section JSON only; BOX mesh, CSV and runtime validation are
 subsequent stages. 23 tests passed in the build environment; Windows pending.
+
+## U-05-B BOX standalone mesh
+Run `python main.py samples/bve_alignment.txt configs/box_mesh_example.json --box -o output_box`.
+Copy box CSVs to Railway/Object/BOX and merge generated route fragments into a test route (replace overlapping U-TYPE placements, do not overlay them). Default indices 11000–11011. Each chunk has hollow ring end caps; shared caps remain until U-05-D. Rail 0, 25 m block frame, fixed dimensions and center offset only. Python seam validation is not runtime validation. No BOX/U transition or cant compensation yet. Use a separate clean output directory.
