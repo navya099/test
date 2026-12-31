@@ -1,0 +1,8 @@
+{
+  "geometry_results/geometry_report.json": true,
+  "pole_results/pole_geometry.json": true,
+  "pole_results/pole_summary.json": true,
+  "pole_results/pole_cross_sections.json": true,
+  "pole_results/pole_anchor_candidates.json": true,
+  "pole_results/pole_geometry.csv": true
+}

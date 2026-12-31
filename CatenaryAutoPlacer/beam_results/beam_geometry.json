@@ -1,0 +1,904 @@
+[
+  {
+    "index": 1130,
+    "filename": "트러스빔-16.75m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 16.75,
+    "candidates": "공통/빔/트러스빔-16.75m.csv",
+    "definition": ".freeobj(1130) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-16.75m.csv",
+    "status": "MEASURED",
+    "sha256": "93cfb4ffd4e40e5a9bc24bd0aa9bb6a5172cb47c41f6687c5714325cb7ec1e3f",
+    "bounds": {
+      "min_xyz": [
+        -6.59,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        10.903,
+        8.619,
+        0.336
+      ],
+      "extent_xyz": [
+        17.493000000000002,
+        11.0,
+        0.672
+      ],
+      "center_xyz": [
+        2.1565000000000003,
+        3.1189999999999998,
+        0.0
+      ]
+    },
+    "height_m": 11.0,
+    "width_m": 17.493000000000002,
+    "depth_m": 0.672,
+    "width_minus_nominal_m": 0.7430000000000021,
+    "x_midpoint_m": 2.1565000000000003,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1131,
+    "filename": "트러스라멘빔-22.2m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 22.2,
+    "candidates": "공통/빔/트러스라멘빔-22.2M.csv",
+    "definition": ".freeobj(1131) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-22.2m.csv",
+    "status": "MEASURED",
+    "sha256": "fe0fc14661da9b28a56de3abdff147b7970eb3f7d806122dbed2ef754bc085cf",
+    "bounds": {
+      "min_xyz": [
+        -9.32,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        13.629,
+        8.619,
+        0.336
+      ],
+      "extent_xyz": [
+        22.948999999999998,
+        11.0,
+        0.672
+      ],
+      "center_xyz": [
+        2.1544999999999996,
+        3.1189999999999998,
+        0.0
+      ]
+    },
+    "height_m": 11.0,
+    "width_m": 22.948999999999998,
+    "depth_m": 0.672,
+    "width_minus_nominal_m": 0.7489999999999988,
+    "x_midpoint_m": 2.1544999999999996,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1132,
+    "filename": "트러스라멘빔-26.35m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 26.35,
+    "candidates": "공통/빔/트러스라멘빔-26.35M.csv",
+    "definition": ".freeobj(1132) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-26.35m.csv",
+    "status": "MEASURED",
+    "sha256": "6d7dbae5cc97da449907081acd3b6c0e21d7f5a5bbf11933358f0a8c739e04fd",
+    "bounds": {
+      "min_xyz": [
+        -11.4,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        15.712,
+        8.619,
+        0.336
+      ],
+      "extent_xyz": [
+        27.112000000000002,
+        11.0,
+        0.672
+      ],
+      "center_xyz": [
+        2.1559999999999997,
+        3.1189999999999998,
+        0.0
+      ]
+    },
+    "height_m": 11.0,
+    "width_m": 27.112000000000002,
+    "depth_m": 0.672,
+    "width_minus_nominal_m": 0.7620000000000005,
+    "x_midpoint_m": 2.1559999999999997,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1133,
+    "filename": "트러스빔-21.04m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 21.04,
+    "candidates": "공통/빔/트러스빔-21.04M.csv",
+    "definition": ".freeobj(1133) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-21.04m.csv",
+    "status": "MEASURED",
+    "sha256": "b508cee635073783ba7b82ba9d248697005eff7fe4c8d15ff58bad4cfb046029",
+    "bounds": {
+      "min_xyz": [
+        -8.746,
+        -2.381,
+        -0.336
+      ],
+      "max_xyz": [
+        13.046,
+        8.619,
+        0.336
+      ],
+      "extent_xyz": [
+        21.792,
+        11.0,
+        0.672
+      ],
+      "center_xyz": [
+        2.1499999999999995,
+        3.1189999999999998,
+        0.0
+      ]
+    },
+    "height_m": 11.0,
+    "width_m": 21.792,
+    "depth_m": 0.672,
+    "width_minus_nominal_m": 0.7520000000000024,
+    "x_midpoint_m": 2.1499999999999995,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1137,
+    "filename": "트러스빔-8m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 8.0,
+    "candidates": "공통/빔/트러스빔-8m.csv",
+    "definition": ".freeobj(1137) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-8m.csv",
+    "status": "MEASURED",
+    "sha256": "28cd824bf9d1cb91fb7f1037f91695259a75bb05814959283c831dbe00165ecd",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        8.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        8.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        3.9999999999999996,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 8.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 3.9999999999999996,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1139,
+    "filename": "트러스빔-10m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 10.0,
+    "candidates": "공통/빔/트러스빔-10m.csv",
+    "definition": ".freeobj(1139) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-10m.csv",
+    "status": "MEASURED",
+    "sha256": "dd4b7776bbe84bbed2ad750ccfeb771945488ca88b72fadfc527dc5bf4ecc847",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        10.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        10.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        5.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 10.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 5.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1140,
+    "filename": "트러스빔-11m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 11.0,
+    "candidates": "공통/빔/트러스빔-11m.csv",
+    "definition": ".freeobj(1140) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-11m.csv",
+    "status": "MEASURED",
+    "sha256": "32767dcb561511b79de873df9194a35106a8db38fca688e424726a5ee4f0d1df",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        11.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        11.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        5.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 11.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 5.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1141,
+    "filename": "트러스빔-12m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 12.0,
+    "candidates": "공통/빔/트러스빔-12m.csv",
+    "definition": ".freeobj(1141) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-12m.csv",
+    "status": "MEASURED",
+    "sha256": "227f916fe873582256cd3ff90ceb2b944928c314cb72ceed2aa83c4332fc437b",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        12.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        12.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        6.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 12.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 6.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1142,
+    "filename": "트러스빔-13m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 13.0,
+    "candidates": "공통/빔/트러스빔-13m.csv",
+    "definition": ".freeobj(1142) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-13m.csv",
+    "status": "MEASURED",
+    "sha256": "393e2c90f48720c1db3735aa39def5735787b8793fd278176713e4b8b84965d8",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        13.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        13.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        6.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 13.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 6.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1143,
+    "filename": "트러스빔-14m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 14.0,
+    "candidates": "공통/빔/트러스빔-14m.csv",
+    "definition": ".freeobj(1143) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-14m.csv",
+    "status": "MEASURED",
+    "sha256": "fdf5bf708b7b095ec7f679ddabe6ba7f44d5d17d3c98f47147046ae2c3d9be2c",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        14.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        14.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        7.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 14.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 7.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1144,
+    "filename": "트러스빔-15m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 15.0,
+    "candidates": "공통/빔/트러스빔-15m.csv",
+    "definition": ".freeobj(1144) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-15m.csv",
+    "status": "MEASURED",
+    "sha256": "39bffe5f62bfa72dbafe55c075d5d0fd2ba15bf04878234bcae164af2da2a457",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        15.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        15.469999999999999,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        7.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 15.469999999999999,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 7.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1145,
+    "filename": "트러스빔-16m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 16.0,
+    "candidates": "공통/빔/트러스빔-16m.csv",
+    "definition": ".freeobj(1145) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-16m.csv",
+    "status": "MEASURED",
+    "sha256": "3b7fe5b1507440f987f176b417ae6aa2d5872546dca85aa776f4efc715799921",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        16.53,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        16.765,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        8.1475,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 16.765,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.7650000000000006,
+    "x_midpoint_m": 8.1475,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1146,
+    "filename": "트러스빔-17m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 17.0,
+    "candidates": "공통/빔/트러스빔-17m.csv",
+    "definition": ".freeobj(1146) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-17m.csv",
+    "status": "MEASURED",
+    "sha256": "d4ee99a7ed5ff7623a56b033350fabac942a16b5bace11e9b09fda283de0517c",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        17.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        17.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        8.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 17.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 8.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1147,
+    "filename": "트러스빔-18m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 18.0,
+    "candidates": "공통/빔/트러스빔-18m.csv",
+    "definition": ".freeobj(1147) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-18m.csv",
+    "status": "MEASURED",
+    "sha256": "9afd32a7440bd81c0dd83cfef9a41d2b9604c001f6f84ceb9a0b80eb67f5ce4c",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        18.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        18.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        9.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 18.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 9.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1148,
+    "filename": "트러스빔-19m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 19.0,
+    "candidates": "공통/빔/트러스빔-19m.csv",
+    "definition": ".freeobj(1148) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-19m.csv",
+    "status": "MEASURED",
+    "sha256": "c664c316d52902d049772a99a49832cde6a4032bded6e8cedd2c369d5e393dc8",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        19.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        19.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        9.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 19.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 9.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1149,
+    "filename": "트러스빔-20m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 20.0,
+    "candidates": "공통/빔/트러스빔-20m.csv",
+    "definition": ".freeobj(1149) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-20m.csv",
+    "status": "MEASURED",
+    "sha256": "a10f09a46d30bba01409c5ecbe83ed7478f5cae6a8a2f039929c0e9ea29bb719",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        20.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        20.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        10.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 20.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 10.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1150,
+    "filename": "트러스빔-21m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 21.0,
+    "candidates": "공통/빔/트러스빔-21m.csv",
+    "definition": ".freeobj(1150) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-21m.csv",
+    "status": "MEASURED",
+    "sha256": "f6490824bce40743376c92a55f0515dfb908a8b71d0836fb36337b6fb5ec1b23",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        21.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        21.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        10.5,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 21.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 10.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1151,
+    "filename": "트러스빔-22m",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스",
+    "nominal_length_m": 22.0,
+    "candidates": "공통/빔/트러스빔-22m.csv",
+    "definition": ".freeobj(1151) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-22m.csv",
+    "status": "MEASURED",
+    "sha256": "ec2b02478f6e442b684f6e266422a105ad93fc9ff86ace3830f2c6c0da1ab064",
+    "bounds": {
+      "min_xyz": [
+        -0.235,
+        7.21,
+        -0.197
+      ],
+      "max_xyz": [
+        22.235,
+        7.96,
+        0.197
+      ],
+      "extent_xyz": [
+        22.47,
+        0.75,
+        0.394
+      ],
+      "center_xyz": [
+        11.0,
+        7.585,
+        0.0
+      ]
+    },
+    "height_m": 0.75,
+    "width_m": 22.47,
+    "depth_m": 0.394,
+    "width_minus_nominal_m": 0.46999999999999886,
+    "x_midpoint_m": 11.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1177,
+    "filename": "트러스라멘빔-22M",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 22.0,
+    "candidates": "공통/빔/트러스라멘빔-22M.csv",
+    "definition": ".freeobj(1177) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-22M.csv",
+    "status": "MEASURED",
+    "sha256": "2be95c1530696016d8dbb2f81a776c26049c494bd5592efe10af8032e9fdee52",
+    "bounds": {
+      "min_xyz": [
+        -0.227,
+        6.72,
+        -0.25
+      ],
+      "max_xyz": [
+        22.227,
+        8.315,
+        0.25
+      ],
+      "extent_xyz": [
+        22.454,
+        1.5949999999999998,
+        0.5
+      ],
+      "center_xyz": [
+        11.0,
+        7.5175,
+        0.0
+      ]
+    },
+    "height_m": 1.5949999999999998,
+    "width_m": 22.454,
+    "depth_m": 0.5,
+    "width_minus_nominal_m": 0.4540000000000006,
+    "x_midpoint_m": 11.0,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1178,
+    "filename": "트러스라멘빔-23M",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 23.0,
+    "candidates": "공통/빔/트러스라멘빔-23M.csv",
+    "definition": ".freeobj(1178) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-23M.csv",
+    "status": "MEASURED",
+    "sha256": "521e426debd00c7bfa3ce32356a0164b886ddf782b12de0e4e4d1523850265a8",
+    "bounds": {
+      "min_xyz": [
+        -0.227,
+        6.72,
+        -0.25
+      ],
+      "max_xyz": [
+        23.227,
+        8.315,
+        0.25
+      ],
+      "extent_xyz": [
+        23.454,
+        1.5949999999999998,
+        0.5
+      ],
+      "center_xyz": [
+        11.5,
+        7.5175,
+        0.0
+      ]
+    },
+    "height_m": 1.5949999999999998,
+    "width_m": 23.454,
+    "depth_m": 0.5,
+    "width_minus_nominal_m": 0.4540000000000006,
+    "x_midpoint_m": 11.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1179,
+    "filename": "트러스라멘빔-24M",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 24.0,
+    "candidates": "공통/빔/트러스라멘빔-24M.csv",
+    "definition": ".freeobj(1179) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-24M.csv",
+    "status": "MEASURED",
+    "sha256": "795b14a3c959f0991ddfeb36e629a90c73ed3506154e8f6aec60eda272bc59a2",
+    "bounds": {
+      "min_xyz": [
+        -0.227,
+        6.72,
+        -0.25
+      ],
+      "max_xyz": [
+        24.23,
+        8.315,
+        0.25
+      ],
+      "extent_xyz": [
+        24.457,
+        1.5949999999999998,
+        0.5
+      ],
+      "center_xyz": [
+        12.0015,
+        7.5175,
+        0.0
+      ]
+    },
+    "height_m": 1.5949999999999998,
+    "width_m": 24.457,
+    "depth_m": 0.5,
+    "width_minus_nominal_m": 0.45700000000000074,
+    "x_midpoint_m": 12.0015,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  },
+  {
+    "index": 1180,
+    "filename": "트러스라멘빔-25M",
+    "railway": "일반철도",
+    "structure": "토공",
+    "category3": "트러스라멘",
+    "nominal_length_m": 25.0,
+    "candidates": "공통/빔/트러스라멘빔-25M.csv",
+    "definition": ".freeobj(1180) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-25M.csv",
+    "status": "MEASURED",
+    "sha256": "e106112d848e14710cd40c82f142a8a4ab71dcabf3ae4440b4cafec0dc0e308b",
+    "bounds": {
+      "min_xyz": [
+        -0.227,
+        6.72,
+        -0.25
+      ],
+      "max_xyz": [
+        25.227,
+        8.315,
+        0.25
+      ],
+      "extent_xyz": [
+        25.454,
+        1.5949999999999998,
+        0.5
+      ],
+      "center_xyz": [
+        12.5,
+        7.5175,
+        0.0
+      ]
+    },
+    "height_m": 1.5949999999999998,
+    "width_m": 25.454,
+    "depth_m": 0.5,
+    "width_minus_nominal_m": 0.4540000000000006,
+    "x_midpoint_m": 12.5,
+    "support_span_m": null,
+    "installation_anchors_verified": false
+  }
+]

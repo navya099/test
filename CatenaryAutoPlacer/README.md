@@ -36,3 +36,8 @@ Run the same geometry_analyzer.py command as C03-4-1 and `python -m unittest dis
 Run `python pole_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o pole_results`.
 Run `python -m unittest discover -s tests -v` (33 tests).
 Y is vertical; dimensions are full vertex envelopes, including attachments and foundations. Nine horizontal planes at 0, 5, 10, 25, 50, 75, 90, 95, 100 percent of height intersect face edges. Section envelope centers are candidates, not fitted structural axes or approved anchors. Origin is local (0,0,0). Installation and beam connection anchors remain null. No placement is generated. Existing parser exposes meshes via parse_meshes; parse output is unchanged. All 106 geometry report records matched the prior JSON byte-for-byte in the container. Windows and visual checks pending.
+
+## C03-4-4 beam measurement
+Run `python beam_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -o beam_results`.
+Run `python -m unittest discover -s tests -v` (39 tests).
+The X-normal face-edge sections are sampled at 0, 5, 10, 25, 50, 75, 90, 95, 100 percent of the X envelope. End envelope centers are descriptive candidates only, not support anchors. Nominal length, full X width, and verified support span are distinct; the latter and both connection anchors remain null. Whole-object bounds can include legs or attachments; no semantic segmentation or OpenBVE visual verification is claimed. Negative/positive X are local object coordinates, not route left/right. Existing modules are unchanged.
