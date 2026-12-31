@@ -20,40 +20,36 @@ def make_chunk(alignment, stations, cfg):
     half=cfg['inner_width']/2; thick=cfg['wall_thickness']
     offset=cfg['track_offset']; slab=cfg['slab_thickness']
     vertices=[]
-    # 12 section vertices: slab top/bottom corners, left/right wall outer+inner top.
+    # Counterclockwise outline in local XY; OpenBVE uses left-handed XYZ.
+    # Retain only the exterior boundary of the joined slab and walls.
     for sta in stations:
         p=alignment.at(sta)
         section_right=(math.sin(p.bearing),-math.cos(p.bearing))
         l=lerp_profile(sta,cfg['wall_profile'],'left')
         r=lerp_profile(sta,cfg['wall_profile'],'right')
-        if min(l,r)<0: raise ValueError('Negative wall height')
+        if min(l,r)<=0: raise ValueError('FIX1 requires positive wall heights; zero-height transitions not yet supported')
         base=p.z-offset-origin.z
-        # x is positive right; inner left/right at -half,+half.
-        cross=[(-half-thick,base),(-half,base), (half,base),(half+thick,base),
-               (-half-thick,base-slab),(-half,base-slab),(half,base-slab),(half+thick,base-slab),
-               (-half-thick,base+l),(-half,base+l),(half,base+r),(half+thick,base+r)]
+        cross=[(-half-thick,base-slab),(half+thick,base-slab),
+               (half+thick,base+r),(half,base+r),(half,base),
+               (-half,base),(-half,base+l),(-half-thick,base+l)]
         for lateral,height in cross:
             wx=p.x-origin.x+section_right[0]*lateral
             wy=p.y-origin.y+section_right[1]*lateral
             vertices.append((wx*right[0]+wy*right[1],height,wx*forward[0]+wy*forward[1]))
-    # Quad faces, each split into triangles. Section 12 vertices per sample.
-    # slabs: top, bottom, exterior sides; walls: inner/outer faces and caps.
-    edges=[(0,1),(1,2),(2,3),(4,5),(5,6),(6,7),
-           (0,4),(3,7),(0,8),(1,9),(2,10),(3,11),
-           (8,9),(10,11)]
     faces=[]
     for j in range(len(stations)-1):
-        a=j*12; b=(j+1)*12
-        for u,v in edges:
+        a=j*8; b=(j+1)*8
+        for u in range(8):
+            v=(u+1)%8
             faces.extend([(a+u,a+v,b+v),(a+u,b+v,b+u)])
-    # Close each chunk end (watertight end caps for slab and walls).
+    # Six triangles partition the concave U section without crossing its void.
+    caps=[(0,1,4),(0,4,5),(1,2,3),(1,3,4),(0,5,6),(0,6,7)]
     for j,reverse in ((0,True),(len(stations)-1,False)):
-        a=j*12
-        caps=[(0,1,5,4),(1,2,6,5),(2,3,7,6),(0,8,9,1),(2,10,11,3)]
-        for q in caps:
-            u,v,w,z=[a+k for k in q]
-            tris=[(u,v,w),(u,w,z)]
-            faces.extend([tuple(reversed(f)) if reverse else f for f in tris])
+        for tri in caps:
+            f=tuple(j*8+k for k in tri)
+            faces.append(f[::-1] if reverse else f)
+    from .validation import validate_mesh
+    validate_mesh(vertices,faces)
     return vertices,faces
 
 def write_csv(path,vertices,faces,rgba=(170,170,170)):
@@ -62,7 +58,7 @@ def write_csv(path,vertices,faces,rgba=(170,170,170)):
         f.write('CreateMeshBuilder\n')
         for x,y,z in vertices: f.write(f'AddVertex,{x:.9f},{y:.9f},{z:.9f}\n')
         for a,b,c in faces: f.write(f'AddFace,{a},{b},{c}\n')
-        f.write(f'SetColor,{rgba[0]},{rgba[1]},{rgba[2]}\n')
+        f.write(f'SetColor,{rgba[0]},{rgba[1]},{rgba[2]},255\n')
 
 def generate(alignment_path,config_path,out_dir):
     a=Alignment.load(alignment_path)

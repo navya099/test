@@ -24,3 +24,11 @@ Input X/Y/Z are BVEParser global route coordinates, with `Bearing` measured in r
 - `height` is preserved as metadata, not interpreted as structure height.
 - Chunk end caps may be coincident at boundaries; consider disabling internal caps after visual validation.
 - This prototype is suitable for a short test segment, not yet validated on a 441 km route.
+
+## U-04-A-FIX1
+8-point exterior U section, consistently outward single-sided AddFace winding,
+triangulated end caps, explicit alpha 255, mesh validation (edge incidence,
+orientation, duplicate and degenerate faces). Alignment core unchanged.
+Sample: 12 objects, 48 vertices and 92 triangles per object.
+Zero wall heights are explicitly rejected in this build; transition topology
+for zero height is deferred. Object Viewer and route placement remain unverified.
