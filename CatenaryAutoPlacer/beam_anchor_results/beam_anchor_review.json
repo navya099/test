@@ -1,0 +1,1796 @@
+{
+  "schema_version": 1,
+  "catalog_sha256": "11c4b340dd4463c8ed92943861034a49b4aabef75ea9ca472e591c993f1325e3",
+  "objects": [
+    {
+      "index": 1130,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-16.75m.csv",
+      "definition": ".freeobj(1130) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-16.75m.csv",
+      "sha256": "93cfb4ffd4e40e5a9bc24bd0aa9bb6a5172cb47c41f6687c5714325cb7ec1e3f",
+      "filename": "트러스빔-16.75m",
+      "nominal_length_m": 16.75,
+      "outer_length_m": 17.493000000000002,
+      "outer_minus_nominal_m": 0.7430000000000021,
+      "review_flags": [
+        "POSSIBLE_ASSEMBLY"
+      ],
+      "bounds": {
+        "min_xyz": [
+          -6.59,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          10.903,
+          8.619,
+          0.336
+        ],
+        "extent_xyz": [
+          17.493000000000002,
+          11.0,
+          0.672
+        ],
+        "center_xyz": [
+          2.1565000000000003,
+          3.1189999999999998,
+          0.0
+        ]
+      },
+      "section_count": 351,
+      "sample_spacing_m": 0.049980000000000004,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        -2.381,
+        8.619
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": true,
+      "left_end_zone": null,
+      "right_end_zone": null,
+      "end_zone_center_spacing_m": null,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1131,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-22.2M.csv",
+      "definition": ".freeobj(1131) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-22.2m.csv",
+      "sha256": "fe0fc14661da9b28a56de3abdff147b7970eb3f7d806122dbed2ef754bc085cf",
+      "filename": "트러스라멘빔-22.2m",
+      "nominal_length_m": 22.2,
+      "outer_length_m": 22.948999999999998,
+      "outer_minus_nominal_m": 0.7489999999999988,
+      "review_flags": [
+        "POSSIBLE_ASSEMBLY"
+      ],
+      "bounds": {
+        "min_xyz": [
+          -9.32,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          13.629,
+          8.619,
+          0.336
+        ],
+        "extent_xyz": [
+          22.948999999999998,
+          11.0,
+          0.672
+        ],
+        "center_xyz": [
+          2.1544999999999996,
+          3.1189999999999998,
+          0.0
+        ]
+      },
+      "section_count": 460,
+      "sample_spacing_m": 0.04999782135076252,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        -2.381,
+        8.619
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": true,
+      "left_end_zone": null,
+      "right_end_zone": null,
+      "end_zone_center_spacing_m": null,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1132,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-26.35M.csv",
+      "definition": ".freeobj(1132) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-26.35m.csv",
+      "sha256": "6d7dbae5cc97da449907081acd3b6c0e21d7f5a5bbf11933358f0a8c739e04fd",
+      "filename": "트러스라멘빔-26.35m",
+      "nominal_length_m": 26.35,
+      "outer_length_m": 27.112000000000002,
+      "outer_minus_nominal_m": 0.7620000000000005,
+      "review_flags": [
+        "POSSIBLE_ASSEMBLY"
+      ],
+      "bounds": {
+        "min_xyz": [
+          -11.4,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          15.712,
+          8.619,
+          0.336
+        ],
+        "extent_xyz": [
+          27.112000000000002,
+          11.0,
+          0.672
+        ],
+        "center_xyz": [
+          2.1559999999999997,
+          3.1189999999999998,
+          0.0
+        ]
+      },
+      "section_count": 544,
+      "sample_spacing_m": 0.049930018416206264,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        -2.381,
+        8.619
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": true,
+      "left_end_zone": null,
+      "right_end_zone": null,
+      "end_zone_center_spacing_m": null,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1133,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-21.04M.csv",
+      "definition": ".freeobj(1133) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-21.04m.csv",
+      "sha256": "b508cee635073783ba7b82ba9d248697005eff7fe4c8d15ff58bad4cfb046029",
+      "filename": "트러스빔-21.04m",
+      "nominal_length_m": 21.04,
+      "outer_length_m": 21.792,
+      "outer_minus_nominal_m": 0.7520000000000024,
+      "review_flags": [
+        "POSSIBLE_ASSEMBLY"
+      ],
+      "bounds": {
+        "min_xyz": [
+          -8.746,
+          -2.381,
+          -0.336
+        ],
+        "max_xyz": [
+          13.046,
+          8.619,
+          0.336
+        ],
+        "extent_xyz": [
+          21.792,
+          11.0,
+          0.672
+        ],
+        "center_xyz": [
+          2.1499999999999995,
+          3.1189999999999998,
+          0.0
+        ]
+      },
+      "section_count": 437,
+      "sample_spacing_m": 0.04998165137614679,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        -2.381,
+        8.619
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": true,
+      "left_end_zone": null,
+      "right_end_zone": null,
+      "end_zone_center_spacing_m": null,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1137,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-8m.csv",
+      "definition": ".freeobj(1137) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-8m.csv",
+      "sha256": "28cd824bf9d1cb91fb7f1037f91695259a75bb05814959283c831dbe00165ecd",
+      "filename": "트러스빔-8m",
+      "nominal_length_m": 8.0,
+      "outer_length_m": 8.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          8.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          8.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          3.9999999999999996,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 171,
+      "sample_spacing_m": 0.0498235294117647,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8112941176470586
+        ],
+        "transition_interval_x": [
+          0.8112941176470586,
+          0.8611176470588234
+        ],
+        "center_xyz_candidate": [
+          0.28814705882352937,
+          7.591755982053838,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          7.18870588235294,
+          8.235
+        ],
+        "transition_interval_x": [
+          7.138882352941176,
+          7.18870588235294
+        ],
+        "center_xyz_candidate": [
+          7.711852941176469,
+          7.591755982053838,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 7.423705882352939,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1139,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-10m.csv",
+      "definition": ".freeobj(1139) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-10m.csv",
+      "sha256": "dd4b7776bbe84bbed2ad750ccfeb771945488ca88b72fadfc527dc5bf4ecc847",
+      "filename": "트러스빔-10m",
+      "nominal_length_m": 10.0,
+      "outer_length_m": 10.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          10.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          10.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          5.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 211,
+      "sample_spacing_m": 0.04985714285714285,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8119999999999999
+        ],
+        "transition_interval_x": [
+          0.8119999999999999,
+          0.8618571428571428
+        ],
+        "center_xyz_candidate": [
+          0.2885,
+          7.591800847457627,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          9.187999999999999,
+          10.235
+        ],
+        "transition_interval_x": [
+          9.138142857142856,
+          9.187999999999999
+        ],
+        "center_xyz_candidate": [
+          9.711500000000001,
+          7.591800847457627,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 9.423000000000002,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1140,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-11m.csv",
+      "definition": ".freeobj(1140) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-11m.csv",
+      "sha256": "32767dcb561511b79de873df9194a35106a8db38fca688e424726a5ee4f0d1df",
+      "filename": "트러스빔-11m",
+      "nominal_length_m": 11.0,
+      "outer_length_m": 11.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          11.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          11.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          5.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 231,
+      "sample_spacing_m": 0.0498695652173913,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8122608695652173
+        ],
+        "transition_interval_x": [
+          0.8122608695652173,
+          0.8621304347826085
+        ],
+        "center_xyz_candidate": [
+          0.28863043478260864,
+          7.591817428150332,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          10.187739130434782,
+          11.235
+        ],
+        "transition_interval_x": [
+          10.137869565217391,
+          10.187739130434782
+        ],
+        "center_xyz_candidate": [
+          10.711369565217392,
+          7.591817428150332,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 10.422739130434783,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1141,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-12m.csv",
+      "definition": ".freeobj(1141) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-12m.csv",
+      "sha256": "227f916fe873582256cd3ff90ceb2b944928c314cb72ceed2aa83c4332fc437b",
+      "filename": "트러스빔-12m",
+      "nominal_length_m": 12.0,
+      "outer_length_m": 12.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          12.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          12.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          6.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 251,
+      "sample_spacing_m": 0.049879999999999994,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.81248
+        ],
+        "transition_interval_x": [
+          0.81248,
+          0.8623599999999999
+        ],
+        "center_xyz_candidate": [
+          0.28874,
+          7.591831355932204,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          11.18752,
+          12.235
+        ],
+        "transition_interval_x": [
+          11.13764,
+          11.18752
+        ],
+        "center_xyz_candidate": [
+          11.71126,
+          7.591831355932204,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 11.422519999999999,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1142,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-13m.csv",
+      "definition": ".freeobj(1142) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-13m.csv",
+      "sha256": "393e2c90f48720c1db3735aa39def5735787b8793fd278176713e4b8b84965d8",
+      "filename": "트러스빔-13m",
+      "nominal_length_m": 13.0,
+      "outer_length_m": 13.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          13.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          13.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          6.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 271,
+      "sample_spacing_m": 0.049888888888888885,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8126666666666668
+        ],
+        "transition_interval_x": [
+          0.8126666666666668,
+          0.8625555555555554
+        ],
+        "center_xyz_candidate": [
+          0.2888333333333333,
+          7.591843220338983,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          12.187333333333333,
+          13.235
+        ],
+        "transition_interval_x": [
+          12.137444444444442,
+          12.187333333333333
+        ],
+        "center_xyz_candidate": [
+          12.711166666666667,
+          7.591843220338983,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 12.422333333333334,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1143,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-14m.csv",
+      "definition": ".freeobj(1143) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-14m.csv",
+      "sha256": "fdf5bf708b7b095ec7f679ddabe6ba7f44d5d17d3c98f47147046ae2c3d9be2c",
+      "filename": "트러스빔-14m",
+      "nominal_length_m": 14.0,
+      "outer_length_m": 14.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          14.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          14.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          7.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 291,
+      "sample_spacing_m": 0.04989655172413793,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8128275862068967
+        ],
+        "transition_interval_x": [
+          0.8128275862068967,
+          0.8627241379310343
+        ],
+        "center_xyz_candidate": [
+          0.2889137931034482,
+          7.591853448275862,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          13.187172413793103,
+          14.234999999999998
+        ],
+        "transition_interval_x": [
+          13.137275862068964,
+          13.187172413793103
+        ],
+        "center_xyz_candidate": [
+          13.71108620689655,
+          7.591853448275862,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 13.4221724137931,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1144,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-15m.csv",
+      "definition": ".freeobj(1144) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-15m.csv",
+      "sha256": "39bffe5f62bfa72dbafe55c075d5d0fd2ba15bf04878234bcae164af2da2a457",
+      "filename": "트러스빔-15m",
+      "nominal_length_m": 15.0,
+      "outer_length_m": 15.469999999999999,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          15.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          15.469999999999999,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          7.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 311,
+      "sample_spacing_m": 0.04990322580645161,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8129677419354838
+        ],
+        "transition_interval_x": [
+          0.8129677419354838,
+          0.8628709677419354
+        ],
+        "center_xyz_candidate": [
+          0.2889838709677419,
+          7.59186235647895,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          14.187032258064516,
+          15.235
+        ],
+        "transition_interval_x": [
+          14.137129032258064,
+          14.187032258064516
+        ],
+        "center_xyz_candidate": [
+          14.71101612903226,
+          7.59186235647895,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 14.422032258064517,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1145,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-16m.csv",
+      "definition": ".freeobj(1145) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-16m.csv",
+      "sha256": "3b7fe5b1507440f987f176b417ae6aa2d5872546dca85aa776f4efc715799921",
+      "filename": "트러스빔-16m",
+      "nominal_length_m": 16.0,
+      "outer_length_m": 16.765,
+      "outer_minus_nominal_m": 0.7650000000000006,
+      "review_flags": [
+        "KNOWN_BEAM_ASYMMETRY"
+      ],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          16.53,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          16.765,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          8.1475,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 337,
+      "sample_spacing_m": 0.049895833333333334,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8128125
+        ],
+        "transition_interval_x": [
+          0.8128125,
+          0.8627083333333335
+        ],
+        "center_xyz_candidate": [
+          0.28890625000000003,
+          7.591852489406779,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          15.482187500000002,
+          16.53
+        ],
+        "transition_interval_x": [
+          15.432291666666668,
+          15.482187500000002
+        ],
+        "center_xyz_candidate": [
+          16.006093749999998,
+          7.591852489406779,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 15.717187499999998,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1146,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-17m.csv",
+      "definition": ".freeobj(1146) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-17m.csv",
+      "sha256": "d4ee99a7ed5ff7623a56b033350fabac942a16b5bace11e9b09fda283de0517c",
+      "filename": "트러스빔-17m",
+      "nominal_length_m": 17.0,
+      "outer_length_m": 17.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          17.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          17.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          8.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 351,
+      "sample_spacing_m": 0.04991428571428571,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8132
+        ],
+        "transition_interval_x": [
+          0.8132,
+          0.8631142857142856
+        ],
+        "center_xyz_candidate": [
+          0.28909999999999997,
+          7.591877118644067,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          16.186799999999998,
+          17.235
+        ],
+        "transition_interval_x": [
+          16.136885714285714,
+          16.186799999999998
+        ],
+        "center_xyz_candidate": [
+          16.710900000000002,
+          7.591877118644067,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 16.4218,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1147,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-18m.csv",
+      "definition": ".freeobj(1147) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-18m.csv",
+      "sha256": "9afd32a7440bd81c0dd83cfef9a41d2b9604c001f6f84ceb9a0b80eb67f5ce4c",
+      "filename": "트러스빔-18m",
+      "nominal_length_m": 18.0,
+      "outer_length_m": 18.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          18.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          18.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          9.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 371,
+      "sample_spacing_m": 0.04991891891891891,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8132972972972973
+        ],
+        "transition_interval_x": [
+          0.8132972972972973,
+          0.8632162162162161
+        ],
+        "center_xyz_candidate": [
+          0.28914864864864864,
+          7.5918833027943196,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          17.186702702702704,
+          18.235
+        ],
+        "transition_interval_x": [
+          17.136783783783784,
+          17.186702702702704
+        ],
+        "center_xyz_candidate": [
+          17.71085135135135,
+          7.59188330279432,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 17.421702702702703,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1148,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-19m.csv",
+      "definition": ".freeobj(1148) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-19m.csv",
+      "sha256": "c664c316d52902d049772a99a49832cde6a4032bded6e8cedd2c369d5e393dc8",
+      "filename": "트러스빔-19m",
+      "nominal_length_m": 19.0,
+      "outer_length_m": 19.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          19.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          19.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          9.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 391,
+      "sample_spacing_m": 0.04992307692307692,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8133846153846155
+        ],
+        "transition_interval_x": [
+          0.8133846153846155,
+          0.8633076923076922
+        ],
+        "center_xyz_candidate": [
+          0.28919230769230764,
+          7.591888852672751,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          18.186615384615383,
+          19.235
+        ],
+        "transition_interval_x": [
+          18.136692307692307,
+          18.186615384615383
+        ],
+        "center_xyz_candidate": [
+          18.71080769230769,
+          7.591888852672751,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 18.421615384615382,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1149,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-20m.csv",
+      "definition": ".freeobj(1149) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-20m.csv",
+      "sha256": "a10f09a46d30bba01409c5ecbe83ed7478f5cae6a8a2f039929c0e9ea29bb719",
+      "filename": "트러스빔-20m",
+      "nominal_length_m": 20.0,
+      "outer_length_m": 20.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          20.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          20.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          10.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 411,
+      "sample_spacing_m": 0.04992682926829268,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8134634146341463
+        ],
+        "transition_interval_x": [
+          0.8134634146341463,
+          0.8633902439024389
+        ],
+        "center_xyz_candidate": [
+          0.28923170731707315,
+          7.591893861099628,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          19.186536585365854,
+          20.235
+        ],
+        "transition_interval_x": [
+          19.13660975609756,
+          19.186536585365854
+        ],
+        "center_xyz_candidate": [
+          19.71076829268293,
+          7.591893861099628,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 19.421536585365857,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1150,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-21m.csv",
+      "definition": ".freeobj(1150) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-21m.csv",
+      "sha256": "f6490824bce40743376c92a55f0515dfb908a8b71d0836fb36337b6fb5ec1b23",
+      "filename": "트러스빔-21m",
+      "nominal_length_m": 21.0,
+      "outer_length_m": 21.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          21.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          21.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          10.5,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 431,
+      "sample_spacing_m": 0.04993023255813953,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8135348837209303
+        ],
+        "transition_interval_x": [
+          0.8135348837209303,
+          0.8634651162790697
+        ],
+        "center_xyz_candidate": [
+          0.2892674418604651,
+          7.59189840362633,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          20.18646511627907,
+          21.235000000000003
+        ],
+        "transition_interval_x": [
+          20.13653488372093,
+          20.18646511627907
+        ],
+        "center_xyz_candidate": [
+          20.710732558139533,
+          7.591898403626331,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 20.42146511627907,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1151,
+      "component": "beam",
+      "path": "공통/빔/트러스빔-22m.csv",
+      "definition": ".freeobj(1151) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스빔-22m.csv",
+      "sha256": "ec2b02478f6e442b684f6e266422a105ad93fc9ff86ace3830f2c6c0da1ab064",
+      "filename": "트러스빔-22m",
+      "nominal_length_m": 22.0,
+      "outer_length_m": 22.47,
+      "outer_minus_nominal_m": 0.46999999999999886,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.235,
+          7.21,
+          -0.197
+        ],
+        "max_xyz": [
+          22.235,
+          7.96,
+          0.197
+        ],
+        "extent_xyz": [
+          22.47,
+          0.75,
+          0.394
+        ],
+        "center_xyz": [
+          11.0,
+          7.585,
+          0.0
+        ]
+      },
+      "section_count": 451,
+      "sample_spacing_m": 0.04993333333333333,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        7.21,
+        7.96
+      ],
+      "middle_section_yz_extent": [
+        0.5999999999999996,
+        0.276
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.235,
+          0.8136
+        ],
+        "transition_interval_x": [
+          0.8136,
+          0.8635333333333334
+        ],
+        "center_xyz_candidate": [
+          0.2893,
+          7.591902542372882,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          21.1864,
+          22.235
+        ],
+        "transition_interval_x": [
+          21.136466666666667,
+          21.1864
+        ],
+        "center_xyz_candidate": [
+          21.710700000000003,
+          7.591902542372882,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 21.421400000000002,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1177,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-22M.csv",
+      "definition": ".freeobj(1177) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-22M.csv",
+      "sha256": "2be95c1530696016d8dbb2f81a776c26049c494bd5592efe10af8032e9fdee52",
+      "filename": "트러스라멘빔-22M",
+      "nominal_length_m": 22.0,
+      "outer_length_m": 22.454,
+      "outer_minus_nominal_m": 0.4540000000000006,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.227,
+          6.72,
+          -0.25
+        ],
+        "max_xyz": [
+          22.227,
+          8.315,
+          0.25
+        ],
+        "extent_xyz": [
+          22.454,
+          1.5949999999999998,
+          0.5
+        ],
+        "center_xyz": [
+          11.0,
+          7.5175,
+          0.0
+        ]
+      },
+      "section_count": 451,
+      "sample_spacing_m": 0.04989777777777778,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        6.72,
+        8.315
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.227,
+          1.4695244444444444
+        ],
+        "transition_interval_x": [
+          1.4695244444444444,
+          1.519422222222222
+        ],
+        "center_xyz_candidate": [
+          0.6212622222222223,
+          7.5784160515021455,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          20.530475555555554,
+          22.227000000000004
+        ],
+        "transition_interval_x": [
+          20.48057777777778,
+          20.530475555555554
+        ],
+        "center_xyz_candidate": [
+          21.37873777777778,
+          7.5784160515021455,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 20.75747555555556,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1178,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-23M.csv",
+      "definition": ".freeobj(1178) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-23M.csv",
+      "sha256": "521e426debd00c7bfa3ce32356a0164b886ddf782b12de0e4e4d1523850265a8",
+      "filename": "트러스라멘빔-23M",
+      "nominal_length_m": 23.0,
+      "outer_length_m": 23.454,
+      "outer_minus_nominal_m": 0.4540000000000006,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.227,
+          6.72,
+          -0.25
+        ],
+        "max_xyz": [
+          23.227,
+          8.315,
+          0.25
+        ],
+        "extent_xyz": [
+          23.454,
+          1.5949999999999998,
+          0.5
+        ],
+        "center_xyz": [
+          11.5,
+          7.5175,
+          0.0
+        ]
+      },
+      "section_count": 471,
+      "sample_spacing_m": 0.04990212765957447,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        6.72,
+        8.315
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.227,
+          1.4696723404255319
+        ],
+        "transition_interval_x": [
+          1.4696723404255319,
+          1.5195744680851062
+        ],
+        "center_xyz_candidate": [
+          0.621336170212766,
+          7.578427476942744,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          21.530327659574468,
+          23.227
+        ],
+        "transition_interval_x": [
+          21.480425531914893,
+          21.530327659574468
+        ],
+        "center_xyz_candidate": [
+          22.378663829787236,
+          7.578427476942744,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 21.75732765957447,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1179,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-24M.csv",
+      "definition": ".freeobj(1179) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-24M.csv",
+      "sha256": "795b14a3c959f0991ddfeb36e629a90c73ed3506154e8f6aec60eda272bc59a2",
+      "filename": "트러스라멘빔-24M",
+      "nominal_length_m": 24.0,
+      "outer_length_m": 24.457,
+      "outer_minus_nominal_m": 0.45700000000000074,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.227,
+          6.72,
+          -0.25
+        ],
+        "max_xyz": [
+          24.23,
+          8.315,
+          0.25
+        ],
+        "extent_xyz": [
+          24.457,
+          1.5949999999999998,
+          0.5
+        ],
+        "center_xyz": [
+          12.0015,
+          7.5175,
+          0.0
+        ]
+      },
+      "section_count": 491,
+      "sample_spacing_m": 0.04991224489795919,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        6.72,
+        8.315
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.227,
+          1.470016326530612
+        ],
+        "transition_interval_x": [
+          1.470016326530612,
+          1.5199285714285713
+        ],
+        "center_xyz_candidate": [
+          0.6215081632653061,
+          7.578454050976614,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          22.53298367346939,
+          24.23
+        ],
+        "transition_interval_x": [
+          22.483071428571428,
+          22.53298367346939
+        ],
+        "center_xyz_candidate": [
+          23.381491836734693,
+          7.578454050976614,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 22.759983673469385,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    },
+    {
+      "index": 1180,
+      "component": "beam",
+      "path": "공통/빔/트러스라멘빔-25M.csv",
+      "definition": ".freeobj(1180) 철도표준라이브러리\\전철전력\\공통\\빔\\트러스라멘빔-25M.csv",
+      "sha256": "e106112d848e14710cd40c82f142a8a4ab71dcabf3ae4440b4cafec0dc0e308b",
+      "filename": "트러스라멘빔-25M",
+      "nominal_length_m": 25.0,
+      "outer_length_m": 25.454,
+      "outer_minus_nominal_m": 0.4540000000000006,
+      "review_flags": [],
+      "bounds": {
+        "min_xyz": [
+          -0.227,
+          6.72,
+          -0.25
+        ],
+        "max_xyz": [
+          25.227,
+          8.315,
+          0.25
+        ],
+        "extent_xyz": [
+          25.454,
+          1.5949999999999998,
+          0.5
+        ],
+        "center_xyz": [
+          12.5,
+          7.5175,
+          0.0
+        ]
+      },
+      "section_count": 511,
+      "sample_spacing_m": 0.04990980392156863,
+      "origin_xyz": [
+        0,
+        0,
+        0
+      ],
+      "geometry_y_range": [
+        6.72,
+        8.315
+      ],
+      "middle_section_yz_extent": [
+        0.9999999999999991,
+        0.5
+      ],
+      "possible_assembly": false,
+      "left_end_zone": {
+        "interval_x": [
+          -0.227,
+          1.4699333333333333
+        ],
+        "transition_interval_x": [
+          1.4699333333333333,
+          1.519843137254902
+        ],
+        "center_xyz_candidate": [
+          0.6214666666666667,
+          7.5784476394849785,
+          0.0
+        ]
+      },
+      "right_end_zone": {
+        "interval_x": [
+          23.53006666666667,
+          25.227
+        ],
+        "transition_interval_x": [
+          23.480156862745098,
+          23.53006666666667
+        ],
+        "center_xyz_candidate": [
+          24.378533333333333,
+          7.578447639484978,
+          0.0
+        ]
+      },
+      "end_zone_center_spacing_m": 23.757066666666667,
+      "left_connection_xyz": null,
+      "right_connection_xyz": null,
+      "support_span_m": null,
+      "approval_status": "PENDING",
+      "placement_ready": false
+    }
+  ]
+}

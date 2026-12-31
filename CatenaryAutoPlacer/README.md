@@ -62,3 +62,6 @@ Run `python review_catalog.py integrated_results/geometry_catalog.json --objects
 ## C03-5-2
 `python pole_anchor_analyzer.py integrated_results/geometry_catalog.json --objects-zip PATH -o NEW_DIR`
 Dense horizontal sections at <= 0.05 m by default; mid-height envelope median center and widths are provisional shaft candidates. Lower contiguous widened region uses 1.5x median width plus 0.01 m threshold; transition interval is sampling evidence, not a foundation or ground determination. No approval or placement is granted. Source ZIP identity and bounds checked. Output includes JSON, CSV and dense section evidence. Existing output directory rejected. No extra dependencies.
+
+### C03-5-3 beam anchor evidence
+Run `python beam_anchor_analyzer.py integrated_results/geometry_catalog.json --objects-zip ARCHIVE -o NEW_DIRECTORY`. Default X spacing <= 0.05 m. End zones are contiguous sections from each outer end exceeding middle (35–65%) median Y or Z extent by 20% + 0.01 m, limited to 35% of total length per end. Their median section centers are geometric evidence only, not support points. Height >3 m blocks end-zone inference (possible assembly, not semantic classification). All actual connections and support spans remain null; no approval. JSON LF, CSV UTF-8 BOM. Existing modules unchanged. Windows validation pending.
