@@ -17,3 +17,12 @@ c = load_catalog('results/catalog.json')
 beams = select(c, component='beam', railway='일반철도', structure='토공')
 ```
 Filters are exact after whitespace/case normalization; no automatic cross-railway fallback.
+
+## C03-4-1 geometry parser
+
+```powershell
+python geometry_analyzer.py results/catalog.json --objects-zip "D:/bve/루트/railway/object/철도표준라이브러리/전철전력0328.zip" -o "C:/Temp/C03-4-1"
+python -m unittest discover -s tests -v
+```
+
+Python standard library only for geometry analysis. Exact case-insensitive archive path match; no filename fallback. Reports JSON/CSV bounding boxes in object-local XYZ, mesh/vertex/face counts and SHA-256. Unsupported commands fail closed and mark REVIEW. Transform and primitive support is deferred to C03-4-2. No installation anchors inferred; catalog remains unchanged. Texture/material rendering is not validated. Included report is from the uploaded archive, not the local Windows archive.

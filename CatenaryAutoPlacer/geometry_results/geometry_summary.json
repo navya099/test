@@ -1,0 +1,13 @@
+{
+  "objects": 106,
+  "status": {
+    "PARSED": 106
+  },
+  "parsed_by_component": {
+    "bracket": 72,
+    "pole": 12,
+    "beam": 22
+  },
+  "geometry_verified": false,
+  "installation_anchors_verified": false
+}

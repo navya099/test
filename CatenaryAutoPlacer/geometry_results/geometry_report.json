@@ -1,0 +1,2758 @@
+[
+  {
+    "index": 570,
+    "component": "bracket",
+    "filename": "토공-I",
+    "candidates": "고속철도/브래킷/토공-I.csv",
+    "mesh_count": 4,
+    "vertex_count": 1604,
+    "face_count": 1348,
+    "bounds_min_xyz": [
+      -3.161,
+      4.995,
+      -0.134
+    ],
+    "bounds_max_xyz": [
+      -0.125,
+      7.024,
+      0.134
+    ],
+    "extent_xyz": [
+      3.036,
+      2.029,
+      0.268
+    ],
+    "status": "PARSED",
+    "sha256": "1d7e9451a6ab2ddc98490cc4869d146a937294f4520f828da5774c03f9930694"
+  },
+  {
+    "index": 571,
+    "component": "bracket",
+    "filename": "토공-O",
+    "candidates": "고속철도/브래킷/토공-O.csv",
+    "mesh_count": 4,
+    "vertex_count": 1670,
+    "face_count": 1436,
+    "bounds_min_xyz": [
+      -3.151,
+      5.058,
+      -0.136
+    ],
+    "bounds_max_xyz": [
+      1.547,
+      7.032,
+      0.136
+    ],
+    "extent_xyz": [
+      4.6979999999999995,
+      1.9740000000000002,
+      0.272
+    ],
+    "status": "PARSED",
+    "sha256": "a4e7549b83751058448c902bc8a5ca61789768e8d38f0c10e82291fa5e019926"
+  },
+  {
+    "index": 572,
+    "component": "bracket",
+    "filename": "교량-I",
+    "candidates": "고속철도/브래킷/교량-I.csv",
+    "mesh_count": 5,
+    "vertex_count": 1758,
+    "face_count": 1390,
+    "bounds_min_xyz": [
+      -3.426,
+      4.937,
+      -0.169
+    ],
+    "bounds_max_xyz": [
+      -0.107,
+      7.086,
+      0.132
+    ],
+    "extent_xyz": [
+      3.319,
+      2.149,
+      0.30100000000000005
+    ],
+    "status": "PARSED",
+    "sha256": "813b72eedaf5703aeac3820d17ae501b7a1e43c69cc1d17c8650361a851543ea"
+  },
+  {
+    "index": 573,
+    "component": "bracket",
+    "filename": "교량-O",
+    "candidates": "고속철도/브래킷/교량-O.csv",
+    "mesh_count": 5,
+    "vertex_count": 2054,
+    "face_count": 1638,
+    "bounds_min_xyz": [
+      -3.405,
+      4.956,
+      -0.136
+    ],
+    "bounds_max_xyz": [
+      1.548,
+      7.069,
+      0.136
+    ],
+    "extent_xyz": [
+      4.952999999999999,
+      2.1129999999999995,
+      0.272
+    ],
+    "status": "PARSED",
+    "sha256": "28fba36fcf8c806aa97e4b4d352f1583badf25603c0d86ff89bbafda88030fbc"
+  },
+  {
+    "index": 574,
+    "component": "bracket",
+    "filename": "터널-I",
+    "candidates": "고속철도/브래킷/터널-I.csv",
+    "mesh_count": 3,
+    "vertex_count": 611,
+    "face_count": 420,
+    "bounds_min_xyz": [
+      -2.331,
+      4.943,
+      -0.116
+    ],
+    "bounds_max_xyz": [
+      -0.145,
+      6.997,
+      0.116
+    ],
+    "extent_xyz": [
+      2.186,
+      2.0540000000000003,
+      0.232
+    ],
+    "status": "PARSED",
+    "sha256": "09ef29e31dc313524a1d3091fe29fae4ab8471d76e6c2270737c0b97df567453"
+  },
+  {
+    "index": 575,
+    "component": "bracket",
+    "filename": "터널-O",
+    "candidates": "고속철도/브래킷/터널-O.csv",
+    "mesh_count": 3,
+    "vertex_count": 665,
+    "face_count": 444,
+    "bounds_min_xyz": [
+      -2.28,
+      4.999,
+      -0.116
+    ],
+    "bounds_max_xyz": [
+      1.575,
+      7.0,
+      0.116
+    ],
+    "extent_xyz": [
+      3.8549999999999995,
+      2.0010000000000003,
+      0.232
+    ],
+    "status": "PARSED",
+    "sha256": "c3ee8d89fc4bac02a14c91231f9f9c6bf019e729dbd68cb2e132bd8c899f7450"
+  },
+  {
+    "index": 578,
+    "component": "bracket",
+    "filename": "토공-F(S)",
+    "candidates": "고속철도/브래킷/토공-F(S).csv",
+    "mesh_count": 4,
+    "vertex_count": 436,
+    "face_count": 288,
+    "bounds_min_xyz": [
+      -2.933,
+      5.156,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      -0.512,
+      7.447,
+      0.11
+    ],
+    "extent_xyz": [
+      2.421,
+      2.2910000000000004,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "748fdda17423fe0a55ccbbfcc6eca0ccbe7cd54932ddca7fd91832aefb2071c5"
+  },
+  {
+    "index": 579,
+    "component": "bracket",
+    "filename": "토공-F(L)",
+    "candidates": "고속철도/브래킷/토공-F(L).csv",
+    "mesh_count": 4,
+    "vertex_count": 412,
+    "face_count": 276,
+    "bounds_min_xyz": [
+      -2.903,
+      5.13,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      1.622,
+      7.45,
+      0.11
+    ],
+    "extent_xyz": [
+      4.525,
+      2.3200000000000003,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "3c093a4dab971601f341173642554e1b6b9728f6ca118edda3d1a6847805c9eb"
+  },
+  {
+    "index": 580,
+    "component": "bracket",
+    "filename": "교량-F(S)",
+    "candidates": "고속철도/브래킷/교량-F(S).csv",
+    "mesh_count": 4,
+    "vertex_count": 436,
+    "face_count": 288,
+    "bounds_min_xyz": [
+      -3.183,
+      5.156,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      -0.45,
+      7.447,
+      0.11
+    ],
+    "extent_xyz": [
+      2.7329999999999997,
+      2.2910000000000004,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "b70c8b61177cfd6548cfe024a2cce4e498539ac6946249d4c1a86e48ecfebd69"
+  },
+  {
+    "index": 581,
+    "component": "bracket",
+    "filename": "교량-F(L)",
+    "candidates": "고속철도/브래킷/교량-F(L).csv",
+    "mesh_count": 4,
+    "vertex_count": 412,
+    "face_count": 276,
+    "bounds_min_xyz": [
+      -3.153,
+      5.13,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      1.372,
+      7.45,
+      0.11
+    ],
+    "extent_xyz": [
+      4.525,
+      2.3200000000000003,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "5ff8dceab4e9f749d117504858ec0a0b4b24af305db6e170ad19053146f5ef43"
+  },
+  {
+    "index": 619,
+    "component": "pole",
+    "filename": "H형주-208X202",
+    "candidates": "고속철도/지지물/전주/H형주-208X202.csv",
+    "mesh_count": 2,
+    "vertex_count": 120,
+    "face_count": 68,
+    "bounds_min_xyz": [
+      -0.378,
+      -3.637,
+      -0.375
+    ],
+    "bounds_max_xyz": [
+      0.378,
+      7.178,
+      0.375
+    ],
+    "extent_xyz": [
+      0.756,
+      10.815,
+      0.75
+    ],
+    "status": "PARSED",
+    "sha256": "2b6a8c7d99d7d743ccd109370535ebdd4d15c4b54e04d66f0f519526142a0c52"
+  },
+  {
+    "index": 620,
+    "component": "pole",
+    "filename": "H형주-250X255",
+    "candidates": "고속철도/지지물/전주/H형주-250X255.csv",
+    "mesh_count": 2,
+    "vertex_count": 120,
+    "face_count": 68,
+    "bounds_min_xyz": [
+      -0.451,
+      0.069,
+      -0.375
+    ],
+    "bounds_max_xyz": [
+      0.302,
+      9.13,
+      0.375
+    ],
+    "extent_xyz": [
+      0.753,
+      9.061,
+      0.75
+    ],
+    "status": "PARSED",
+    "sha256": "ec249ddfae4a8d47a97e1d253b9ad41c3e375a0585f9e0cce92df1e87e587b9a"
+  },
+  {
+    "index": 629,
+    "component": "bracket",
+    "filename": "G3.0_I_곡선용",
+    "candidates": "일반철도/브래킷/G3.0_I_곡선용.csv",
+    "mesh_count": 8,
+    "vertex_count": 1992,
+    "face_count": 1166,
+    "bounds_min_xyz": [
+      -2.797,
+      5.034,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      0.37,
+      6.211,
+      0.069
+    ],
+    "extent_xyz": [
+      3.1670000000000003,
+      1.1770000000000005,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "33471312688b42181e916d17e1615ebda342c9af9e69e0336e64e0a893db2ae7"
+  },
+  {
+    "index": 630,
+    "component": "bracket",
+    "filename": "G3.0_O_곡선용",
+    "candidates": "일반철도/브래킷/G3.0_O_곡선용.csv",
+    "mesh_count": 8,
+    "vertex_count": 2114,
+    "face_count": 1240,
+    "bounds_min_xyz": [
+      -2.797,
+      5.034,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      1.609,
+      6.209,
+      0.069
+    ],
+    "extent_xyz": [
+      4.406000000000001,
+      1.1749999999999998,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "2bb08331528a5f36f14fa50cc26774b4ea45d44fafdc017f6dff415184f1cd35"
+  },
+  {
+    "index": 631,
+    "component": "bracket",
+    "filename": "I-G3.5-곡선용",
+    "candidates": "일반철도/브래킷/I-G3.5-곡선용.csv",
+    "mesh_count": 8,
+    "vertex_count": 1992,
+    "face_count": 1166,
+    "bounds_min_xyz": [
+      -3.338,
+      4.834,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      0.37,
+      6.211,
+      0.069
+    ],
+    "extent_xyz": [
+      3.708,
+      1.3770000000000007,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "751a9ada7e70f567634683eb2d77c04dd1076c6361c82008b74ed269d83e2e63"
+  },
+  {
+    "index": 632,
+    "component": "bracket",
+    "filename": "O-G3.5-곡선용",
+    "candidates": "일반철도/브래킷/O-G3.5-곡선용.csv",
+    "mesh_count": 8,
+    "vertex_count": 2114,
+    "face_count": 1240,
+    "bounds_min_xyz": [
+      -3.371,
+      4.835,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      1.311,
+      6.212,
+      0.069
+    ],
+    "extent_xyz": [
+      4.682,
+      1.3769999999999998,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "e3c20c80b5b4860ba79dc1492ec18294d83bb705c6063ef707b58a53d6fade17"
+  },
+  {
+    "index": 633,
+    "component": "bracket",
+    "filename": "I-TN-곡선용",
+    "candidates": "일반철도/브래킷/I-TN-곡선용.csv",
+    "mesh_count": 3,
+    "vertex_count": 306,
+    "face_count": 176,
+    "bounds_min_xyz": [
+      -2.125,
+      4.96,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      0.314,
+      5.746,
+      0.076
+    ],
+    "extent_xyz": [
+      2.439,
+      0.7860000000000005,
+      0.151
+    ],
+    "status": "PARSED",
+    "sha256": "e49f659d1821aa14975a7740285ab4717faf29e7c9837a5d0094ebe48dd37ea1"
+  },
+  {
+    "index": 634,
+    "component": "bracket",
+    "filename": "O-TN-곡선용",
+    "candidates": "일반철도/브래킷/O-TN-곡선용.csv",
+    "mesh_count": 3,
+    "vertex_count": 364,
+    "face_count": 230,
+    "bounds_min_xyz": [
+      -2.125,
+      4.975,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      1.32,
+      5.761,
+      0.081
+    ],
+    "extent_xyz": [
+      3.4450000000000003,
+      0.7860000000000005,
+      0.156
+    ],
+    "status": "PARSED",
+    "sha256": "9255701930d3239f5444bc377bd8a8eea4dabb7d70d0bd0b8766dae075fad695"
+  },
+  {
+    "index": 635,
+    "component": "bracket",
+    "filename": "토공-AJ-I",
+    "candidates": "고속철도/브래킷/토공-AJ-I.csv",
+    "mesh_count": 3,
+    "vertex_count": 410,
+    "face_count": 268,
+    "bounds_min_xyz": [
+      -2.905,
+      5.16,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      -0.164,
+      7.792,
+      0.11
+    ],
+    "extent_xyz": [
+      2.7409999999999997,
+      2.6319999999999997,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "ef66440d1930162a9f973f03cc5037e49d852e391320bab07f071cff048f0cc0"
+  },
+  {
+    "index": 636,
+    "component": "bracket",
+    "filename": "토공-AJ-O",
+    "candidates": "고속철도/브래킷/토공-AJ-O.csv",
+    "mesh_count": 3,
+    "vertex_count": 400,
+    "face_count": 268,
+    "bounds_min_xyz": [
+      -2.905,
+      5.158,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      1.616,
+      7.798,
+      0.11
+    ],
+    "extent_xyz": [
+      4.521,
+      2.6399999999999997,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "887bc3584442d968eb36906b3cd4907df4dbafc52f6170454958d257993895fe"
+  },
+  {
+    "index": 637,
+    "component": "bracket",
+    "filename": "교량-AJ-I",
+    "candidates": "고속철도/브래킷/교량-AJ-I.csv",
+    "mesh_count": 3,
+    "vertex_count": 410,
+    "face_count": 268,
+    "bounds_min_xyz": [
+      -3.156,
+      5.13,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      -0.375,
+      7.437,
+      0.11
+    ],
+    "extent_xyz": [
+      2.781,
+      2.3070000000000004,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "816e1fa4b446a977d74b7492be9ed044fa647bcb13add06b7dfbad07ccc6ca66"
+  },
+  {
+    "index": 638,
+    "component": "bracket",
+    "filename": "교량-AJ-O",
+    "candidates": "고속철도/브래킷/교량-AJ-O.csv",
+    "mesh_count": 3,
+    "vertex_count": 386,
+    "face_count": 256,
+    "bounds_min_xyz": [
+      -3.154,
+      5.128,
+      -0.11
+    ],
+    "bounds_max_xyz": [
+      1.372,
+      7.44,
+      0.11
+    ],
+    "extent_xyz": [
+      4.526,
+      2.3120000000000003,
+      0.22
+    ],
+    "status": "PARSED",
+    "sha256": "c4fb25487460daa6f93a34068dd0a5fb673174eafcde911a6a817598c6e6b2aa"
+  },
+  {
+    "index": 639,
+    "component": "bracket",
+    "filename": "터널-AJ-I",
+    "candidates": "고속철도/브래킷/터널-AJ-I.csv",
+    "mesh_count": 3,
+    "vertex_count": 2219,
+    "face_count": 1779,
+    "bounds_min_xyz": [
+      -0.824,
+      4.859,
+      -0.133
+    ],
+    "bounds_max_xyz": [
+      4.335,
+      9.095,
+      2.25
+    ],
+    "extent_xyz": [
+      5.159,
+      4.236000000000001,
+      2.383
+    ],
+    "status": "PARSED",
+    "sha256": "90813d4103a6813c4cad227df03431b57e6f96c242b074c7cfdc4123dc3e9403"
+  },
+  {
+    "index": 640,
+    "component": "bracket",
+    "filename": "터널-AJ-O",
+    "candidates": "고속철도/브래킷/터널-AJ-O.csv",
+    "mesh_count": 3,
+    "vertex_count": 2300,
+    "face_count": 1887,
+    "bounds_min_xyz": [
+      -1.632,
+      4.859,
+      -0.133
+    ],
+    "bounds_max_xyz": [
+      4.335,
+      9.095,
+      2.25
+    ],
+    "extent_xyz": [
+      5.967,
+      4.236000000000001,
+      2.383
+    ],
+    "status": "PARSED",
+    "sha256": "5c4089e5172ea8e39cdd03c2f332ac161c1fbc8f1a476896fb22b75119450e15"
+  },
+  {
+    "index": 641,
+    "component": "bracket",
+    "filename": "CaKo250-OpG3.0-I",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.0-I.csv",
+    "mesh_count": 7,
+    "vertex_count": 1927,
+    "face_count": 1130,
+    "bounds_min_xyz": [
+      -2.791,
+      5.067,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.441,
+      0.07
+    ],
+    "extent_xyz": [
+      3.045,
+      1.3739999999999997,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "27274ec31f32e50f607893c639a535e8bcdfeb2f65aad87bd8172e4199d43112"
+  },
+  {
+    "index": 642,
+    "component": "bracket",
+    "filename": "CaKo250-OpG3.0-O",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.0-O.csv",
+    "mesh_count": 7,
+    "vertex_count": 1927,
+    "face_count": 1130,
+    "bounds_min_xyz": [
+      -2.824,
+      5.066,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.149,
+      6.442,
+      0.07
+    ],
+    "extent_xyz": [
+      3.973,
+      1.3760000000000003,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "c19cbd2ef4fafee2ee3f73102946eb016686925c54d6db45229d832df19e58cb"
+  },
+  {
+    "index": 643,
+    "component": "bracket",
+    "filename": "CaKo250-OpG3.5-I",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.5-I.csv",
+    "mesh_count": 6,
+    "vertex_count": 743,
+    "face_count": 460,
+    "bounds_min_xyz": [
+      -3.643,
+      4.823,
+      -0.124
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.441,
+      0.124
+    ],
+    "extent_xyz": [
+      3.897,
+      1.6179999999999994,
+      0.248
+    ],
+    "status": "PARSED",
+    "sha256": "716493481ac3d47d290b988351b029fd003ca632d38683390e07b1cc2cb6de29"
+  },
+  {
+    "index": 644,
+    "component": "bracket",
+    "filename": "CaKo250-OpG3.5-O",
+    "candidates": "cako250/브래킷/CaKo250-OpG3.5-O.csv",
+    "mesh_count": 6,
+    "vertex_count": 537,
+    "face_count": 368,
+    "bounds_min_xyz": [
+      -3.447,
+      4.642,
+      -0.063
+    ],
+    "bounds_max_xyz": [
+      1.587,
+      6.441,
+      0.063
+    ],
+    "extent_xyz": [
+      5.034,
+      1.7989999999999995,
+      0.126
+    ],
+    "status": "PARSED",
+    "sha256": "3672fe65ad7bd30a6e94786be7957298abd5eafb62c0d205079793bc5b3d40f5"
+  },
+  {
+    "index": 645,
+    "component": "bracket",
+    "filename": "CaKo250-OpG2.1-I",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-I.csv",
+    "mesh_count": 8,
+    "vertex_count": 2331,
+    "face_count": 1382,
+    "bounds_min_xyz": [
+      -1.958,
+      5.034,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.441,
+      0.07
+    ],
+    "extent_xyz": [
+      2.2119999999999997,
+      1.407,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "20af2e553b739c9876a08575eb8b9a44fd3eafdb604b7681e7bfa8c413172c18"
+  },
+  {
+    "index": 646,
+    "component": "bracket",
+    "filename": "CaKo250-OpG2.1-O",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-O.csv",
+    "mesh_count": 7,
+    "vertex_count": 2471,
+    "face_count": 1462,
+    "bounds_min_xyz": [
+      -1.945,
+      5.066,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.147,
+      6.441,
+      0.07
+    ],
+    "extent_xyz": [
+      3.092,
+      1.375,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "58e59e909021dcdf596e7c56d27f4e601da5aaf6476d87c29488d6437c59020a"
+  },
+  {
+    "index": 647,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-I",
+    "candidates": "cako250/브래킷/CAKO250-Tn-I.csv",
+    "mesh_count": 6,
+    "vertex_count": 1949,
+    "face_count": 1142,
+    "bounds_min_xyz": [
+      -2.014,
+      4.9,
+      -0.069
+    ],
+    "bounds_max_xyz": [
+      0.246,
+      5.89,
+      0.071
+    ],
+    "extent_xyz": [
+      2.26,
+      0.9899999999999993,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "7b76a5ad1fcb177784759a7b7dba5efc50a0b5a4660407e79c2a6abe959d9421"
+  },
+  {
+    "index": 648,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-O",
+    "candidates": "cako250/브래킷/CAKO250-Tn-O.csv",
+    "mesh_count": 6,
+    "vertex_count": 1949,
+    "face_count": 1142,
+    "bounds_min_xyz": [
+      -2.025,
+      4.9,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.15,
+      5.89,
+      0.071
+    ],
+    "extent_xyz": [
+      3.175,
+      0.9899999999999993,
+      0.14100000000000001
+    ],
+    "status": "PARSED",
+    "sha256": "b4633327f389c00b5da02ab909392c02741693eaaff8a5e9cac2a6e9b3c20463"
+  },
+  {
+    "index": 655,
+    "component": "bracket",
+    "filename": "G2.1-F",
+    "candidates": "일반철도/브래킷/G2.1-F.csv",
+    "mesh_count": 8,
+    "vertex_count": 2032,
+    "face_count": 1192,
+    "bounds_min_xyz": [
+      -1.997,
+      5.034,
+      -0.084
+    ],
+    "bounds_max_xyz": [
+      1.298,
+      6.215,
+      0.069
+    ],
+    "extent_xyz": [
+      3.295,
+      1.181,
+      0.15300000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "7725d85421c1de504fc03def6039f56383695545b18f14c3a75fe4d2ec69f266"
+  },
+  {
+    "index": 892,
+    "component": "bracket",
+    "filename": "토공-I_곡선용",
+    "candidates": "고속철도/브래킷/토공-I_곡선용.csv",
+    "mesh_count": 4,
+    "vertex_count": 985,
+    "face_count": 750,
+    "bounds_min_xyz": [
+      -3.164,
+      4.995,
+      -0.134
+    ],
+    "bounds_max_xyz": [
+      -0.128,
+      7.024,
+      0.134
+    ],
+    "extent_xyz": [
+      3.036,
+      2.029,
+      0.268
+    ],
+    "status": "PARSED",
+    "sha256": "eac61f25e431da07dae4219e4296580f46b64759c2554ea95b1895d9bff923a0"
+  },
+  {
+    "index": 893,
+    "component": "bracket",
+    "filename": "토공-O_곡선용",
+    "candidates": "고속철도/브래킷/토공-O_곡선용.csv",
+    "mesh_count": 4,
+    "vertex_count": 1066,
+    "face_count": 852,
+    "bounds_min_xyz": [
+      -3.151,
+      5.058,
+      -0.136
+    ],
+    "bounds_max_xyz": [
+      1.547,
+      7.032,
+      0.136
+    ],
+    "extent_xyz": [
+      4.6979999999999995,
+      1.9740000000000002,
+      0.272
+    ],
+    "status": "PARSED",
+    "sha256": "7a691ccbe94fefcda4cacf3b641ffd7eb09c50f4c37d80e33b921ab43ee7346b"
+  },
+  {
+    "index": 894,
+    "component": "bracket",
+    "filename": "교량-I_곡선용",
+    "candidates": "고속철도/브래킷/교량-I_곡선용.csv",
+    "mesh_count": 5,
+    "vertex_count": 1141,
+    "face_count": 794,
+    "bounds_min_xyz": [
+      -3.426,
+      4.937,
+      -0.169
+    ],
+    "bounds_max_xyz": [
+      -0.107,
+      7.086,
+      0.132
+    ],
+    "extent_xyz": [
+      3.319,
+      2.149,
+      0.30100000000000005
+    ],
+    "status": "PARSED",
+    "sha256": "4437085075bd44bd014939d5975a2a5c07c27d995b482033c8d27afa17615a9b"
+  },
+  {
+    "index": 895,
+    "component": "bracket",
+    "filename": "교량-O_곡선용",
+    "candidates": "고속철도/브래킷/교량-O_곡선용.csv",
+    "mesh_count": 5,
+    "vertex_count": 1498,
+    "face_count": 1078,
+    "bounds_min_xyz": [
+      -3.405,
+      4.956,
+      -0.136
+    ],
+    "bounds_max_xyz": [
+      1.548,
+      7.069,
+      0.136
+    ],
+    "extent_xyz": [
+      4.952999999999999,
+      2.1129999999999995,
+      0.272
+    ],
+    "status": "PARSED",
+    "sha256": "da6f46599d08dc5132ae1491a9796e5426933eec990eb9b2798dc9f96ee8c569"
+  },
+  {
+    "index": 896,
+    "component": "bracket",
+    "filename": "터널-I_곡선용",
+    "candidates": "고속철도/브래킷/터널-I_곡선용.csv",
+    "mesh_count": 3,
+    "vertex_count": 461,
+    "face_count": 300,
+    "bounds_min_xyz": [
+      -2.331,
+      4.943,
+      -0.116
+    ],
+    "bounds_max_xyz": [
+      -0.145,
+      6.997,
+      0.116
+    ],
+    "extent_xyz": [
+      2.186,
+      2.0540000000000003,
+      0.232
+    ],
+    "status": "PARSED",
+    "sha256": "22eb41d6598a110715e2d16eb47258db53d797032fe724997d7bc3874b4a11e2"
+  },
+  {
+    "index": 897,
+    "component": "bracket",
+    "filename": "터널-O_곡선용",
+    "candidates": "고속철도/브래킷/터널-O_곡선용.csv",
+    "mesh_count": 3,
+    "vertex_count": 549,
+    "face_count": 340,
+    "bounds_min_xyz": [
+      -2.28,
+      4.999,
+      -0.116
+    ],
+    "bounds_max_xyz": [
+      1.575,
+      7.0,
+      0.116
+    ],
+    "extent_xyz": [
+      3.8549999999999995,
+      2.0010000000000003,
+      0.232
+    ],
+    "status": "PARSED",
+    "sha256": "628e2fd21ccfb38c26765ee16ab130777fe8b440df52312e7c6fd84ca67fcd18"
+  },
+  {
+    "index": 976,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-I-L",
+    "candidates": "cako250/터널용/CaKo250-Tn-I-L.csv",
+    "mesh_count": 8,
+    "vertex_count": 3569,
+    "face_count": 2042,
+    "bounds_min_xyz": [
+      -3.369,
+      4.489,
+      -0.33
+    ],
+    "bounds_max_xyz": [
+      2.71,
+      6.436,
+      0.33
+    ],
+    "extent_xyz": [
+      6.079000000000001,
+      1.947,
+      0.66
+    ],
+    "status": "PARSED",
+    "sha256": "637f3e7595d9383207e9853a7693f468fa5b9effb5ff5aee75ee435d0f79dac4"
+  },
+  {
+    "index": 977,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-I-R",
+    "candidates": "cako250/터널용/CaKo250-Tn-I-R.csv",
+    "mesh_count": 8,
+    "vertex_count": 3569,
+    "face_count": 2042,
+    "bounds_min_xyz": [
+      -2.71,
+      4.489,
+      -0.33
+    ],
+    "bounds_max_xyz": [
+      3.369,
+      6.436,
+      0.33
+    ],
+    "extent_xyz": [
+      6.079000000000001,
+      1.947,
+      0.66
+    ],
+    "status": "PARSED",
+    "sha256": "10cf6d7faa86611faa37a2b04ebe74e5e64ca21d0c7c690138f95f473844d6f8"
+  },
+  {
+    "index": 978,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-O-L",
+    "candidates": "cako250/터널용/CaKo250-Tn-O-L.csv",
+    "mesh_count": 8,
+    "vertex_count": 3569,
+    "face_count": 2042,
+    "bounds_min_xyz": [
+      -3.369,
+      4.489,
+      -0.33
+    ],
+    "bounds_max_xyz": [
+      2.71,
+      6.544,
+      0.33
+    ],
+    "extent_xyz": [
+      6.079000000000001,
+      2.0549999999999997,
+      0.66
+    ],
+    "status": "PARSED",
+    "sha256": "1768373f7d5e9d118d9e40e7bae8ca9ac43284e633a50c83df1a6c8c44a18215"
+  },
+  {
+    "index": 979,
+    "component": "bracket",
+    "filename": "CaKo250-Tn-O-R",
+    "candidates": "cako250/터널용/CaKo250-Tn-O-R.csv",
+    "mesh_count": 8,
+    "vertex_count": 3569,
+    "face_count": 2042,
+    "bounds_min_xyz": [
+      -2.71,
+      4.489,
+      -0.33
+    ],
+    "bounds_max_xyz": [
+      3.369,
+      6.544,
+      0.33
+    ],
+    "extent_xyz": [
+      6.079000000000001,
+      2.0549999999999997,
+      0.66
+    ],
+    "status": "PARSED",
+    "sha256": "fa23336d34e4ddae8675cc86795667a21885ce02d51d52365df32b15b2d949c1"
+  },
+  {
+    "index": 1130,
+    "component": "beam",
+    "filename": "트러스빔-16.75m",
+    "candidates": "공통/빔/트러스빔-16.75m.csv",
+    "mesh_count": 8,
+    "vertex_count": 312,
+    "face_count": 172,
+    "bounds_min_xyz": [
+      -6.59,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      10.903,
+      8.619,
+      0.336
+    ],
+    "extent_xyz": [
+      17.493000000000002,
+      11.0,
+      0.672
+    ],
+    "status": "PARSED",
+    "sha256": "93cfb4ffd4e40e5a9bc24bd0aa9bb6a5172cb47c41f6687c5714325cb7ec1e3f"
+  },
+  {
+    "index": 1131,
+    "component": "beam",
+    "filename": "트러스라멘빔-22.2m",
+    "candidates": "공통/빔/트러스라멘빔-22.2M.csv",
+    "mesh_count": 6,
+    "vertex_count": 404,
+    "face_count": 248,
+    "bounds_min_xyz": [
+      -9.32,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      13.629,
+      8.619,
+      0.336
+    ],
+    "extent_xyz": [
+      22.948999999999998,
+      11.0,
+      0.672
+    ],
+    "status": "PARSED",
+    "sha256": "fe0fc14661da9b28a56de3abdff147b7970eb3f7d806122dbed2ef754bc085cf"
+  },
+  {
+    "index": 1132,
+    "component": "beam",
+    "filename": "트러스라멘빔-26.35m",
+    "candidates": "공통/빔/트러스라멘빔-26.35M.csv",
+    "mesh_count": 6,
+    "vertex_count": 420,
+    "face_count": 256,
+    "bounds_min_xyz": [
+      -11.4,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      15.712,
+      8.619,
+      0.336
+    ],
+    "extent_xyz": [
+      27.112000000000002,
+      11.0,
+      0.672
+    ],
+    "status": "PARSED",
+    "sha256": "6d7dbae5cc97da449907081acd3b6c0e21d7f5a5bbf11933358f0a8c739e04fd"
+  },
+  {
+    "index": 1133,
+    "component": "beam",
+    "filename": "트러스빔-21.04m",
+    "candidates": "공통/빔/트러스빔-21.04M.csv",
+    "mesh_count": 7,
+    "vertex_count": 304,
+    "face_count": 172,
+    "bounds_min_xyz": [
+      -8.746,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      13.046,
+      8.619,
+      0.336
+    ],
+    "extent_xyz": [
+      21.792,
+      11.0,
+      0.672
+    ],
+    "status": "PARSED",
+    "sha256": "b508cee635073783ba7b82ba9d248697005eff7fe4c8d15ff58bad4cfb046029"
+  },
+  {
+    "index": 1137,
+    "component": "beam",
+    "filename": "트러스빔-8m",
+    "candidates": "공통/빔/트러스빔-8m.csv",
+    "mesh_count": 3,
+    "vertex_count": 108,
+    "face_count": 56,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      8.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      8.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "28cd824bf9d1cb91fb7f1037f91695259a75bb05814959283c831dbe00165ecd"
+  },
+  {
+    "index": 1139,
+    "component": "beam",
+    "filename": "트러스빔-10m",
+    "candidates": "공통/빔/트러스빔-10m.csv",
+    "mesh_count": 3,
+    "vertex_count": 108,
+    "face_count": 56,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      10.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      10.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "dd4b7776bbe84bbed2ad750ccfeb771945488ca88b72fadfc527dc5bf4ecc847"
+  },
+  {
+    "index": 1140,
+    "component": "beam",
+    "filename": "트러스빔-11m",
+    "candidates": "공통/빔/트러스빔-11m.csv",
+    "mesh_count": 2,
+    "vertex_count": 92,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      11.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      11.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "32767dcb561511b79de873df9194a35106a8db38fca688e424726a5ee4f0d1df"
+  },
+  {
+    "index": 1141,
+    "component": "beam",
+    "filename": "트러스빔-12m",
+    "candidates": "공통/빔/트러스빔-12m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      12.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      12.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "227f916fe873582256cd3ff90ceb2b944928c314cb72ceed2aa83c4332fc437b"
+  },
+  {
+    "index": 1142,
+    "component": "beam",
+    "filename": "트러스빔-13m",
+    "candidates": "공통/빔/트러스빔-13m.csv",
+    "mesh_count": 2,
+    "vertex_count": 92,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      13.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      13.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "393e2c90f48720c1db3735aa39def5735787b8793fd278176713e4b8b84965d8"
+  },
+  {
+    "index": 1143,
+    "component": "beam",
+    "filename": "트러스빔-14m",
+    "candidates": "공통/빔/트러스빔-14m.csv",
+    "mesh_count": 3,
+    "vertex_count": 108,
+    "face_count": 56,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      14.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      14.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "fdf5bf708b7b095ec7f679ddabe6ba7f44d5d17d3c98f47147046ae2c3d9be2c"
+  },
+  {
+    "index": 1144,
+    "component": "beam",
+    "filename": "트러스빔-15m",
+    "candidates": "공통/빔/트러스빔-15m.csv",
+    "mesh_count": 3,
+    "vertex_count": 108,
+    "face_count": 56,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      15.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      15.469999999999999,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "39bffe5f62bfa72dbafe55c075d5d0fd2ba15bf04878234bcae164af2da2a457"
+  },
+  {
+    "index": 1145,
+    "component": "beam",
+    "filename": "트러스빔-16m",
+    "candidates": "공통/빔/트러스빔-16m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      16.53,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      16.765,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "3b7fe5b1507440f987f176b417ae6aa2d5872546dca85aa776f4efc715799921"
+  },
+  {
+    "index": 1146,
+    "component": "beam",
+    "filename": "트러스빔-17m",
+    "candidates": "공통/빔/트러스빔-17m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      17.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      17.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "d4ee99a7ed5ff7623a56b033350fabac942a16b5bace11e9b09fda283de0517c"
+  },
+  {
+    "index": 1147,
+    "component": "beam",
+    "filename": "트러스빔-18m",
+    "candidates": "공통/빔/트러스빔-18m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      18.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      18.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "9afd32a7440bd81c0dd83cfef9a41d2b9604c001f6f84ceb9a0b80eb67f5ce4c"
+  },
+  {
+    "index": 1148,
+    "component": "beam",
+    "filename": "트러스빔-19m",
+    "candidates": "공통/빔/트러스빔-19m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      19.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      19.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "c664c316d52902d049772a99a49832cde6a4032bded6e8cedd2c369d5e393dc8"
+  },
+  {
+    "index": 1149,
+    "component": "beam",
+    "filename": "트러스빔-20m",
+    "candidates": "공통/빔/트러스빔-20m.csv",
+    "mesh_count": 2,
+    "vertex_count": 92,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      20.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      20.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "a10f09a46d30bba01409c5ecbe83ed7478f5cae6a8a2f039929c0e9ea29bb719"
+  },
+  {
+    "index": 1150,
+    "component": "beam",
+    "filename": "트러스빔-21m",
+    "candidates": "공통/빔/트러스빔-21m.csv",
+    "mesh_count": 2,
+    "vertex_count": 100,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      21.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      21.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "f6490824bce40743376c92a55f0515dfb908a8b71d0836fb36337b6fb5ec1b23"
+  },
+  {
+    "index": 1151,
+    "component": "beam",
+    "filename": "트러스빔-22m",
+    "candidates": "공통/빔/트러스빔-22m.csv",
+    "mesh_count": 2,
+    "vertex_count": 92,
+    "face_count": 52,
+    "bounds_min_xyz": [
+      -0.235,
+      7.21,
+      -0.197
+    ],
+    "bounds_max_xyz": [
+      22.235,
+      7.96,
+      0.197
+    ],
+    "extent_xyz": [
+      22.47,
+      0.75,
+      0.394
+    ],
+    "status": "PARSED",
+    "sha256": "ec2b02478f6e442b684f6e266422a105ad93fc9ff86ace3830f2c6c0da1ab064"
+  },
+  {
+    "index": 1177,
+    "component": "beam",
+    "filename": "트러스라멘빔-22M",
+    "candidates": "공통/빔/트러스라멘빔-22M.csv",
+    "mesh_count": 1,
+    "vertex_count": 184,
+    "face_count": 128,
+    "bounds_min_xyz": [
+      -0.227,
+      6.72,
+      -0.25
+    ],
+    "bounds_max_xyz": [
+      22.227,
+      8.315,
+      0.25
+    ],
+    "extent_xyz": [
+      22.454,
+      1.5949999999999998,
+      0.5
+    ],
+    "status": "PARSED",
+    "sha256": "2be95c1530696016d8dbb2f81a776c26049c494bd5592efe10af8032e9fdee52"
+  },
+  {
+    "index": 1178,
+    "component": "beam",
+    "filename": "트러스라멘빔-23M",
+    "candidates": "공통/빔/트러스라멘빔-23M.csv",
+    "mesh_count": 1,
+    "vertex_count": 184,
+    "face_count": 128,
+    "bounds_min_xyz": [
+      -0.227,
+      6.72,
+      -0.25
+    ],
+    "bounds_max_xyz": [
+      23.227,
+      8.315,
+      0.25
+    ],
+    "extent_xyz": [
+      23.454,
+      1.5949999999999998,
+      0.5
+    ],
+    "status": "PARSED",
+    "sha256": "521e426debd00c7bfa3ce32356a0164b886ddf782b12de0e4e4d1523850265a8"
+  },
+  {
+    "index": 1179,
+    "component": "beam",
+    "filename": "트러스라멘빔-24M",
+    "candidates": "공통/빔/트러스라멘빔-24M.csv",
+    "mesh_count": 1,
+    "vertex_count": 192,
+    "face_count": 128,
+    "bounds_min_xyz": [
+      -0.227,
+      6.72,
+      -0.25
+    ],
+    "bounds_max_xyz": [
+      24.23,
+      8.315,
+      0.25
+    ],
+    "extent_xyz": [
+      24.457,
+      1.5949999999999998,
+      0.5
+    ],
+    "status": "PARSED",
+    "sha256": "795b14a3c959f0991ddfeb36e629a90c73ed3506154e8f6aec60eda272bc59a2"
+  },
+  {
+    "index": 1180,
+    "component": "beam",
+    "filename": "트러스라멘빔-25M",
+    "candidates": "공통/빔/트러스라멘빔-25M.csv",
+    "mesh_count": 1,
+    "vertex_count": 184,
+    "face_count": 128,
+    "bounds_min_xyz": [
+      -0.227,
+      6.72,
+      -0.25
+    ],
+    "bounds_max_xyz": [
+      25.227,
+      8.315,
+      0.25
+    ],
+    "extent_xyz": [
+      25.454,
+      1.5949999999999998,
+      0.5
+    ],
+    "status": "PARSED",
+    "sha256": "e106112d848e14710cd40c82f142a8a4ab71dcabf3ae4440b4cafec0dc0e308b"
+  },
+  {
+    "index": 1250,
+    "component": "bracket",
+    "filename": "G2.1-I",
+    "candidates": "일반철도/브래킷/G2.1-I.csv",
+    "mesh_count": 8,
+    "vertex_count": 2342,
+    "face_count": 1424,
+    "bounds_min_xyz": [
+      -1.997,
+      5.007,
+      -0.083
+    ],
+    "bounds_max_xyz": [
+      0.107,
+      6.213,
+      0.069
+    ],
+    "extent_xyz": [
+      2.104,
+      1.2060000000000004,
+      0.15200000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "3ac0965a4d093c34d711c3dcfe0666a5cd2f8c187cf563e4e3639221eaa4ebb3"
+  },
+  {
+    "index": 1251,
+    "component": "bracket",
+    "filename": "G2.1-O",
+    "candidates": "일반철도/브래킷/G2.1-O.csv",
+    "mesh_count": 9,
+    "vertex_count": 2586,
+    "face_count": 1556,
+    "bounds_min_xyz": [
+      -1.997,
+      5.034,
+      -0.084
+    ],
+    "bounds_max_xyz": [
+      1.298,
+      6.215,
+      0.069
+    ],
+    "extent_xyz": [
+      3.295,
+      1.181,
+      0.15300000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "c3f3a98867421a84a1dc4d615a74b986087546d594e03356a2f74d0437b81402"
+  },
+  {
+    "index": 1252,
+    "component": "bracket",
+    "filename": "G3.0-I",
+    "candidates": "일반철도/브래킷/G3.0-I.csv",
+    "mesh_count": 8,
+    "vertex_count": 2522,
+    "face_count": 1516,
+    "bounds_min_xyz": [
+      -2.797,
+      5.034,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      0.37,
+      6.211,
+      0.069
+    ],
+    "extent_xyz": [
+      3.1670000000000003,
+      1.1770000000000005,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "21c9368e6a78a77c5d4d86269648dd235d45fe10e64e858b202c31bf17811879"
+  },
+  {
+    "index": 1253,
+    "component": "bracket",
+    "filename": "G3.0-O",
+    "candidates": "일반철도/브래킷/G3.0-O.csv",
+    "mesh_count": 8,
+    "vertex_count": 2572,
+    "face_count": 1542,
+    "bounds_min_xyz": [
+      -2.797,
+      5.034,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      1.609,
+      6.209,
+      0.069
+    ],
+    "extent_xyz": [
+      4.406000000000001,
+      1.1749999999999998,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "59abb73d45b2a7fe3a38f985058deaa3aa3fe6c38e66e185ddcc75ea9765a22b"
+  },
+  {
+    "index": 1254,
+    "component": "bracket",
+    "filename": "G3.5-I",
+    "candidates": "일반철도/브래킷/G3.5-I.csv",
+    "mesh_count": 8,
+    "vertex_count": 2522,
+    "face_count": 1516,
+    "bounds_min_xyz": [
+      -3.338,
+      4.834,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      0.37,
+      6.211,
+      0.069
+    ],
+    "extent_xyz": [
+      3.708,
+      1.3770000000000007,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "5217e23d53179f3db8c7cf6096a2b612bc255f90a4e14263090224175cd88d84"
+  },
+  {
+    "index": 1255,
+    "component": "bracket",
+    "filename": "G3.5-O",
+    "candidates": "일반철도/브래킷/G3.5-O.csv",
+    "mesh_count": 8,
+    "vertex_count": 2572,
+    "face_count": 1542,
+    "bounds_min_xyz": [
+      -3.371,
+      4.835,
+      -0.082
+    ],
+    "bounds_max_xyz": [
+      1.311,
+      6.212,
+      0.069
+    ],
+    "extent_xyz": [
+      4.682,
+      1.3769999999999998,
+      0.15100000000000002
+    ],
+    "status": "PARSED",
+    "sha256": "331c0978a7bb5d8ebaee3f31e1ea8c3e6abc7d63f8f9eb68bb78bfdddbaf72bf"
+  },
+  {
+    "index": 1256,
+    "component": "bracket",
+    "filename": "하수강-복선",
+    "candidates": "일반철도/브래킷/하수강-복선.csv",
+    "mesh_count": 7,
+    "vertex_count": 733,
+    "face_count": 552,
+    "bounds_min_xyz": [
+      -0.225,
+      4.903,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      5.588,
+      8.06,
+      0.075
+    ],
+    "extent_xyz": [
+      5.813,
+      3.157000000000001,
+      0.15
+    ],
+    "status": "PARSED",
+    "sha256": "e9af37468f6ac43b2ab5e1fd9eafeb1514fa667b17f01932211f6c9d1cc12bf4"
+  },
+  {
+    "index": 1268,
+    "component": "bracket",
+    "filename": "하수강-II",
+    "candidates": "cako250/토공/브래킷/하수강-II.csv",
+    "mesh_count": 7,
+    "vertex_count": 1520,
+    "face_count": 814,
+    "bounds_min_xyz": [
+      -0.307,
+      4.892,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      4.607,
+      7.999,
+      0.075
+    ],
+    "extent_xyz": [
+      4.914000000000001,
+      3.1069999999999993,
+      0.15
+    ],
+    "status": "PARSED",
+    "sha256": "42af659c2e77515c5e1c34c97f3c86cebc52b522fd976776c9e6c56450b81d0e"
+  },
+  {
+    "index": 1269,
+    "component": "bracket",
+    "filename": "하수강-OO",
+    "candidates": "cako250/토공/브래킷/하수강-OO.csv",
+    "mesh_count": 7,
+    "vertex_count": 1844,
+    "face_count": 978,
+    "bounds_min_xyz": [
+      -1.27,
+      4.844,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      5.57,
+      7.999,
+      0.075
+    ],
+    "extent_xyz": [
+      6.84,
+      3.1549999999999994,
+      0.15
+    ],
+    "status": "PARSED",
+    "sha256": "78b857bbdb80e4b7abc0beb820b70df90695abfa1d2bd693c5ace0b96d04bdf5"
+  },
+  {
+    "index": 1270,
+    "component": "bracket",
+    "filename": "I-G21",
+    "candidates": "cako250/토공/브래킷/I-G21.csv",
+    "mesh_count": 6,
+    "vertex_count": 865,
+    "face_count": 504,
+    "bounds_min_xyz": [
+      -3.478,
+      4.853,
+      -0.275
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      7.953,
+      0.275
+    ],
+    "extent_xyz": [
+      3.732,
+      3.1000000000000005,
+      0.55
+    ],
+    "status": "PARSED",
+    "sha256": "768f4a118e6b80296c25f29fab1d7491327ae2c815f31122f927469cca1d1ab9"
+  },
+  {
+    "index": 1271,
+    "component": "bracket",
+    "filename": "O-G21",
+    "candidates": "cako250/토공/브래킷/O-G21.csv",
+    "mesh_count": 6,
+    "vertex_count": 1021,
+    "face_count": 584,
+    "bounds_min_xyz": [
+      -3.478,
+      4.853,
+      -0.275
+    ],
+    "bounds_max_xyz": [
+      1.147,
+      7.953,
+      0.275
+    ],
+    "extent_xyz": [
+      4.625,
+      3.1000000000000005,
+      0.55
+    ],
+    "status": "PARSED",
+    "sha256": "c1cd902316b5c703b1a505b14249fd526a6445e574d40eec5e93448a68b06901"
+  },
+  {
+    "index": 1272,
+    "component": "bracket",
+    "filename": "I-G30",
+    "candidates": "cako250/토공/브래킷/I-G30.csv",
+    "mesh_count": 6,
+    "vertex_count": 727,
+    "face_count": 452,
+    "bounds_min_xyz": [
+      -3.143,
+      4.853,
+      -0.124
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.241,
+      0.124
+    ],
+    "extent_xyz": [
+      3.397,
+      1.388,
+      0.248
+    ],
+    "status": "PARSED",
+    "sha256": "2ee61270544869972802a1ec12e9fa64e7ad3ede61e7476dc5c08adefbf20604"
+  },
+  {
+    "index": 1274,
+    "component": "bracket",
+    "filename": "I-G35",
+    "candidates": "cako250/토공/브래킷/I-G35.csv",
+    "mesh_count": 6,
+    "vertex_count": 603,
+    "face_count": 356,
+    "bounds_min_xyz": [
+      -3.567,
+      4.733,
+      -0.063
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.441,
+      0.063
+    ],
+    "extent_xyz": [
+      3.821,
+      1.7080000000000002,
+      0.126
+    ],
+    "status": "PARSED",
+    "sha256": "905e79dfe778ec65500052be6a0370d8b58778b5082250f9789c1700d0808cd0"
+  },
+  {
+    "index": 1275,
+    "component": "bracket",
+    "filename": "O-G35",
+    "candidates": "cako250/토공/브래킷/O-G35.csv",
+    "mesh_count": 6,
+    "vertex_count": 537,
+    "face_count": 368,
+    "bounds_min_xyz": [
+      -3.567,
+      4.553,
+      -0.063
+    ],
+    "bounds_max_xyz": [
+      1.587,
+      6.441,
+      0.063
+    ],
+    "extent_xyz": [
+      5.154,
+      1.888,
+      0.126
+    ],
+    "status": "PARSED",
+    "sha256": "e4e7e21ebe8e02c05f44013fd18c04971f84adfef0cbf3486b0a47d0f9ab50b5"
+  },
+  {
+    "index": 1276,
+    "component": "bracket",
+    "filename": "하수강-IO",
+    "candidates": "cako250/토공/브래킷/하수강-IO.csv",
+    "mesh_count": 7,
+    "vertex_count": 1682,
+    "face_count": 896,
+    "bounds_min_xyz": [
+      -0.307,
+      4.844,
+      -0.075
+    ],
+    "bounds_max_xyz": [
+      5.57,
+      7.999,
+      0.075
+    ],
+    "extent_xyz": [
+      5.877000000000001,
+      3.1549999999999994,
+      0.15
+    ],
+    "status": "PARSED",
+    "sha256": "4ce184989295084f61c0b40f167f25c7af402cc2d74c7546de98a5440647ce04"
+  },
+  {
+    "index": 1284,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.0-F(S)",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-F(S).csv",
+    "mesh_count": 4,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -2.791,
+      5.067,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.152,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      2.943,
+      1.3019999999999996,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "24e3071a4cd5659ade58a0a367764d862c93b555148ec45d68fb1b8b4938b577"
+  },
+  {
+    "index": 1285,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.0-F(L)",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-F(L).csv",
+    "mesh_count": 5,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -2.797,
+      5.066,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.626,
+      6.367,
+      0.07
+    ],
+    "extent_xyz": [
+      3.423,
+      1.3010000000000002,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "d81c9895a7aa751209e77b83ecb448026135fdc11a798ddf8b0747d84a7dd5d1"
+  },
+  {
+    "index": 1286,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.5-F(S)",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-F(S).csv",
+    "mesh_count": 4,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -3.288,
+      4.867,
+      -0.071
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      3.542,
+      1.5019999999999998,
+      0.14100000000000001
+    ],
+    "status": "PARSED",
+    "sha256": "8f457f883af3d7b51abfcf27c0a4209b9f8991ec014bba7d6883854b7a0ac94f"
+  },
+  {
+    "index": 1287,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.5-F(L)",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-F(L).csv",
+    "mesh_count": 4,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -3.288,
+      4.867,
+      -0.071
+    ],
+    "bounds_max_xyz": [
+      0.6,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      3.888,
+      1.5019999999999998,
+      0.14100000000000001
+    ],
+    "status": "PARSED",
+    "sha256": "616e229e725e162758c0a85776d18abfc50b13d01be3dfbc153b213176874634"
+  },
+  {
+    "index": 1288,
+    "component": "bracket",
+    "filename": "CAKO250-OpG2.1-F(S)",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-F(S).csv",
+    "mesh_count": 5,
+    "vertex_count": 1080,
+    "face_count": 608,
+    "bounds_min_xyz": [
+      -1.947,
+      5.071,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.145,
+      6.375,
+      0.07
+    ],
+    "extent_xyz": [
+      2.092,
+      1.3040000000000003,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "1c8ab2f25457999eef9abbc32b8e4f710ecb07cf63930cfafba9184acee64d9f"
+  },
+  {
+    "index": 1289,
+    "component": "bracket",
+    "filename": "CAKO250-OpG2.1-F(L)",
+    "candidates": "cako250/브래킷/CAKO250-OpG2.1-F(L).csv",
+    "mesh_count": 5,
+    "vertex_count": 1164,
+    "face_count": 652,
+    "bounds_min_xyz": [
+      -1.947,
+      5.071,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.6,
+      6.375,
+      0.07
+    ],
+    "extent_xyz": [
+      2.547,
+      1.3040000000000003,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "ff3ae337440965449dbcaa10e511b1ea2349b4657e802826949e12c53148b480"
+  },
+  {
+    "index": 1290,
+    "component": "bracket",
+    "filename": "CAKO250-Tn-F(S)",
+    "candidates": "cako250/브래킷/CAKO250-Tn-F(S).csv",
+    "mesh_count": 6,
+    "vertex_count": 1835,
+    "face_count": 1056,
+    "bounds_min_xyz": [
+      -1.939,
+      4.921,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.1,
+      5.82,
+      0.07
+    ],
+    "extent_xyz": [
+      2.039,
+      0.899,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "519388f0c7569449249fe88de02f34c20839f5c34297f03cef36e570cae04245"
+  },
+  {
+    "index": 1291,
+    "component": "bracket",
+    "filename": "CAKO250-Tn-F(L)",
+    "candidates": "cako250/브래킷/CAKO250-Tn-F(L).csv",
+    "mesh_count": 6,
+    "vertex_count": 1835,
+    "face_count": 1056,
+    "bounds_min_xyz": [
+      -1.939,
+      4.921,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.498,
+      5.82,
+      0.07
+    ],
+    "extent_xyz": [
+      2.4370000000000003,
+      0.899,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "317a64528bce8e6b5e29e49b006ad4fbbb0388f281b9973570d9fc7e194365c4"
+  },
+  {
+    "index": 1296,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.0-AJ-I",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-AJ-I.csv",
+    "mesh_count": 4,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -2.791,
+      5.067,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      3.045,
+      1.3019999999999996,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "190eb9fd4eef02b7df611a93b152412efb52b866a74a944229bdc6b9bcec3acf"
+  },
+  {
+    "index": 1297,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.0-AJ-O",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.0-AJ-O.csv",
+    "mesh_count": 5,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -2.824,
+      5.066,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.064,
+      6.367,
+      0.07
+    ],
+    "extent_xyz": [
+      3.888,
+      1.3010000000000002,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "6cafd7062ee890ffa3fa4c106473b9232a306ebc877562bb8eeacee5a6f97486"
+  },
+  {
+    "index": 1298,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.5-AJ-I",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-AJ-I.csv",
+    "mesh_count": 5,
+    "vertex_count": 1148,
+    "face_count": 644,
+    "bounds_min_xyz": [
+      -3.288,
+      4.867,
+      -0.071
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      3.542,
+      1.5019999999999998,
+      0.14100000000000001
+    ],
+    "status": "PARSED",
+    "sha256": "e73d16e84d673c24c98f26d9b8bbfb7d35df08fde2ae09e3b42b1cd8ee28f817"
+  },
+  {
+    "index": 1299,
+    "component": "bracket",
+    "filename": "CAKO250-OPG3.5-AJ-O",
+    "candidates": "cako250/브래킷/CAKO250-OPG3.5-AJ-O.csv",
+    "mesh_count": 5,
+    "vertex_count": 1186,
+    "face_count": 668,
+    "bounds_min_xyz": [
+      -3.288,
+      4.864,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.125,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      4.413,
+      1.505,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "f91217b4841ab62219ca781e66961fd41c0fe78184a8537e3b2d395353c8d047"
+  },
+  {
+    "index": 1300,
+    "component": "pole",
+    "filename": "H형주_250x250_9m",
+    "candidates": "공통/기둥/H형주_250x250_9m.csv",
+    "mesh_count": 1,
+    "vertex_count": 96,
+    "face_count": 56,
+    "bounds_min_xyz": [
+      -0.326,
+      -0.381,
+      -0.325
+    ],
+    "bounds_max_xyz": [
+      0.324,
+      8.664,
+      0.325
+    ],
+    "extent_xyz": [
+      0.65,
+      9.045,
+      0.65
+    ],
+    "status": "PARSED",
+    "sha256": "29bc2bd049288d57f23bbeac28ae8ad4511fdc327db2c7862757d4b40b4bb19b"
+  },
+  {
+    "index": 1323,
+    "component": "bracket",
+    "filename": "CAKO250-G2.1-AJ-I",
+    "candidates": "cako250/브래킷/CAKO250-G2.1-AJ-I.csv",
+    "mesh_count": 6,
+    "vertex_count": 1552,
+    "face_count": 896,
+    "bounds_min_xyz": [
+      -1.958,
+      5.034,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      0.254,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      2.2119999999999997,
+      1.335,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "cf95a492bf13134405cac2546dc92b8354ff93714a61d5b08754260b3ba572c3"
+  },
+  {
+    "index": 1324,
+    "component": "bracket",
+    "filename": "CAKO250-G2.1-AJ-O",
+    "candidates": "cako250/브래킷/CAKO250-G2.1-AJ-O.csv",
+    "mesh_count": 5,
+    "vertex_count": 1692,
+    "face_count": 976,
+    "bounds_min_xyz": [
+      -1.945,
+      5.066,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.049,
+      6.369,
+      0.07
+    ],
+    "extent_xyz": [
+      2.9939999999999998,
+      1.303,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "0588fbc310fb025489d4d6be4a25a5f28f2899f636c19b8a0761ce7670720e38"
+  },
+  {
+    "index": 1325,
+    "component": "bracket",
+    "filename": "CAKO250-Tn-AJ-I",
+    "candidates": "cako250/브래킷/CAKO250-Tn-AJ-I.csv",
+    "mesh_count": 4,
+    "vertex_count": 1170,
+    "face_count": 656,
+    "bounds_min_xyz": [
+      -2.014,
+      4.9,
+      -0.069
+    ],
+    "bounds_max_xyz": [
+      0.246,
+      5.817,
+      0.071
+    ],
+    "extent_xyz": [
+      2.26,
+      0.9169999999999998,
+      0.14
+    ],
+    "status": "PARSED",
+    "sha256": "0b60ac894f7e97302afcba8c46f9621705e0370754783cd0b061c767923396ad"
+  },
+  {
+    "index": 1326,
+    "component": "bracket",
+    "filename": "CAKO250-Tn-AJ-O",
+    "candidates": "cako250/브래킷/CAKO250-Tn-AJ-O.csv",
+    "mesh_count": 4,
+    "vertex_count": 1170,
+    "face_count": 656,
+    "bounds_min_xyz": [
+      -2.025,
+      4.9,
+      -0.07
+    ],
+    "bounds_max_xyz": [
+      1.025,
+      5.817,
+      0.071
+    ],
+    "extent_xyz": [
+      3.05,
+      0.9169999999999998,
+      0.14100000000000001
+    ],
+    "status": "PARSED",
+    "sha256": "05f96069633362df56528e91d641ec8092d3aca9eb3f7de0fde51d837d096d60"
+  },
+  {
+    "index": 1370,
+    "component": "pole",
+    "filename": "강관주-P10-9m",
+    "candidates": "공통/기둥/강관주-P10-9m.csv",
+    "mesh_count": 4,
+    "vertex_count": 60,
+    "face_count": 40,
+    "bounds_min_xyz": [
+      -0.325,
+      -0.381,
+      -0.281
+    ],
+    "bounds_max_xyz": [
+      0.325,
+      8.619,
+      0.281
+    ],
+    "extent_xyz": [
+      0.65,
+      9.0,
+      0.562
+    ],
+    "status": "PARSED",
+    "sha256": "7961e49346fdf4d50c3e4349c9be06be437ef5edc6560296f47500129aa5c2ed"
+  },
+  {
+    "index": 1371,
+    "component": "pole",
+    "filename": "강관주-P10-8.5m",
+    "candidates": "공통/기둥/강관주-P10-8.5m.csv",
+    "mesh_count": 4,
+    "vertex_count": 60,
+    "face_count": 40,
+    "bounds_min_xyz": [
+      -0.325,
+      -0.381,
+      -0.281
+    ],
+    "bounds_max_xyz": [
+      0.325,
+      8.119,
+      0.281
+    ],
+    "extent_xyz": [
+      0.65,
+      8.5,
+      0.562
+    ],
+    "status": "PARSED",
+    "sha256": "68ec09f3b929d52447a3cf83d391c4ebd2ac4e49dba625c2a8f6e50ae104ef1b"
+  },
+  {
+    "index": 1372,
+    "component": "pole",
+    "filename": "강관주-P10-8m",
+    "candidates": "공통/기둥/강관주-P10-8m.csv",
+    "mesh_count": 5,
+    "vertex_count": 96,
+    "face_count": 60,
+    "bounds_min_xyz": [
+      -0.375,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      0.375,
+      7.619,
+      0.313
+    ],
+    "extent_xyz": [
+      0.75,
+      10.0,
+      0.649
+    ],
+    "status": "PARSED",
+    "sha256": "06d2b698997f2d9e7903c968c5adde76bac24eeb26a5781ff00b33caa3ccbcf1"
+  },
+  {
+    "index": 1375,
+    "component": "pole",
+    "filename": "강관주-P12-9m",
+    "candidates": "공통/기둥/강관주-P12-9m.csv",
+    "mesh_count": 2,
+    "vertex_count": 64,
+    "face_count": 40,
+    "bounds_min_xyz": [
+      -0.332,
+      -0.381,
+      -0.281
+    ],
+    "bounds_max_xyz": [
+      0.318,
+      8.619,
+      0.281
+    ],
+    "extent_xyz": [
+      0.65,
+      9.0,
+      0.562
+    ],
+    "status": "PARSED",
+    "sha256": "635ef4ca539644f2b7bf2f71db713c1fdc27b9bca048ff2a84cf1653a537afe2"
+  },
+  {
+    "index": 1376,
+    "component": "pole",
+    "filename": "강관주-P12-8.5m",
+    "candidates": "공통/기둥/강관주-P12-8.5m.csv",
+    "mesh_count": 2,
+    "vertex_count": 64,
+    "face_count": 40,
+    "bounds_min_xyz": [
+      -0.332,
+      -0.381,
+      -0.281
+    ],
+    "bounds_max_xyz": [
+      0.318,
+      8.119,
+      0.281
+    ],
+    "extent_xyz": [
+      0.65,
+      8.5,
+      0.562
+    ],
+    "status": "PARSED",
+    "sha256": "b972795d5ea48517ee2813b1d847c0efdeabffe119522f30e930496d26c4203d"
+  },
+  {
+    "index": 1377,
+    "component": "pole",
+    "filename": "강관주-P12-8m",
+    "candidates": "공통/기둥/강관주-P12-8M.csv",
+    "mesh_count": 5,
+    "vertex_count": 106,
+    "face_count": 60,
+    "bounds_min_xyz": [
+      -0.375,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      0.375,
+      7.619,
+      0.313
+    ],
+    "extent_xyz": [
+      0.75,
+      10.0,
+      0.649
+    ],
+    "status": "PARSED",
+    "sha256": "c8495f3da677c509a1f67e8778de581e901fc62cbec0346c9088b0f7836c35d0"
+  },
+  {
+    "index": 1379,
+    "component": "pole",
+    "filename": "강관주-P12-7m",
+    "candidates": "공통/기둥/강관주-P12-7m.csv",
+    "mesh_count": 5,
+    "vertex_count": 106,
+    "face_count": 60,
+    "bounds_min_xyz": [
+      -0.375,
+      -2.381,
+      -0.336
+    ],
+    "bounds_max_xyz": [
+      0.375,
+      6.619,
+      0.313
+    ],
+    "extent_xyz": [
+      0.75,
+      9.0,
+      0.649
+    ],
+    "status": "PARSED",
+    "sha256": "25f9278d92311661c4d9f3515685e8a3145029e99b822be3ce71a66d98b1b7f5"
+  },
+  {
+    "index": 1380,
+    "component": "pole",
+    "filename": "강관주-P14-9m",
+    "candidates": "공통/기둥/강관주-P14-9m.csv",
+    "mesh_count": 5,
+    "vertex_count": 117,
+    "face_count": 68,
+    "bounds_min_xyz": [
+      -0.375,
+      -2.381,
+      -0.375
+    ],
+    "bounds_max_xyz": [
+      0.375,
+      8.651,
+      0.375
+    ],
+    "extent_xyz": [
+      0.75,
+      11.032,
+      0.75
+    ],
+    "status": "PARSED",
+    "sha256": "e4ed219e0ce7dedb32a0f5c4a2a60156214f15552be18efaa048996362357ea3"
+  },
+  {
+    "index": 1385,
+    "component": "pole",
+    "filename": "강관주-P16-9m",
+    "candidates": "공통/기둥/강관주-P16-9m.csv",
+    "mesh_count": 4,
+    "vertex_count": 40,
+    "face_count": 32,
+    "bounds_min_xyz": [
+      -0.5,
+      -0.381,
+      -0.4330127018922193
+    ],
+    "bounds_max_xyz": [
+      0.5,
+      8.619,
+      0.43301270189221935
+    ],
+    "extent_xyz": [
+      1.0,
+      9.0,
+      0.8660254037844386
+    ],
+    "status": "PARSED",
+    "sha256": "fdacbc5ed19aabc5ac87080a635984868dd759338cbd34b90eef4936851b0037"
+  }
+]
