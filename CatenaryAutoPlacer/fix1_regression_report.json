@@ -1,0 +1,8 @@
+{
+  "geometry_catalog.json": true,
+  "review_required.csv": true,
+  "placement_readiness.json": true,
+  "validation.json": true,
+  "geometry_catalog.csv": true,
+  "integration_summary.json": true
+}

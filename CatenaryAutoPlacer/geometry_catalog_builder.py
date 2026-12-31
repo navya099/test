@@ -20,6 +20,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def write_json(path, data):
+    # Binary output avoids platform-dependent newline translation.
+    Path(path).write_bytes((json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf-8'))
+
+
 def build(root, output, archive):
     root, output = Path(root), Path(output)
     sources = {}
@@ -73,7 +78,7 @@ def build(root, output, archive):
     rows.sort(key=lambda r:r['index'])
     summary={'objects':len(rows),'components':dict(Counter(r['component'] for r in rows)),'special_review':sum(bool(r['review_flags']) for r in rows),'placement_ready':0,'geometry_verified':0,'anchors_verified':0,'sections':sum(sum(len(v) for v in r['cross_sections']['sections'].values()) if isinstance(r['cross_sections']['sections'],dict) else len(r['cross_sections']['sections']) for r in rows)}
     output.mkdir(parents=True,exist_ok=True)
-    def write(name,data): (output/name).write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    def write(name,data): write_json(output/name,data)
     write('geometry_catalog.json',{'schema_version':1,'objects':rows})
     write('integration_summary.json',summary)
     write('validation.json',{'status':'PASS','source_sha256':sources,'object_hashes_checked':len(rows)})

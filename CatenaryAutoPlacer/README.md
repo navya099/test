@@ -49,3 +49,6 @@ Run `python bracket_analyzer.py results/catalog.json --objects-zip PATH_TO_ZIP -
 ## C03-4-6
 Run `python geometry_catalog_builder.py --objects-zip PATH --root . -o integrated_results`.
 The builder checks index coverage, identity, archive object SHA256, bounds and section candidate consistency. All objects remain blocked for placement. Review rules: pole filename height difference >0.1m, beam height >3m (heuristic, not assembly proof), known 1145 asymmetry. Source report hashes are recorded, not independently authenticated; section geometry is not recalculated by integration. Query with catalog.geometry_loader.GeometryCatalog. Regression compares unchanged baseline files byte-for-byte, excluding README. Use a fresh output directory.
+
+## C03-4-6-FIX1
+Integration JSON files now use explicit UTF-8 bytes and LF, retaining the existing serialization options. CSV output already uses explicit newline handling and is unchanged. All six integration outputs match the original Linux baseline byte-for-byte. Windows hash verification remains pending. Run the same CLI and unittest commands as C03-4-6.
