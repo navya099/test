@@ -1,0 +1,14 @@
+; Assign unused FreeObj indices and adapt object paths to your route.
+; Each object is built in the tangent frame at its own start STA.
+; STA 1800.000: object utype_0000.csv (declare index, then place via Track.FreeObj)
+; STA 1825.000: object utype_0001.csv (declare index, then place via Track.FreeObj)
+; STA 1850.000: object utype_0002.csv (declare index, then place via Track.FreeObj)
+; STA 1875.000: object utype_0003.csv (declare index, then place via Track.FreeObj)
+; STA 1900.000: object utype_0004.csv (declare index, then place via Track.FreeObj)
+; STA 1925.000: object utype_0005.csv (declare index, then place via Track.FreeObj)
+; STA 1950.000: object utype_0006.csv (declare index, then place via Track.FreeObj)
+; STA 1975.000: object utype_0007.csv (declare index, then place via Track.FreeObj)
+; STA 2000.000: object utype_0008.csv (declare index, then place via Track.FreeObj)
+; STA 2025.000: object utype_0009.csv (declare index, then place via Track.FreeObj)
+; STA 2050.000: object utype_0010.csv (declare index, then place via Track.FreeObj)
+; STA 2075.000: object utype_0011.csv (declare index, then place via Track.FreeObj)
