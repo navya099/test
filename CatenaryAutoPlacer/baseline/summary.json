@@ -1,0 +1,30 @@
+{
+  "components": {
+    "beam": 110,
+    "bracket": 89,
+    "pole": 52
+  },
+  "status": {
+    "ASSEMBLY_COMMENT_REVIEW": 2,
+    "PATH_MATCH": 106,
+    "NOT_FOUND": 139,
+    "FILENAME_REVIEW": 4
+  },
+  "by_component": {
+    "pole": {
+      "PATH_MATCH": 12,
+      "NOT_FOUND": 37,
+      "FILENAME_REVIEW": 3
+    },
+    "beam": {
+      "ASSEMBLY_COMMENT_REVIEW": 2,
+      "PATH_MATCH": 22,
+      "NOT_FOUND": 86
+    },
+    "bracket": {
+      "PATH_MATCH": 72,
+      "NOT_FOUND": 16,
+      "FILENAME_REVIEW": 1
+    }
+  }
+}

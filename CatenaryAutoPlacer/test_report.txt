@@ -1,0 +1,16 @@
+test_assembly (test_catalog.CatalogTests.test_assembly) ... ok
+test_counts (test_catalog.CatalogTests.test_counts) ... ok
+test_definition (test_catalog.CatalogTests.test_definition) ... ok
+test_duplicate (test_catalog.CatalogTests.test_duplicate) ... ok
+test_filters (test_catalog.CatalogTests.test_filters) ... ok
+test_geometry (test_catalog.CatalogTests.test_geometry) ... ok
+test_ids (test_catalog.CatalogTests.test_ids) ... ok
+test_index (test_catalog.CatalogTests.test_index) ... ok
+test_lengths (test_catalog.CatalogTests.test_lengths) ... ok
+test_matched_mismatch (test_catalog.CatalogTests.test_matched_mismatch) ... ok
+test_summary_mismatch (test_catalog.CatalogTests.test_summary_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.067s
+
+OK
