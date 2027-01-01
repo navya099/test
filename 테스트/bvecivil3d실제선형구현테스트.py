@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Civil 3D -> openBVE 선형 변환 (UI 독립 코어 + Tk GUI).
 
-입력 (정확도 순)
-  1. LandXML (.xml)           : 선형 요소를 해석적으로 계산. 좌표 반올림/보간 오차가 없다.
-  2. PROFCOORD.lsp CSV        : 1 m 간격 권장. 점 사이는 접선을 쓰는 3차 에르미트 보간.
-  3. 수평 증분측점 + 종단 보고서 : 기존 입력. 간격이 넓으면 그만큼 부정확하다.
-  LandXML 이나 CSV 를 여러 개 주면 끝점이 맞는 순서로 이어 붙여 한 선형으로 변환한다.
+입력은 LandXML (.xml) 이다. 선형 요소를 해석적으로 계산하므로 좌표 반올림/보간 오차가 없다.
+여러 개를 주면 끝점이 맞는 순서로 이어 붙여 한 선형으로 변환한다.
 
 방식 (openBVE 는 25 m 블록마다 원호 하나, 구배 하나만 가진다)
   use_turn=True  : 블록마다 원호의 현을 다음 선형점에 맞추고 남는 방위각은 .turn 으로 보정한다.
@@ -15,7 +12,7 @@
                    한 블록에 반경이 하나뿐이라 생기는 오차(cm 단위)는 곡선 구간 안에만 남는다.
 """
 from __future__ import annotations
-import csv, math, re
+import csv, math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,10 +25,6 @@ JOIN_LIMIT = 1.0        # 이어 붙일 두 선형의 끝점과 시점이 이보
 SHAPE_EPS = 1e-4        # 블록 안 처짐이 이보다 작으면 직선으로 본다 [m]
 TURN_DEADBAND = 2e-4    # 다음 노드의 횡오차가 이보다 작으면 .turn 을 쓰지 않는다 [m]
 R_DIGITS, PITCH_DIGITS, TURN_DIGITS = 6, 6, 9   # 파일에 쓰는 소수 자릿수
-
-@dataclass
-class C3DPoint:
-    station: float; northing: float; easting: float; bearing_deg: float; elevation: float
 
 @dataclass
 class BVENode:
@@ -60,137 +53,24 @@ ProgressCallback = Callable[[str], None]
 def wrap_rad(x):
     return (x + math.pi) % (2 * math.pi) - math.pi
 
-# ---------------------------------------------------------------- 입력 파싱
-def parse_station(v) -> float:
-    s = str(v).strip().replace(',', '')
-    if '+' in s:
-        a, b = s.split('+', 1); return float(a) * 1000.0 + float(b)
-    return float(s)
-
-def parse_m(v) -> float:
-    m = re.search(r'[-+]?\d+(?:\.\d+)?', str(v).replace(',', ''))
-    if not m: raise ValueError(f'Cannot parse number: {v!r}')
-    return float(m.group())
-
-def parse_bearing(v) -> float:
-    s = str(v).strip()
-    m = re.search(r'N\s*(\d+)\D+(\d+)\D+(\d+(?:\.\d+)?)', s, re.I)
-    if m: return float(m[1]) + float(m[2]) / 60 + float(m[3]) / 3600
-    return float(s)
-
-def _rows(path: str):
-    p = Path(path)
-    if p.suffix.lower() == '.csv':
-        for enc in ('utf-8-sig', 'cp949'):
-            try:
-                with p.open(encoding=enc, newline='') as f: return list(csv.reader(f))
-            except UnicodeDecodeError: pass
-        # PROFCOORD 의 도(°) 기호만 깨진 파일. 숫자 열은 모두 ASCII 라 안전하다.
-        with p.open(encoding='cp949', errors='replace', newline='') as f: return list(csv.reader(f))
-    if p.suffix.lower() == '.xls':
-        try: import xlrd
-        except ImportError as e: raise RuntimeError('Legacy .XLS input requires xlrd. Install: pip install xlrd') from e
-        sh = xlrd.open_workbook(str(p)).sheet_by_index(0)
-        return [sh.row_values(i) for i in range(sh.nrows)]
-    raise ValueError('Input must be .csv or legacy .xls')
-
-PROFCOORD_COLUMNS = ('Real_Station', 'Easting', 'Northing', 'Elevation', 'Tangent(Rad)')
-
-def load_profcoord(path: str) -> list[C3DPoint] | None:
-    """PROFCOORD.lsp 출력. 그 형식이 아니면 None."""
-    rows = _rows(path)
-    names = [str(x).strip() for x in rows[0]] if rows else []
-    if not all(c in names for c in PROFCOORD_COLUMNS): return None
-    s, e, n, z, a = (names.index(c) for c in PROFCOORD_COLUMNS); out = []
-    for line, r in enumerate(rows[1:], 2):
-        if not any(r): continue
-        try: out.append(C3DPoint(float(r[s]), float(r[n]), float(r[e]), math.degrees(float(r[a])), float(r[z])))
-        except (ValueError, IndexError) as ex: raise ValueError(f'{Path(path).name} {line}행을 읽을 수 없습니다: {r}') from ex
-    return out
-
-def load_horizontal(path: str):
-    rows = _rows(path); hdr = None
-    for i, r in enumerate(rows):
-        names = [str(x).strip() for x in r]
-        if all(x in names for x in ('측점','Northing','Easting','접선 방향')): hdr = (i, names); break
-    if not hdr: raise ValueError('Horizontal header not found')
-    i, n = hdr; ix = {k:n.index(k) for k in ('측점','Northing','Easting','접선 방향')}; out = []
-    for r in rows[i+1:]:
-        try: out.append((parse_station(r[ix['측점']]), parse_m(r[ix['Northing']]), parse_m(r[ix['Easting']]), parse_bearing(r[ix['접선 방향']])))
-        except (ValueError, IndexError): continue
-    return out
-
-def load_vertical(path: str):
-    rows = _rows(path); hdr = None
-    for i, r in enumerate(rows):
-        names = [str(x).strip() for x in r]
-        if '측점' in names and '표고 설계' in names: hdr = (i, names); break
-    if not hdr: raise ValueError('Vertical header not found')
-    i, n = hdr; si = n.index('측점'); zi = n.index('표고 설계'); out = []
-    for r in rows[i+1:]:
-        try: out.append((parse_station(r[si]), parse_m(r[zi])))
-        except (ValueError, IndexError): continue
-    return out
-
-def combine(horizontal, vertical) -> list[C3DPoint]:
-    vs=np.array([x[0] for x in vertical]); vz=np.array([x[1] for x in vertical])
-    lo=max(horizontal[0][0],vs[0]); hi=min(horizontal[-1][0],vs[-1])
-    out=[C3DPoint(s,n,e,a,float(np.interp(s,vs,vz))) for s,n,e,a in horizontal if lo-1e-9 <= s <= hi+1e-9]
-    if len(out)<2: raise ValueError('No common station range')
-    return out
-
 # ---------------------------------------------------------------- 기준 선형
+def _read_landxml(path: str):
+    try: root = ET.parse(path).getroot()
+    except ET.ParseError as e: raise ValueError(f'LandXML 파일이 아닙니다: {path}') from e
+    if root.tag.rsplit('}', 1)[-1] != 'LandXML': raise ValueError(f'LandXML 파일이 아닙니다: {path}')
+    return root
+
 # plan(s) -> (northing, easting, bearing[rad]),  elevation(s) -> z
 # 시종점 밖은 접선/마지막 구배로 연장한다 (마지막 블록이 종점을 넘어가기 때문).
-class SampledAlignment:
-    def __init__(self, points: Sequence[C3DPoint], straight_eps: float = 3e-6):
-        self.straight_eps = straight_eps    # 블록 안 접선 변화가 이보다 작으면 직선 [rad]
-        if len(points) < 2: raise ValueError('선형 점이 2개 이상 필요합니다')
-        self.S=np.array([p.station for p in points]); self.N=np.array([p.northing for p in points]); self.E=np.array([p.easting for p in points])
-        self.Z=np.array([p.elevation for p in points]); self.A=np.unwrap(np.radians([p.bearing_deg for p in points]))
-        if np.any(np.diff(self.S) <= 0): raise ValueError('측점이 증가하지 않는 행이 있습니다')
-        self.start, self.end = float(self.S[0]), float(self.S[-1])
-        self.max_step = float(np.diff(self.S).max()); self.notes = []
-        turn = np.degrees(np.diff(self.A))      # 꺾임: 한 간격에 0.1° 넘게, R100 보다 급하게 도는 곳
-        self.kinks = [(float(self.S[i]+self.S[i+1])/2, float(turn[i])) for i in np.flatnonzero((np.abs(turn) > 0.1) & (np.abs(np.radians(turn))/np.diff(self.S) > 0.01))]
-
-    def display_station(self, s): return s
-
-    def plan(self, s):
-        if s <= self.start or s >= self.end:
-            i = 0 if s <= self.start else -1; d = s - self.S[i]; a = self.A[i]
-            return self.N[i]+d*math.cos(a), self.E[i]+d*math.sin(a), a
-        i = int(np.searchsorted(self.S, s, side='right')) - 1
-        h = self.S[i+1]-self.S[i]; t = (s-self.S[i])/h
-        h01 = t*t*(3-2*t); h10 = t*(1-t)**2*h; h11 = -t*t*(1-t)*h
-        d01 = 6*t*(1-t)/h; d10 = (1-t)*(1-3*t); d11 = t*(3*t-2)
-        v=[]; d=[]
-        for P, f in ((self.N, math.cos), (self.E, math.sin)):
-            dp = P[i+1]-P[i]; m0 = f(self.A[i]); m1 = f(self.A[i+1])
-            v.append(P[i]+h01*dp+h10*m0+h11*m1); d.append(d01*dp+d10*m0+d11*m1)
-        return float(v[0]), float(v[1]), math.atan2(d[1], d[0])
-
-    def bearing(self, s): return float(np.interp(s, self.S, self.A))
-
-    def is_straight(self, s0, s1):
-        inside = self.A[(self.S > s0) & (self.S < s1)]
-        return float(np.ptp([self.bearing(s0), *inside, self.bearing(s1)])) < self.straight_eps
-
-    def elevation(self, s):
-        S, Z = self.S, self.Z
-        i = min(max(int(np.searchsorted(S, s, side='right')) - 1, 0), len(S)-2)
-        return float(Z[i] + (s-S[i])*(Z[i+1]-Z[i])/(S[i+1]-S[i]))
-
 class LandXMLAlignment:
     """LandXML 의 Line / Curve / Spiral(japaneseCubic, cubicParabola, clothoid) 과 PVI / ParaCurve 종단."""
-    max_step = 0.0
 
     def __init__(self, path: str, name: str | None = None):
-        root = ET.parse(path).getroot(); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
+        root = _read_landxml(path); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
         found = [a for a in root.iter(ns+'Alignment') if name is None or a.get('name') == name]
         if not found: raise ValueError('LandXML 에 Alignment 가 없습니다')
         if len(found) > 1: raise ValueError('LandXML 에 선형이 여러 개입니다. 이름을 지정하세요: ' + ', '.join(a.get('name', '') for a in found))
-        al = found[0]; s = self.start = float(al.get('staStart')); self.elements = []
+        al = found[0]; self.name = al.get('name', ''); s = self.start = float(al.get('staStart')); self.elements = []
         pt = lambda g, tag: tuple(float(v) for v in g.find(ns+tag).text.split()[:2])
         for g in al.find(ns+'CoordGeom'):
             kind = g.tag[len(ns):]
@@ -219,7 +99,7 @@ class LandXMLAlignment:
             self.pvi.append((a, z, float(g.get('length')) if kind == 'ParaCurve' else 0.0))
         self.pvs = np.array([p[0] for p in self.pvi]); self.notes = []
         if self.pvi[0][0] > self.start+0.01 or self.pvi[-1][0] < self.end-0.01:
-            self.notes.append(f"{al.get('name', '')}: 종단이 {self.pvi[0][0]:.2f}~{self.pvi[-1][0]:.2f} 뿐이고 평면은 {self.start:.2f}~{self.end:.2f} 입니다. 종단이 없는 구간은 끝 구배를 그대로 연장했습니다.")
+            self.notes.append(f"{self.name}: 종단이 {self.pvi[0][0]:.2f}~{self.pvi[-1][0]:.2f} 뿐이고 평면은 {self.start:.2f}~{self.end:.2f} 입니다. 종단이 없는 구간은 끝 구배를 그대로 연장했습니다.")
         # 측점 파정: (내부 측점, 그 뒤 표시 측점, 증가 방향)
         self.equations = sorted((float(g.get('staInternal')), float(g.get('staAhead')), -1.0 if g.get('staIncrement') == 'decreasing' else 1.0) for g in al.findall(ns+'StaEquation'))
 
@@ -297,7 +177,7 @@ class JoinedAlignment:
     이음부의 진행 방향 틈은 접선을 연장해 채우고, 횡방향 틈은 블록 계산이 그 뒤에서 흡수한다."""
     def __init__(self, parts, names):
         self.parts, names = self._chain(list(parts), list(names))
-        self.start = self.parts[0].start; self.max_step = max(a.max_step for a in self.parts)
+        self.start = self.parts[0].start
         self.shifts = [0.0]; self.bounds = []; self.smooth = []; self.joints = []       # 선형 i 의 측점 = 이어진 측점 + shifts[i]
         self.kinks = list(self.parts[0].kinks); self.notes = [x for a in self.parts for x in a.notes]
         for i, (a, b) in enumerate(zip(self.parts, self.parts[1:])):
@@ -354,25 +234,15 @@ def split_paths(text: str) -> list[str]:
     return [p.strip() for p in text.split('|') if p.strip()]
 
 def load_joined(paths: Sequence[str], name: str | None = None):
-    """선형 파일 여러 개를 이어 붙인다. name 은 선형이 여러 개 든 LandXML 에서만 쓴다."""
+    """LandXML 여러 개를 이어 붙인다. name 은 선형이 여러 개 든 LandXML 에서만 쓴다."""
     parts = []; names = []
     for path in paths:
-        if Path(path).suffix.lower() not in ('.xml', '.landxml', '.csv'): raise ValueError(f'이어 붙이기는 LandXML 과 CSV 만 됩니다: {path}')
         found = alignment_names(path); pick = name if len(found) > 1 and name in found else None
-        parts.append(load_alignment(path, name=pick)); names.append(pick or (found[0] if found else Path(path).stem))
+        parts.append(LandXMLAlignment(path, pick)); names.append(parts[-1].name)
     return JoinedAlignment(parts, names)
 
 def alignment_names(path: str) -> list[str]:
-    if Path(path).suffix.lower() not in ('.xml', '.landxml'): return []
-    return [e.get('name', '') for e in ET.parse(path).getroot().iter() if e.tag.rsplit('}', 1)[-1] == 'Alignment']
-
-def load_alignment(path: str, vertical_path: str = '', name: str | None = None):
-    if Path(path).suffix.lower() in ('.xml', '.landxml'): return LandXMLAlignment(path, name)
-    points = load_profcoord(path) if Path(path).suffix.lower() == '.csv' else None
-    if points is None:
-        if not vertical_path: raise ValueError('수평 보고서 입력에는 종단 보고서도 필요합니다')
-        return SampledAlignment(combine(load_horizontal(path), load_vertical(vertical_path)), straight_eps=1e-5)   # 접선이 1초 단위로 반올림됨
-    return SampledAlignment(points)
+    return [e.get('name', '') for e in _read_landxml(path).iter() if e.tag.rsplit('}', 1)[-1] == 'Alignment']
 
 def first_block(al, offset=0.0):
     """첫 블록의 TrackPosition. TrackPosition = 측점 + offset 이고, 시점 이후 첫 25 m 배수에서 시작한다."""
@@ -495,7 +365,7 @@ def build_curve_blocks(al, progress: ProgressCallback | None = None, offset=0.0)
         T = np.array([[*al.plan(x)[:2], al.bearing(x)] for x in S]); run = np.array(run); d = wrap_rad(np.diff(T[:, 2])); kr = d/run; kr[np.abs(kr) < 1e-8] = 0.0
         # 블록 현의 방향이 양 끝 방위각의 평균과 다른 만큼이 bow
         bow = -run*wrap_rad(np.arctan2(np.diff(T[:, 1]), np.diff(T[:, 0])) - T[:-1, 2] - d/2)
-        target = (S[-1]+t)/2        # 다음 직선 블록의 중앙. 경계점은 곡선 쪽 접선이 섞일 수 있다
+        target = (S[-1]+t)/2        # 다음 직선 블록의 중앙
         if G == 1:                  # 한 블록에 들어가는 짧은 곡선: 미지수가 하나라 방위각만 맞추고 횡오차는 다음 곡선에서 없앤다
             y, psi = _offset(al, state); k = np.array([(al.bearing(target)-state[4]+math.pi)%(2*math.pi)-math.pi])/run
             for _ in range(5):
@@ -584,14 +454,14 @@ def validation(al, start, blocks, offset=0.0):
             'straight_blocks':len(saz),'straight_max_xy_m':max(sxy, default=0.0),'straight_max_bearing_deg':max(saz, default=0.0),
             'turns':sum(k > 0 for k in kink),'max_turn_deg':max(kink)}
 
-def convert(alignment_path: str | Sequence[str], vertical_path: str, output_prefix: str, use_turn: bool=False, cant: float=0.0, progress: ProgressCallback|None=None,
+def convert(alignment_path: str | Sequence[str], output_prefix: str, use_turn: bool=False, cant: float=0.0, progress: ProgressCallback|None=None,
             alignment_name: str|None=None, offset: float|None=None) -> ConversionResult:
     """alignment_path: 파일 하나, 또는 이어 붙일 파일 목록 ('|' 로 구분한 문자열도 된다).
     offset: TrackPosition = 측점 + offset. None 이면 0 (시점 측점이 음수일 때만 시점을 0 으로)."""
     msg = progress or (lambda s: None); warnings = []
     paths = split_paths(alignment_path) if isinstance(alignment_path, str) else list(alignment_path)
-    if not paths: raise ValueError('선형 파일을 지정하세요')
-    msg('선형 읽는 중...'); al = load_joined(paths, alignment_name) if len(paths) > 1 else load_alignment(paths[0], vertical_path, alignment_name)
+    if not paths: raise ValueError('LandXML 파일을 지정하세요')
+    msg('선형 읽는 중...'); al = load_joined(paths, alignment_name) if len(paths) > 1 else LandXMLAlignment(paths[0], alignment_name)
     for _, text in getattr(al, 'joints', []): msg('  이음부 '+text)
     warnings += al.notes
     if abs(al.display_station(al.end)-al.end) > TOLERANCE: warnings.append('측점 파정이나 이음부 때문에 표시 측점이 이어지지 않습니다. CSV 의 C3DStation 은 시점부터 이어 센 측점이고, 도면의 측점은 DisplayStation 열입니다.')
@@ -599,7 +469,6 @@ def convert(alignment_path: str | Sequence[str], vertical_path: str, output_pref
         offset = max(0.0, -al.start)
         if offset: warnings.append(f'시점 측점이 음수라서 TrackPosition = 측점 + {offset:g} 로 출력했습니다.')
     if first_block(al, offset) < 0: raise ValueError('TrackPosition 이 음수가 됩니다. 측점에 더할 값을 늘리세요.')
-    if al.max_step > 1.0 + 1e-6: warnings.append(f'입력 좌표 간격이 {al.max_step:g} m 입니다. 곡선 시종점 부근에서 mm~cm 오차가 생깁니다. LandXML 이나 1 m 간격 추출을 쓰세요.')
     for k, d in al.kinks: warnings.append(f'측점 {k:.2f} 에서 접선이 {d:+.3f}° 꺾입니다. 25 m 원호로는 꺾임을 만들 수 없어 그 앞뒤 블록은 최대 수십 cm 벗어납니다 (직선 통계에서는 제외).')
     msg('블록 계산 중...'); blocks = build_turn_blocks(al, offset) if use_turn else build_curve_blocks(al, progress, offset)
     if any(b.turn for b in blocks): warnings.append('.turn 을 사용했습니다. .switch 가 있는 루트에 넣으면 openBVE 가 로딩을 거부합니다. 그런 루트는 ".turn 보정" 을 끄고 변환하세요.')
@@ -616,7 +485,6 @@ def convert(alignment_path: str | Sequence[str], vertical_path: str, output_pref
 
 # ---------------------------------------------------------------- GUI
 import queue, threading, traceback
-from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
@@ -626,57 +494,53 @@ class App(tk.Tk):
         self.title('Civil 3D → BVE 선형 변환기')
         self.geometry('820x620'); self.minsize(760,560)
         self.q=queue.Queue(); self.worker=None
-        self.horizontal=tk.StringVar(); self.vertical=tk.StringVar(); self.output=tk.StringVar(value=r'c:\temp\평면선형')
+        self.landxml=tk.StringVar(); self.output=tk.StringVar(value=r'c:\temp\평면선형')
         self.use_turn=tk.BooleanVar(value=False); self.cant=tk.DoubleVar(value=0.0); self.offset=tk.StringVar(); self.alignment=tk.StringVar(); self.status=tk.StringVar(value='대기 중')
         self._build(); self.after(100,self._poll)
 
     def _build(self):
-        root=ttk.Frame(self,padding=14); root.pack(fill='both',expand=True); root.columnconfigure(1,weight=1); root.rowconfigure(7,weight=1)
+        root=ttk.Frame(self,padding=14); root.pack(fill='both',expand=True); root.columnconfigure(1,weight=1); root.rowconfigure(6,weight=1)
         ttk.Label(root,text='Civil 3D → BVE 실제선형 변환',font=('',16,'bold')).grid(row=0,column=0,columnspan=3,sticky='w',pady=(0,14))
-        self._file_row(root,1,'선형 (LandXML / CSV / 보고서, 여러 개면 이어 붙임)',self.horizontal,self._pick_horizontal)
-        self._file_row(root,2,'종단 표고차 보고서 (수평 보고서일 때만)',self.vertical,self._pick_vertical)
-        ttk.Label(root,text='출력 Prefix').grid(row=3,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=3,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=3,column=2)
-        opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=4,column=0,columnspan=3,sticky='ew',pady=10)
+        self._file_row(root,1,'LandXML (여러 개면 이어 붙임)',self.landxml,self._pick_landxml)
+        ttk.Label(root,text='출력 Prefix').grid(row=2,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=2,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=2,column=2)
+        opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=3,column=0,columnspan=3,sticky='ew',pady=10)
         ttk.Checkbutton(opt,text='.turn 보정 (곡선도 1 mm 이내, .switch 루트에는 사용 불가)',variable=self.use_turn).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
         sel=ttk.Frame(opt); sel.pack(side='top',fill='x',pady=(0,8),before=opt.winfo_children()[0]); ttk.Label(sel,text='LandXML 선형').pack(side='left')
         self.names=ttk.Combobox(sel,textvariable=self.alignment,state='readonly',width=34); self.names.pack(side='left',padx=6)
         ttk.Label(sel,text='측점에 더할 값 (비우면 자동)').pack(side='left',padx=(14,0)); ttk.Entry(sel,textvariable=self.offset,width=10).pack(side='left',padx=6)
-        bar=ttk.Frame(root); bar.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(0,8)); bar.columnconfigure(1,weight=1)
+        bar=ttk.Frame(root); bar.grid(row=4,column=0,columnspan=3,sticky='ew',pady=(0,8)); bar.columnconfigure(1,weight=1)
         self.run_btn=ttk.Button(bar,text='변환 실행',command=self._run); self.run_btn.grid(row=0,column=0,padx=(0,10)); self.pb=ttk.Progressbar(bar,mode='indeterminate'); self.pb.grid(row=0,column=1,sticky='ew'); ttk.Label(bar,textvariable=self.status).grid(row=0,column=2,padx=(10,0))
-        ttk.Label(root,text='실행 결과').grid(row=6,column=0,columnspan=3,sticky='w')
-        self.log=tk.Text(root,height=20,wrap='word',font=('Consolas',10)); self.log.grid(row=7,column=0,columnspan=3,sticky='nsew',pady=(5,0)); sy=ttk.Scrollbar(root,orient='vertical',command=self.log.yview); sy.grid(row=7,column=3,sticky='ns'); self.log.configure(yscrollcommand=sy.set)
+        ttk.Label(root,text='실행 결과').grid(row=5,column=0,columnspan=3,sticky='w')
+        self.log=tk.Text(root,height=20,wrap='word',font=('Consolas',10)); self.log.grid(row=6,column=0,columnspan=3,sticky='nsew',pady=(5,0)); sy=ttk.Scrollbar(root,orient='vertical',command=self.log.yview); sy.grid(row=6,column=3,sticky='ns'); self.log.configure(yscrollcommand=sy.set)
 
     def _file_row(self,parent,row,label,var,cmd):
         ttk.Label(parent,text=label).grid(row=row,column=0,sticky='w',pady=6); ttk.Entry(parent,textvariable=var).grid(row=row,column=1,sticky='ew',padx=8); ttk.Button(parent,text='찾기...',command=cmd).grid(row=row,column=2)
-    def _pick_horizontal(self):
-        p=filedialog.askopenfilenames(title='선형 파일 (여러 개 선택하면 이어 붙입니다)',filetypes=[('LandXML / CSV / XLS','*.xml *.csv *.xls'),('All files','*.*')]);
-        if p:self.horizontal.set(' | '.join(p)); self._load_names()
+    def _pick_landxml(self):
+        p=filedialog.askopenfilenames(title='LandXML (여러 개 선택하면 이어 붙입니다)',filetypes=[('LandXML','*.xml'),('All files','*.*')]);
+        if p:self.landxml.set(' | '.join(p)); self._load_names()
     def _load_names(self):
-        try: lists=[alignment_names(p) for p in split_paths(self.horizontal.get())]
-        except (OSError,ET.ParseError): lists=[]
+        try: lists=[alignment_names(p) for p in split_paths(self.landxml.get())]
+        except (OSError,ValueError): lists=[]
         names=list(dict.fromkeys(n for x in lists if len(lists)==1 or len(x)>1 for n in x))     # 이어 붙일 때는 골라야 하는 이름만
         self.names.configure(values=names)
         if self.alignment.get() not in names: self.alignment.set(names[0] if names else '')
-    def _pick_vertical(self):
-        p=filedialog.askopenfilename(title='종단 표고차 보고서',filetypes=[('Civil report','*.xls *.csv'),('All files','*.*')]);
-        if p:self.vertical.set(p)
     def _pick_output(self):
         p=filedialog.asksaveasfilename(title='출력 Prefix 선택',initialfile='평면선형',defaultextension='',filetypes=[('Output prefix','*.*')]);
         if p:self.output.set(str(Path(p).with_suffix('')))
     def _append(self,s): self.log.insert('end',s+'\n'); self.log.see('end')
     def _run(self):
         if self.worker and self.worker.is_alive(): return
-        h,v,o=self.horizontal.get().strip(),self.vertical.get().strip(),self.output.get().strip()
-        if not h or not o: messagebox.showwarning('입력 확인','선형 파일과 출력 Prefix를 지정하세요.'); return
+        h,o=self.landxml.get().strip(),self.output.get().strip()
+        if not h or not o: messagebox.showwarning('입력 확인','LandXML 파일과 출력 Prefix를 지정하세요.'); return
         if self.alignment.get() not in self.names.cget('values'): self._load_names()
         try: offset=float(self.offset.get()) if self.offset.get().strip() else None
         except ValueError: messagebox.showwarning('입력 확인','측점에 더할 값은 숫자여야 합니다.'); return
         name=self.alignment.get() or None
         self.log.delete('1.0','end'); self.run_btn.state(['disabled']); self.pb.start(12); self.status.set('계산 중...')
-        self.worker=threading.Thread(target=self._work,args=(h,v,o,name,offset),daemon=True); self.worker.start()
-    def _work(self,h,v,o,name,offset):
+        self.worker=threading.Thread(target=self._work,args=(h,o,name,offset),daemon=True); self.worker.start()
+    def _work(self,h,o,name,offset):
         try:
-            r=convert(h,v,o,use_turn=self.use_turn.get(),cant=self.cant.get(),progress=lambda s:self.q.put(('log',s)),alignment_name=name,offset=offset)
+            r=convert(h,o,use_turn=self.use_turn.get(),cant=self.cant.get(),progress=lambda s:self.q.put(('log',s)),alignment_name=name,offset=offset)
             self.q.put(('done',r))
         except Exception:
             self.q.put(('error',traceback.format_exc()))
