@@ -10,7 +10,8 @@
   use_turn=True  : 블록마다 원호의 현을 다음 선형점에 맞추고 남는 방위각은 .turn 으로 보정한다.
                    모든 25 m 노드가 선형 위에 놓인다.
                    openBVE 는 .turn 과 .switch 가 한 루트에 같이 있으면 로딩을 거부한다.
-  use_turn=False : .curve 만 사용. 방위각이 연속이라 완화곡선 없는 접속부는 cm 단위로 어긋난다.
+  use_turn=False : .curve 만 사용. 직선은 반경 0 이고 위치와 방위각이 설계와 일치한다.
+                   한 블록에 반경이 하나뿐이라 생기는 오차(cm 단위)는 곡선 구간 안에만 남는다.
 """
 from __future__ import annotations
 import csv, math, re
@@ -140,7 +141,8 @@ def combine(horizontal, vertical) -> list[C3DPoint]:
 # plan(s) -> (northing, easting, bearing[rad]),  elevation(s) -> z
 # 시종점 밖은 접선/마지막 구배로 연장한다 (마지막 블록이 종점을 넘어가기 때문).
 class SampledAlignment:
-    def __init__(self, points: Sequence[C3DPoint]):
+    def __init__(self, points: Sequence[C3DPoint], straight_eps: float = 3e-6):
+        self.straight_eps = straight_eps    # 블록 안 접선 변화가 이보다 작으면 직선 [rad]
         if len(points) < 2: raise ValueError('선형 점이 2개 이상 필요합니다')
         self.S=np.array([p.station for p in points]); self.N=np.array([p.northing for p in points]); self.E=np.array([p.easting for p in points])
         self.Z=np.array([p.elevation for p in points]); self.A=np.unwrap(np.radians([p.bearing_deg for p in points]))
@@ -161,6 +163,12 @@ class SampledAlignment:
             dp = P[i+1]-P[i]; m0 = f(self.A[i]); m1 = f(self.A[i+1])
             v.append(P[i]+h01*dp+h10*m0+h11*m1); d.append(d01*dp+d10*m0+d11*m1)
         return float(v[0]), float(v[1]), math.atan2(d[1], d[0])
+
+    def bearing(self, s): return float(np.interp(s, self.S, self.A))
+
+    def is_straight(self, s0, s1):
+        inside = self.A[(self.S > s0) & (self.S < s1)]
+        return float(np.ptp([self.bearing(s0), *inside, self.bearing(s1)])) < self.straight_eps
 
     def elevation(self, s):
         S, Z = self.S, self.Z
@@ -229,6 +237,11 @@ class LandXMLAlignment:
         else: O = Q; a = math.atan2(Q[1]-PI[1], Q[0]-PI[0]); x, y, t = self._cubic(R, X, L-d); x, t = -x, -t
         return O[0]+x*math.cos(a)-rot*y*math.sin(a), O[1]+x*math.sin(a)+rot*y*math.cos(a), a+rot*t
 
+    def bearing(self, s): return self.plan(s)[2]
+
+    def is_straight(self, s0, s1):
+        return all(e[2] == 'Line' for e in self.elements if e[0] < s1-1e-6 and e[0]+e[1] > s0+1e-6)
+
     def elevation(self, s):
         p = self.pvi; i = min(max(int(np.searchsorted(self.pvs, s, side='right')) - 1, 0), len(p)-2)
         g = lambda j: (p[j+1][1]-p[j][1])/(p[j+1][0]-p[j][0]); z = p[i][1] + (s-p[i][0])*g(i)
@@ -242,7 +255,7 @@ def load_alignment(path: str, vertical_path: str = ''):
     points = load_profcoord(path) if Path(path).suffix.lower() == '.csv' else None
     if points is None:
         if not vertical_path: raise ValueError('수평 보고서 입력에는 종단 보고서도 필요합니다')
-        points = combine(load_horizontal(path), load_vertical(vertical_path))
+        return SampledAlignment(combine(load_horizontal(path), load_vertical(vertical_path)), straight_eps=1e-5)   # 접선이 1초 단위로 반올림됨
     return SampledAlignment(points)
 
 # ---------------------------------------------------------------- openBVE 블록 계산
@@ -254,8 +267,9 @@ def arc(radius, run):
     b = run/abs(radius); return math.sqrt(2.0*radius*radius*(1.0-math.cos(b))), math.copysign(0.5*b, radius)
 
 def to_radius(k):
-    """곡률 -> 파일에 적힐 반경. 처짐 1e-6 m 이하의 초대반경은 openBVE 계산이 불안정하므로 직선."""
-    return 0.0 if abs(k)*BLOCK*BLOCK/8 < 1e-6 else round(1.0/k, R_DIGITS)
+    """곡률 -> 파일에 적힐 반경. 처짐이 SHAPE_EPS 이하인 초대반경(약 780 km)은
+    openBVE 의 현 길이 식이 부동소수 오차로 흔들리므로 직선으로 둔다."""
+    return 0.0 if abs(k)*BLOCK*BLOCK/8 < SHAPE_EPS else round(1.0/k, R_DIGITS)
 
 def to_pitch(g): return round(g*1000, PITCH_DIGITS)/1000
 
@@ -305,45 +319,73 @@ def _project(al, n, e, s):
         pn, pe, a = al.plan(s); s += (n-pn)*math.cos(a)+(e-pe)*math.sin(a)
     return s
 
-CURVE_ONLY_WEIGHT = 0.1     # 횡오차 1 mm 의 벌점 (곡률이 설계에서 1e-4 /m 벗어나면 1)
-WINDOW, COMMIT = 60, 10     # 내다보는 블록 수 / 그중 확정하는 블록 수
+CURVE_ONLY_WEIGHT = 0.1     # 노드 횡오차 1 mm 의 벌점 (곡률이 설계에서 1e-4 /m 벗어나면 1)
+CURVE_ONLY_PEAK = 0.3       # 곡선 구간 최대 횡오차 1 mm 의 벌점
 
 def _plan_curvature(run, kr, y, psi, bow):
-    """앞쪽 블록들의 곡률. 횡오차와 (설계 곡률에서 벗어난 양)의 가중 절댓값 합을 선형계획법으로 최소화.
-    노드 오차만 0 으로 만들면 접속부 뒤 직선이 R±1000 으로 지그재그가 되므로 곡률 이탈에 벌점을 준다.
+    """곡선 구간 블록들의 곡률. 구간 끝에서 횡오차와 방위각오차가 모두 0 이 되는 해 가운데
+    횡오차와 (설계 곡률에서 벗어난 양)의 가중 절댓값 합이 가장 작은 것을 선형계획법으로 고른다.
     bow: 블록 평균 곡률로 달렸을 때 블록 끝에서 생기는 횡오차 (곡률이 블록 안에서 변하기 때문)."""
     import scipy.sparse as sp
     from scipy.optimize import linprog
     n = len(kr); K, Y = 1e-4, 1e-3          # 변수 배율: 곡률 1e-4 /m, 횡오차 mm, 방위각 mrad
     H = sp.diags(run); D = sp.diags([-np.ones(n), np.ones(n)], [0, 1], shape=(n, n+1)); A0 = sp.diags([np.ones(n)], [0], shape=(n, n+1))
     M = sp.diags([0.5*run*kr**2]*2, [0, 1], shape=(n, n+1)); I, J = sp.eye(n), sp.eye(n+1)
-    first = sp.csr_matrix(([1.0], ([0], [0])), shape=(1, n+1))
-    # 변수: 곡률 이탈 x(n), 횡오차 y(n+1), 방위각오차 psi(n+1), |x|, |y|.   y' = psi,  psi' = x - kr^2 y
-    eq = sp.bmat([[-(H@H)*(K/Y/2), D, -H@A0], [-H*(K/Y), M, D], [None, first, None], [None, None, first]])
-    eq = sp.hstack([eq, sp.csr_matrix((eq.shape[0], 2*n+1))])
+    ends = sp.csr_matrix(([1.0, 1.0], ([0, 1], [0, n])), shape=(2, n+1))
+    # 변수: 곡률 이탈 x(n), 횡오차 y(n+1), 방위각오차 psi(n+1), |x|, |y|, max|y|.   y' = psi,  psi' = x - kr^2 y
+    eq = sp.bmat([[-(H@H)*(K/Y/2), D, -H@A0], [-H*(K/Y), M, D], [None, ends, None], [None, None, ends]])
+    eq = sp.hstack([eq, sp.csr_matrix((eq.shape[0], 2*n+2))])
     ub = sp.bmat([[I, None, sp.csr_matrix((n, n+1)), -I, None], [-I, None, None, -I, None], [None, J, None, None, -J], [None, -J, None, None, -J]])
-    sol = linprog(np.r_[np.zeros(3*n+2), np.ones(n), np.full(n+1, CURVE_ONLY_WEIGHT)], A_ub=ub.tocsr(), b_ub=np.zeros(ub.shape[0]),
-                  A_eq=eq.tocsr(), b_eq=np.r_[bow/Y, np.zeros(n), y/Y, psi/Y], bounds=[(None, None)]*(3*n+2)+[(0, None)]*(2*n+1), method='highs')
+    ub = sp.bmat([[ub, None], [sp.hstack([sp.csr_matrix((n+1, 4*n+2)), J]), -np.ones((n+1, 1))]])
+    sol = linprog(np.r_[np.zeros(3*n+2), np.ones(n), np.full(n+1, CURVE_ONLY_WEIGHT), CURVE_ONLY_PEAK], A_ub=ub.tocsr(), b_ub=np.zeros(ub.shape[0]),
+                  A_eq=eq.tocsr(), b_eq=np.r_[bow/Y, np.zeros(n), y/Y, 0, psi/Y, 0], bounds=[(None, None)]*(3*n+2)+[(0, None)]*(2*n+2), method='highs')
     if sol.status: raise RuntimeError(f'곡률 최적화 실패: {sol.message}')
     return kr + sol.x[:n]*K
 
+def _drive(al, state, curvatures):
+    """state = (측점, n, e, z, 방위각) 에서 곡률 목록대로 달린 (블록, 지나간 state 목록)."""
+    blocks=[]; states=[state]
+    for k in curvatures:
+        s, n, e, z, th = states[-1]; t, g = _next_station(al, s, z); p = al.plan(s)
+        b = BVEBlock(0.0, s, to_radius(k), g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360)
+        _, n, e, z, th = integrate(n, e, z, th, [b])[1]; blocks.append(b); states.append((_project(al, n, e, t), n, e, z, th))
+    return blocks, states
+
+def _offset(al, state, at=None):
+    """측점 at(없으면 제자리)의 접선을 기준으로 한 (오른쪽 횡오차, 방위각오차)."""
+    s, n, e, _, th = state; at = s if at is None else at; p = al.plan(at); a = al.bearing(at)
+    return -(n-p[0])*math.sin(a) + (e-p[1])*math.cos(a), float(wrap_rad(th-a))
+
 def build_curve_blocks(al, progress: ProgressCallback | None = None) -> list[BVEBlock]:
-    """.curve 만 사용. COMMIT 블록마다 실제 적분 위치에서 다시 계획하므로 오차가 누적되지 않는다."""
-    s = al.start; n, e, th = al.plan(s); z = al.elevation(s); th = math.radians(round(math.degrees(th), 9)); out = []
-    while s < al.end - 1e-6:
-        S=[s]; run=[]; zz=z
-        for _ in range(WINDOW):
-            t, g = _next_station(al, S[-1], zz); S.append(t); run.append(run_length(g)); zz += run[-1]*g
-        T = np.array([al.plan(x) for x in S]); run = np.array(run); d = wrap_rad(np.diff(T[:, 2])); kr = d/run; kr[np.abs(kr) < 1e-8] = 0.0
+    """.curve 만 사용. 직선에 완전히 들어가는 블록은 반경 0 으로 고정하고, 곡선 구간마다
+    끝에서 다음 직선의 위치와 방위각에 정확히 올라타게 한다. 오차는 곡선 안에만 남는다."""
+    s = al.start; n, e, th = al.plan(s); state = (s, n, e, al.elevation(s), math.radians(round(math.degrees(al.bearing(s)), 9))); out = []
+    while state[0] < al.end - 1e-6:
+        S=[state[0]]; z=state[3]; run=[]; G=0
+        while True:                 # 다음 직선 블록까지가 한 곡선 구간
+            t, g = _next_station(al, S[-1], z)
+            if al.is_straight(S[-1], t) and (G == 0 or G >= 3): break
+            S.append(t); run.append(run_length(g)); z += run[-1]*g; G += 1
+        if G == 0:
+            blocks, states = _drive(al, state, [0.0]); out += blocks; state = states[-1]; continue
+        T = np.array([[*al.plan(x)[:2], al.bearing(x)] for x in S]); run = np.array(run); d = wrap_rad(np.diff(T[:, 2])); kr = d/run; kr[np.abs(kr) < 1e-8] = 0.0
         # 블록 현의 방향이 양 끝 방위각의 평균과 다른 만큼이 bow
         bow = -run*wrap_rad(np.arctan2(np.diff(T[:, 1]), np.diff(T[:, 0])) - T[:-1, 2] - d/2)
-        y = -(n-T[0, 0])*math.sin(T[0, 2]) + (e-T[0, 1])*math.cos(T[0, 2])
-        for k in _plan_curvature(run, kr, y, wrap_rad(th-T[0, 2]), bow)[:COMMIT]:
-            if s >= al.end - 1e-6: break
-            t, g = _next_station(al, s, z); p = al.plan(s)
-            b = BVEBlock(len(out)*BLOCK, s, to_radius(k), g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360)
-            out.append(b); _, n, e, z, th = integrate(n, e, z, th, [b])[1]; s = _project(al, n, e, t)
-        if progress and len(out) % 200 == 0: progress(f'  Track {len(out)*BLOCK:g} m')
+        target = (S[-1]+t)/2        # 다음 직선 블록의 중앙. 경계점은 곡선 쪽 접선이 섞일 수 있다
+        k = _plan_curvature(run, kr, *_offset(al, state), bow)
+        free = np.abs(k)*BLOCK**2/8 > 3*SHAPE_EPS     # 미세 조정해도 직선으로 반올림되지 않는 블록
+        if free.sum() < 2: free[:] = True
+        for _ in range(20):         # 선형화 오차 제거: 끝점의 횡오차와 방위각오차를 실제 적분으로 0 에 맞춤
+            blocks, states = _drive(al, state, k); y, psi = _offset(al, states[-1], target)
+            if abs(y) < 1e-6 and abs(psi) < 1e-9: break
+            _, n1, e1, _, th1 = states[-1]; mid = [((a[1]+b[1])/2, (a[2]+b[2])/2) for a, b in zip(states, states[1:])]
+            arm = np.array([(n1-q[0])*math.cos(th1)+(e1-q[1])*math.sin(th1) for q in mid]); L = max(arm.max(), 1.0)
+            k = k - np.linalg.pinv(np.array([run, run*arm/L])*free) @ np.array([psi, y/L])
+        if abs(y) > 1e-4 or abs(psi) > 1e-7: raise RuntimeError(f'측점 {S[0]:.1f}~{S[-1]:.1f} 곡선 구간이 수렴하지 않았습니다')
+        out += blocks; state = states[-1]
+        if progress: progress(f'  곡선 구간 측점 {S[0]:.0f}~{S[-1]:.0f}: 최대 횡오차 {max(abs(_offset(al, q)[0]) for q in states)*1000:.1f} mm')
+    while len(out) > 1 and out[-1].c3d_station >= al.end - 1e-6: out.pop()
+    for i, b in enumerate(out): b.track_position = i*BLOCK
     return out
 
 # ---------------------------------------------------------------- 출력 / 검증
@@ -382,12 +424,13 @@ def read_output(header_path, curve_path, pitch_path):
 
 def validation(al, start, blocks):
     """노드와 블록 내부(1 m 간격)에서 선형까지의 수직 거리와 표고차."""
-    rec = integrate(*start, blocks); xy=[]; dz=[]; kink=[]; inner=[]; innerz=[]; s=al.start
+    rec = integrate(*start, blocks); xy=[]; dz=[]; sxy=[]; saz=[]; kink=[]; inner=[]; innerz=[]; s=al.start
     for b, r in zip(blocks, rec):
         s = _project(al, r[1], r[2], s)
         if s > al.end + 1e-6: break
         p = al.plan(s); xy.append(math.hypot(r[1]-p[0], r[2]-p[1])); dz.append(abs(r[3]-al.elevation(s))); kink.append(abs(math.degrees(math.atan(b.turn))))
         th = r[4] + math.atan(b.turn); run = run_length(b.pitch)
+        if al.is_straight(s, s+run): sxy.append(xy[-1]); saz.append(max(abs(math.degrees(wrap_rad(h-al.bearing(s)))) for h in (th, th+2*arc(b.radius, run)[1])))
         for j in range(1, int(BLOCK)):
             u = run*j/BLOCK; c, a = (u, 0.0) if not b.radius else (2*b.radius*math.sin(u/b.radius/2), u/b.radius/2)
             n, e = r[1]+c*math.cos(th+a), r[2]+c*math.sin(th+a); t = _project(al, n, e, s+u)
@@ -396,9 +439,10 @@ def validation(al, start, blocks):
     im = int(np.argmax(xy))
     return {'nodes':len(xy),'max_xy_m':max(xy),'max_xy_track_position':rec[im][0],'rms_xy_m':float(np.sqrt(np.mean(np.square(xy)))),'end_xy_m':xy[-1],
             'over_tolerance':sum(x > TOLERANCE for x in xy),'max_z_m':max(dz),'inner_max_xy_m':max(inner),'inner_p99_xy_m':float(np.quantile(inner, .99)),'inner_max_z_m':max(innerz),
+            'straight_blocks':len(saz),'straight_max_xy_m':max(sxy, default=0.0),'straight_max_bearing_deg':max(saz, default=0.0),
             'turns':sum(k > 0 for k in kink),'max_turn_deg':max(kink)}
 
-def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_turn: bool=True, cant: float=0.0, progress: ProgressCallback|None=None) -> ConversionResult:
+def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_turn: bool=False, cant: float=0.0, progress: ProgressCallback|None=None) -> ConversionResult:
     msg = progress or (lambda s: None); warnings = []
     msg('선형 읽는 중...'); al = load_alignment(alignment_path, vertical_path)
     if al.max_step > 1.0 + 1e-6: warnings.append(f'입력 좌표 간격이 {al.max_step:g} m 입니다. 곡선 시종점 부근에서 mm~cm 오차가 생깁니다. LandXML 이나 1 m 간격 추출을 쓰세요.')
@@ -426,7 +470,7 @@ class App(tk.Tk):
         self.geometry('820x620'); self.minsize(760,560)
         self.q=queue.Queue(); self.worker=None
         self.horizontal=tk.StringVar(); self.vertical=tk.StringVar(); self.output=tk.StringVar(value=r'c:\temp\평면선형')
-        self.use_turn=tk.BooleanVar(value=True); self.cant=tk.DoubleVar(value=0.0); self.status=tk.StringVar(value='대기 중')
+        self.use_turn=tk.BooleanVar(value=False); self.cant=tk.DoubleVar(value=0.0); self.status=tk.StringVar(value='대기 중')
         self._build(); self.after(100,self._poll)
 
     def _build(self):
@@ -436,7 +480,7 @@ class App(tk.Tk):
         self._file_row(root,2,'종단 표고차 보고서 (수평 보고서일 때만)',self.vertical,self._pick_vertical)
         ttk.Label(root,text='출력 Prefix').grid(row=3,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=3,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=3,column=2)
         opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=4,column=0,columnspan=3,sticky='ew',pady=10)
-        ttk.Checkbutton(opt,text='.turn 보정 (1 mm 이내, .switch 루트에는 사용 불가)',variable=self.use_turn).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
+        ttk.Checkbutton(opt,text='.turn 보정 (곡선도 1 mm 이내, .switch 루트에는 사용 불가)',variable=self.use_turn).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
         bar=ttk.Frame(root); bar.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(0,8)); bar.columnconfigure(1,weight=1)
         self.run_btn=ttk.Button(bar,text='변환 실행',command=self._run); self.run_btn.grid(row=0,column=0,padx=(0,10)); self.pb=ttk.Progressbar(bar,mode='indeterminate'); self.pb.grid(row=0,column=1,sticky='ew'); ttk.Label(bar,textvariable=self.status).grid(row=0,column=2,padx=(10,0))
         ttk.Label(root,text='실행 결과').grid(row=6,column=0,columnspan=3,sticky='w')
@@ -470,6 +514,7 @@ class App(tk.Tk):
         return (f'25 m 노드 ({m["nodes"]}개)\n  최대 평면오차 : {m["max_xy_m"]*1000:.3f} mm @ Track {m["max_xy_track_position"]:g} m   RMS {m["rms_xy_m"]*1000:.3f} mm   종점 {m["end_xy_m"]*1000:.3f} mm\n'
                 f'  {TOLERANCE*1000:g} mm 초과 : {m["over_tolerance"]}개\n  최대 표고오차 : {m["max_z_m"]*1000:.3f} mm\n'
                 f'블록 내부 (25 m 원호 1개/구배 1개의 한계)\n  평면 최대 {m["inner_max_xy_m"]*1000:.1f} mm, 99% {m["inner_p99_xy_m"]*1000:.1f} mm   표고 최대 {m["inner_max_z_m"]*1000:.1f} mm\n'
+                f'직선 블록 ({m["straight_blocks"]}개)\n  방위각오차 최대 {m["straight_max_bearing_deg"]:.6f}°   평면오차 최대 {m["straight_max_xy_m"]*1000:.3f} mm\n'
                 f'.turn : {m["turns"]}개, 최대 {m["max_turn_deg"]:.3f}°')
     def _poll(self):
         try:
