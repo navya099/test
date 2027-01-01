@@ -149,6 +149,8 @@ class SampledAlignment:
         if np.any(np.diff(self.S) <= 0): raise ValueError('측점이 증가하지 않는 행이 있습니다')
         self.start, self.end = float(self.S[0]), float(self.S[-1])
         self.max_step = float(np.diff(self.S).max())
+        turn = np.degrees(np.diff(self.A))      # 꺾임: 한 간격에 0.1° 넘게, R100 보다 급하게 도는 곳
+        self.kinks = [(float(self.S[i]+self.S[i+1])/2, float(turn[i])) for i in np.flatnonzero((np.abs(turn) > 0.1) & (np.abs(np.radians(turn))/np.diff(self.S) > 0.01))]
 
     def plan(self, s):
         if s <= self.start or s >= self.end:
@@ -176,7 +178,7 @@ class SampledAlignment:
         return float(Z[i] + (s-S[i])*(Z[i+1]-Z[i])/(S[i+1]-S[i]))
 
 class LandXMLAlignment:
-    """LandXML 의 Line / Curve / Spiral(japaneseCubic) 과 PVI / ParaCurve 종단."""
+    """LandXML 의 Line / Curve / Spiral(japaneseCubic, cubicParabola) 과 PVI / ParaCurve 종단."""
     max_step = 0.0
 
     def __init__(self, path: str, name: str | None = None):
@@ -193,12 +195,16 @@ class LandXMLAlignment:
             if kind == 'Line': data = ()
             elif kind == 'Curve': data = (float(g.get('radius')), pt(g, 'Center'))
             else:
-                if g.get('spiType') != 'japaneseCubic': raise ValueError(f"지원하지 않는 완화곡선: {g.get('spiType')}")
+                if g.get('spiType') not in ('japaneseCubic', 'cubicParabola'): raise ValueError(f"지원하지 않는 완화곡선: {g.get('spiType')}")
                 entry = g.get('radiusStart') == 'INF'
                 if not entry and g.get('radiusEnd') != 'INF': raise ValueError('원곡선 사이 완화곡선은 지원하지 않습니다')
-                data = (float(g.get('radiusEnd' if entry else 'radiusStart')), float(g.get('totalX')), pt(g, 'PI'), entry)
+                data = (float(g.get('radiusEnd' if entry else 'radiusStart')), float(g.get('totalX')) if g.get('spiType') == 'japaneseCubic' else L, pt(g, 'PI'), entry, g.get('spiType') == 'cubicParabola')
             self.elements.append((s, L, kind, rot, P, Q, data)); s += L
         self.end = s; self.starts = np.array([e[0] for e in self.elements])
+        self.kinks = []             # 접선이 이어지지 않는 곳 [(측점, 꺾임각°)]
+        for i in range(1, len(self.elements)):
+            d = math.degrees(wrap_rad(self.plan_at(i, 0)[2]-self.plan_at(i-1, self.elements[i-1][1])[2]))
+            if abs(d) > 0.01: self.kinks.append((self.starts[i].item(), d))
         prof = list(al.iter(ns+'ProfAlign'))
         if len(prof) != 1: raise ValueError(f'계획 종단(ProfAlign)이 1개여야 합니다 (현재 {len(prof)}개)')
         self.pvi = []
@@ -210,11 +216,11 @@ class LandXMLAlignment:
         self.pvs = np.array([p[0] for p in self.pvi])
 
     @staticmethod
-    def _cubic(R, X, d):
-        """3차포물선 y=x^3/(6RX) 의 시점에서 길이 d 인 점.
-        Civil 3D 는 길이를 x + x^5/(40 R^2 X^2) 로 자른 급수로 계산한다 (1 m 추출 좌표와 대조해 확인)."""
-        c = 1/(2*R*X); x = d
-        for _ in range(8): x -= (x + c*c*x**5/10 - d) / (1 + c*c*x**4/2)
+    def _cubic(R, X, d, full):
+        """3차포물선 y=x^3/(6RX) 의 시점에서 길이 d 인 점. 일본식은 X = 완화곡선의 접선 방향 길이, 일반 3차포물선은 X = 곡선 길이 L.
+        Civil 3D 는 길이를 급수로 계산하며 일본식은 x^5 항, 일반 3차포물선은 x^9 항까지 쓴다 (1 m 추출 좌표와 대조해 확인)."""
+        c = 1/(2*R*X); x = d; c9 = c**4/72 if full else 0.0
+        for _ in range(8): x -= (x + c*c*x**5/10 - c9*x**9 - d) / (1 + c*c*x**4/2 - 9*c9*x**8)
         return x, c*x**3/3, math.atan(c*x*x)
 
     def plan(self, s):
@@ -232,15 +238,17 @@ class LandXMLAlignment:
         if kind == 'Curve':
             R, C = data; a = math.atan2(P[1]-C[1], P[0]-C[0]) + rot*d/R; r = math.hypot(P[0]-C[0], P[1]-C[1])
             return C[0]+r*math.cos(a), C[1]+r*math.sin(a), a+rot*math.pi/2
-        R, X, PI, entry = data
-        if entry: O = P; a = math.atan2(PI[1]-P[1], PI[0]-P[0]); x, y, t = self._cubic(R, X, d)
-        else: O = Q; a = math.atan2(Q[1]-PI[1], Q[0]-PI[0]); x, y, t = self._cubic(R, X, L-d); x, t = -x, -t
+        R, X, PI, entry, full = data
+        if entry: O = P; a = math.atan2(PI[1]-P[1], PI[0]-P[0]); x, y, t = self._cubic(R, X, d, full)
+        else: O = Q; a = math.atan2(Q[1]-PI[1], Q[0]-PI[0]); x, y, t = self._cubic(R, X, L-d, full); x, t = -x, -t
         return O[0]+x*math.cos(a)-rot*y*math.sin(a), O[1]+x*math.sin(a)+rot*y*math.cos(a), a+rot*t
 
     def bearing(self, s): return self.plan(s)[2]
 
     def is_straight(self, s0, s1):
-        return all(e[2] == 'Line' for e in self.elements if e[0] < s1-1e-6 and e[0]+e[1] > s0+1e-6)
+        over = [i for i, e in enumerate(self.elements) if e[0] < s1-1e-6 and e[0]+e[1] > s0+1e-6]
+        if not over: return True    # 시종점 밖 접선 연장
+        return all(self.elements[i][2] == 'Line' for i in over) and abs(wrap_rad(self.plan_at(over[0], 0)[2]-self.plan_at(over[-1], 0)[2])) < 1e-8
 
     def elevation(self, s):
         p = self.pvi; i = min(max(int(np.searchsorted(self.pvs, s, side='right')) - 1, 0), len(p)-2)
@@ -257,6 +265,10 @@ def load_alignment(path: str, vertical_path: str = ''):
         if not vertical_path: raise ValueError('수평 보고서 입력에는 종단 보고서도 필요합니다')
         return SampledAlignment(combine(load_horizontal(path), load_vertical(vertical_path)), straight_eps=1e-5)   # 접선이 1초 단위로 반올림됨
     return SampledAlignment(points)
+
+def first_block(al):
+    """첫 블록 시작 측점. BVE 블록 경계는 25 m 배수이므로 시점 이후 첫 배수에서 시작하고 TrackPosition = 측점으로 둔다."""
+    return math.ceil(al.start/BLOCK - 1e-6)*BLOCK
 
 # ---------------------------------------------------------------- openBVE 블록 계산
 def run_length(pitch): return BLOCK / math.sqrt(1.0 + pitch*pitch)
@@ -300,7 +312,7 @@ def _shape_curvature(al, s0, s1):
 
 def build_turn_blocks(al) -> list[BVEBlock]:
     """노드마다 실제 적분 위치에서 다시 조준하므로 반올림 오차가 누적되지 않는다."""
-    s = al.start; n, e, th = al.plan(s); z = al.elevation(s); th = math.radians(round(math.degrees(th), 9)); out = []
+    s = origin = first_block(al); n, e, _ = al.plan(s); z = al.elevation(s); th = math.radians(round(math.degrees(al.bearing(s)), 9)); out = []
     while s < al.end - 1e-6:
         t, g = _next_station(al, s, z); run = run_length(g)
         radius = to_radius(_shape_curvature(al, s, t)); c, a = arc(radius, run)
@@ -308,7 +320,7 @@ def build_turn_blocks(al) -> list[BVEBlock]:
             tn, te, ta = al.plan(t); t -= (math.hypot(tn-n, te-e)-c) / math.cos(wrap_rad(math.atan2(te-e, tn-n)-ta))
         tn, te, _ = al.plan(t); miss = wrap_rad(math.atan2(te-e, tn-n) - a - th)
         turn = round(math.tan(miss), TURN_DIGITS) if abs(miss)*c > TURN_DEADBAND else 0.0
-        p = al.plan(s); b = BVEBlock(len(out)*BLOCK, s, radius, g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360, turn)
+        p = al.plan(s); b = BVEBlock(origin+len(out)*BLOCK, s, radius, g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360, turn)
         out.append(b); _, n, e, z, th = integrate(n, e, z, th, [b])[1]
         s = _project(al, n, e, t)
     return out
@@ -359,7 +371,7 @@ def _offset(al, state, at=None):
 def build_curve_blocks(al, progress: ProgressCallback | None = None) -> list[BVEBlock]:
     """.curve 만 사용. 직선에 완전히 들어가는 블록은 반경 0 으로 고정하고, 곡선 구간마다
     끝에서 다음 직선의 위치와 방위각에 정확히 올라타게 한다. 오차는 곡선 안에만 남는다."""
-    s = al.start; n, e, th = al.plan(s); state = (s, n, e, al.elevation(s), math.radians(round(math.degrees(al.bearing(s)), 9))); out = []
+    s = origin = first_block(al); n, e, th = al.plan(s); state = (s, n, e, al.elevation(s), math.radians(round(math.degrees(al.bearing(s)), 9))); out = []
     while state[0] < al.end - 1e-6:
         S=[state[0]]; z=state[3]; run=[]; G=0
         while True:                 # 다음 직선 블록까지가 한 곡선 구간
@@ -385,7 +397,7 @@ def build_curve_blocks(al, progress: ProgressCallback | None = None) -> list[BVE
         out += blocks; state = states[-1]
         if progress: progress(f'  곡선 구간 측점 {S[0]:.0f}~{S[-1]:.0f}: 최대 횡오차 {max(abs(_offset(al, q)[0]) for q in states)*1000:.1f} mm')
     while len(out) > 1 and out[-1].c3d_station >= al.end - 1e-6: out.pop()
-    for i, b in enumerate(out): b.track_position = i*BLOCK
+    for i, b in enumerate(out): b.track_position = origin+i*BLOCK
     return out
 
 # ---------------------------------------------------------------- 출력 / 검증
@@ -396,9 +408,9 @@ def write_csv(path,blocks):
 
 def write_header(path, al):
     """With Route 에 넣을 시작 좌표. .Direction 은 수학각(동=0, 반시계)."""
-    n, e, a = al.plan(al.start)
+    s = first_block(al); n, e, _ = al.plan(s); a = al.bearing(s)
     with open(path,'w',encoding='utf-8') as f:
-        f.write(f'.PositionX {e:.6f}\n.PositionY {n:.6f}\n.Direction {(90-math.degrees(a))%360:.9f}\n.Elevation {al.elevation(al.start):.6f}\n')
+        f.write(f'.PositionX {e:.6f}\n.PositionY {n:.6f}\n.Direction {(90-math.degrees(a))%360:.9f}\n.Elevation {al.elevation(s):.6f}\n')
 
 def write_curve(path,blocks,cant=0.0):
     with open(path,'w',encoding='utf-8') as f:
@@ -424,13 +436,13 @@ def read_output(header_path, curve_path, pitch_path):
 
 def validation(al, start, blocks):
     """노드와 블록 내부(1 m 간격)에서 선형까지의 수직 거리와 표고차."""
-    rec = integrate(*start, blocks); xy=[]; dz=[]; sxy=[]; saz=[]; kink=[]; inner=[]; innerz=[]; s=al.start
+    rec = integrate(*start, blocks); xy=[]; dz=[]; sxy=[]; saz=[]; kink=[]; inner=[]; innerz=[]; s=first_block(al)
     for b, r in zip(blocks, rec):
         s = _project(al, r[1], r[2], s)
         if s > al.end + 1e-6: break
         p = al.plan(s); xy.append(math.hypot(r[1]-p[0], r[2]-p[1])); dz.append(abs(r[3]-al.elevation(s))); kink.append(abs(math.degrees(math.atan(b.turn))))
         th = r[4] + math.atan(b.turn); run = run_length(b.pitch)
-        if al.is_straight(s, s+run): sxy.append(xy[-1]); saz.append(max(abs(math.degrees(wrap_rad(h-al.bearing(s)))) for h in (th, th+2*arc(b.radius, run)[1])))
+        if al.is_straight(s, s+run) and not any(s-3*BLOCK < k < s+3*BLOCK for k, _ in al.kinks): sxy.append(xy[-1]); saz.append(max(abs(math.degrees(wrap_rad(h-al.bearing(s)))) for h in (th, th+2*arc(b.radius, run)[1])))
         for j in range(1, int(BLOCK)):
             u = run*j/BLOCK; c, a = (u, 0.0) if not b.radius else (2*b.radius*math.sin(u/b.radius/2), u/b.radius/2)
             n, e = r[1]+c*math.cos(th+a), r[2]+c*math.sin(th+a); t = _project(al, n, e, s+u)
@@ -446,6 +458,7 @@ def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_tur
     msg = progress or (lambda s: None); warnings = []
     msg('선형 읽는 중...'); al = load_alignment(alignment_path, vertical_path)
     if al.max_step > 1.0 + 1e-6: warnings.append(f'입력 좌표 간격이 {al.max_step:g} m 입니다. 곡선 시종점 부근에서 mm~cm 오차가 생깁니다. LandXML 이나 1 m 간격 추출을 쓰세요.')
+    for k, d in al.kinks: warnings.append(f'측점 {k:.2f} 에서 접선이 {d:+.3f}° 꺾입니다. 25 m 원호로는 꺾임을 만들 수 없어 그 앞뒤 블록은 최대 수십 cm 벗어납니다 (직선 통계에서는 제외).')
     msg('블록 계산 중...'); blocks = build_turn_blocks(al) if use_turn else build_curve_blocks(al, progress)
     if any(b.turn for b in blocks): warnings.append('.turn 을 사용했습니다. .switch 가 있는 루트에 넣으면 openBVE 가 로딩을 거부합니다. 그런 루트는 ".turn 보정" 을 끄고 변환하세요.')
     prefix=Path(output_prefix); prefix.parent.mkdir(parents=True,exist_ok=True)
