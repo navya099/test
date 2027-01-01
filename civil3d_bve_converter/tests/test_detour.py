@@ -38,6 +38,14 @@ class DetourTest(unittest.TestCase):
         n, e, a = self.main.marks[0]; p = self.dir/'y.xml'; straight = Draw('1', n, e, a).line(800); save(p, straight.xml(), station('역본선', n, e, a).xml()); d, = apply_detours(self.xml, [(p, 1510, 2285)], self.out, name='본선'); self.assertEqual(d.name, '역본선')
         save(p, straight.xml(), station('a', n, e, a).xml(), station('b', n, e, a, -1).xml()); self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], self.out, name='본선')
 
+    def test_exact_start_keeps_any_shape(self):
+        """본선과 정확히 이어진 도면은 본선에 닿는 첫 요소가 원곡선-직선이 아니어도 그대로 쓴다. 어긋나 있으면 거부한다."""
+        n, e, a = self.main.marks[0]
+        for gap in (0.03, 0.0):
+            d = Draw('본선', n-gap*math.sin(a), e+gap*math.cos(a), a, 50.0).line(60).arc(-400, 2).arc(-165, D-2).line(40).arc(200, D).line(500).arc(200, D).line(40).arc(-165, D).line(80); p = self.dir/'e.xml'; save(p, d.xml())
+            if gap: self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], self.out, name='본선')
+        x, = apply_detours(self.xml, [(p, 1510, 2285)], self.out, name='본선'); m = load_alignment(self.out); self.assertEqual(m.kinks, []); self.assertAlmostEqual(x.start, 1560, 3); self.same(m, 2600, 2600+x.length_change)
+
     def test_cli(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             base = [str(self.xml), '-n', '본선', '--detour', str(self.drawn(0)), '1510', '2285']; self.assertEqual(cli([*base, '-o', str(self.dir/'o'/'평면선형')]), 0); self.assertEqual(cli(base), 1)

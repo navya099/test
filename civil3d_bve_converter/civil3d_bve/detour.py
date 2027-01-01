@@ -13,6 +13,7 @@ from .core import LandXMLAlignment, PathLike, _project, _read_landxml, alignment
 
 GAP = 0.5               # 갈라지기 전과 돌아온 뒤의 직선이 본선과 이 거리, 각도 안에서 겹쳐야 한다. 옛 도면의 차이를 허용하는 값이다
 ANGLE = math.radians(0.3)
+EXACT = 1e-4            # 이보다 가까우면 도면이 본선과 정확히 이어진 것으로 보고 형상을 그대로 쓴다
 
 @dataclass
 class Detour:
@@ -63,10 +64,10 @@ def _splice_one(root, name, source, alt_name, start, end) -> Detour:
         for k, x in enumerate(alt.elements):
             if x[2] != 'Line': continue
             P = alt.plan_at(k, 0); b = P[2]; along = (n-P[0])*math.cos(b)+(e-P[1])*math.sin(b); off = -(n-P[0])*math.sin(b)+(e-P[1])*math.cos(b)
-            if -1e-6 <= along <= x[1]+1e-6 and abs(off) <= GAP and abs(wrap_rad(a-b)) <= ANGLE: best = (k, off)
+            if -1e-6 <= along <= x[1]+1e-6 and abs(off) <= GAP and abs(wrap_rad(a-b)) <= ANGLE: best = (k, off, abs(off) <= EXACT and abs(wrap_rad(a-b)) <= 1e-6)
         if main.elements[i][2] != 'Line' or best is None: raise ValueError(f'{label}: 측점 {s:g} 에서 원래 본선과 역 도면의 본선이 직선으로 겹치지 않습니다. 갈라지기 직전과 돌아온 직후의 직선 위 측점을 지정하세요')
         side.append((i, *best))
-    (i0, k0, g0), (i1, k1, g1) = side
+    (i0, k0, g0, e0), (i1, k1, g1, e1) = side
     if k1-k0 < 4: raise ValueError(f'{label}: {start:g}~{end:g} 에 갈라졌다 돌아오는 선형이 없습니다')
     mid = anodes[k0+1:k1]
     def refit(c, l, forward):
@@ -76,13 +77,19 @@ def _splice_one(root, name, source, alt_name, start, end) -> Detour:
         f = _fillet(m[:2], m[2], q[:2], q[2], R) if forward else _fillet(q[:2], q[2], m[:2], m[2], R)
         if f[4] != alt.elements[c][3]: raise ValueError(f'{label}: 본선에 닿는 곡선을 맞출 수 없습니다')
         return f, _node(ns, 'Curve', (('Start', f[0]), ('Center', f[1]), ('End', f[2]), ('PI', f[5])), rot='cw' if f[4] > 0 else 'ccw', crvType='arc', radius=R, length=f[3], delta=math.degrees(f[3]/R))
-    first, mid[0] = refit(k0+1, k0+2, True); last, mid[-1] = refit(k1-1, k1-2, False)
-    P = first[2]; Q = last[0]
-    if len(mid) == 3: mid[1] = _line(ns, P, Q)
-    else: mid[1] = _line(ns, P, alt.elements[k0+2][5]); mid[-2] = _line(ns, alt.elements[k1-2][4], Q)
+    arc = lambda c, l: alt.elements[c][2] == 'Curve' and alt.elements[l][2] == 'Line'
+    # 정확히 이어진 도면은 완화곡선 중간에서 갈라져도 되고, 어긋난 도면은 본선에 닿는 원곡선을 다시 접하게 한다
+    first = refit(k0+1, k0+2, True) if not e0 or arc(k0+1, k0+2) else None; last = refit(k1-1, k1-2, False) if not e1 or arc(k1-1, k1-2) else None
+    start_pt = first[0][0] if first else alt.elements[k0+1][4]; end_pt = last[0][2] if last else alt.elements[k1-1][5]
+    if first: mid[0] = first[1]
+    if last: mid[-1] = last[1]
+    if len(mid) == 3 and first and last: mid[1] = _line(ns, first[0][2], last[0][0])
+    else:
+        if first: mid[1] = _line(ns, first[0][2], alt.elements[k0+2][5])
+        if last: mid[-2] = _line(ns, alt.elements[k1-2][4], last[0][0])
     def station(i, p): x = main.elements[i]; a = main.plan_at(i, 0)[2]; return x[0]+(p[0]-x[4][0])*math.cos(a)+(p[1]-x[4][1])*math.sin(a)
-    s0, s1 = station(i0, first[0]), station(i1, last[2]); x0, x1 = main.elements[i0], main.elements[i1]
-    if not (x0[0] < s0 <= x0[0]+x0[1] and x1[0] <= s1 < x1[0]+x1[1] and s0 < s1): raise ValueError(f'{label}: 갈라지거나 돌아오는 점이 본선 직선 밖입니다 ({s0:.2f}, {s1:.2f})')
+    s0, s1 = station(i0, start_pt), station(i1, end_pt); x0, x1 = main.elements[i0], main.elements[i1]
+    if not (x0[0] < s0 <= x0[0]+x0[1]+1e-6 and x1[0]-1e-6 <= s1 < x1[0]+x1[1] and s0 < s1): raise ValueError(f'{label}: 갈라지거나 돌아오는 점이 본선 직선 밖입니다 ({s0:.2f}, {s1:.2f})')
     far = 0.0
     for k in range(k0+1, k1):
         for j in range(5):
@@ -90,7 +97,7 @@ def _splice_one(root, name, source, alt_name, start, end) -> Detour:
             if abs(x) > abs(far): far = x
     shown = main.display_station(s1); change = sum(float(g.get('length')) for g in mid)-(s1-s0)
     for g in nodes: geom.remove(g)
-    for g in [*nodes[:i0], _line(ns, x0[4], first[0]), *mid, _line(ns, last[2], x1[5]), *nodes[i1+1:]]: geom.append(g)
+    for g in [*nodes[:i0], _line(ns, x0[4], start_pt), *mid, _line(ns, end_pt, x1[5]), *nodes[i1+1:]]: geom.append(g)
     al.set('length', f'{main.end-main.start+change:.12f}')
     move = lambda s: s if s <= s0 else s+change if s >= s1 else s+change*(s-s0)/(s1-s0)
     for g in al.findall(ns+'StaEquation'): g.set('staInternal', repr(move(float(g.get('staInternal')))))
