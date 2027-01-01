@@ -4,6 +4,7 @@ import argparse, json, sys
 from pathlib import Path
 
 from .core import alignment_names, convert
+from .detour import apply_detours
 from .layout import convert_layout
 
 def _parser() -> argparse.ArgumentParser:
@@ -14,6 +15,7 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument('--offset', type=float, help='측점에 더할 값 (TrackPosition = 측점 + 값)')
     p.add_argument('--turn', action='store_true', help='.turn 보정 사용 (.switch 가 있는 루트에는 쓸 수 없음)')
     p.add_argument('--cant', type=float, default=0.0, help='.curve 에 쓸 캔트 [mm] (기본 0)')
+    p.add_argument('--detour', nargs=3, action='append', default=[], metavar=('XML', '시작', '끝'), help='자선 분기. 역 도면의 본선에서 이 측점 구간만 본선에 끼워 넣고, 바뀐 본선을 출력 폴더의 본선.xml 에 쓴다 (여러 번 쓸 수 있음)')
     p.add_argument('--layout', nargs='+', metavar='XML', help='배선 LandXML. 든 선형을 모두 .rail 로 바꿔 출력 폴더의 배선.txt 에 쓴다 (본선은 건너뜀)')
     p.add_argument('--rail', action='append', default=[], metavar='이름=번호', help='선로의 .rail 번호 지정 (여러 번 쓸 수 있음)')
     p.add_argument('--first-rail', type=int, default=1, metavar='N', help='지정하지 않은 선로에 차례로 붙일 첫 .rail 번호 (기본 1)')
@@ -35,8 +37,14 @@ def main(argv: list[str] | None = None) -> int:
             if args.json: print(json.dumps(names))
             else: [print(n if len(names) == 1 else f'{p}\t{n}') for p, found in names.items() for n in found]
             return 0
+        detours = []
+        if args.detour:
+            if len(args.landxml) > 1 or not args.output: raise ValueError('--detour 는 본선 파일 하나와 -o 가 필요합니다')
+            merged = Path(args.output).parent/'본선.xml'; detours = apply_detours(args.landxml[0], [(p, float(a), float(b)) for p, a, b in args.detour], merged, name=args.name); args.landxml = [str(merged)]
+            for d in detours: log(f'자선 분기 {d.start:.2f}~{d.end:.2f}: 최대 {d.max_offset:+.2f} m, 본선 길이 {d.length_change:+.3f} m')
         r = convert(args.landxml, args.output, use_turn=args.turn, cant=args.cant, alignment_name=args.name, offset=args.offset, progress=log)
         layout = None
+        if detours: r.files['main'] = args.landxml[0]
         if args.layout:
             rails = {}
             for item in args.rail:

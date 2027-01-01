@@ -85,8 +85,8 @@ def _read_landxml(path: str):
 class LandXMLAlignment:
     """LandXML 의 Line / Curve / Spiral(japaneseCubic, cubicParabola, clothoid) 과 PVI / ParaCurve 종단."""
 
-    def __init__(self, path: str, name: str | None = None, need_profile: bool = True):
-        root = _read_landxml(path); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
+    def __init__(self, path: str | ET.Element, name: str | None = None, need_profile: bool = True):
+        root = path if isinstance(path, ET.Element) else _read_landxml(path); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
         found = [a for a in root.iter(ns+'Alignment') if name is None or a.get('name') == name]
         if not found: raise ValueError('LandXML 에 Alignment 가 없습니다')
         if len(found) > 1: raise ValueError('LandXML 에 선형이 여러 개입니다. 이름을 지정하세요: ' + ', '.join(a.get('name', '') for a in found))

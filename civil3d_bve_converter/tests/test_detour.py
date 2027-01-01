@@ -1,0 +1,42 @@
+"""자선 분기: 본선이 옆 선로로 갈라졌다 돌아오는 구간 끼워넣기."""
+import contextlib, io, math, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT/'tests')]
+from civil3d_bve import apply_detours, convert, load_alignment
+from civil3d_bve.cli import main as cli
+from test_layout import Draw, save
+
+D = 5.64
+def station(name, n, e, a, out=1):
+    """본선 직선 위 점에서 갈라져 평행하게 가다가 돌아오는 역 도면의 본선. 역 밖은 짧다."""
+    d = Draw(name, n, e, a, 50.0).line(60); return d.arc(-165*out, D).line(40).arc(200*out, D).line(500).arc(200*out, D).line(40).arc(-165*out, D).line(80)
+
+class DetourTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup); self.dir = Path(tmp.name); self.xml = self.dir/'main.xml'; self.out = self.dir/'merged.xml'
+        m = Draw('본선', 500000, 200000, math.radians(40), 1000.0).line(500).mark().line(900).arc(600, 30).line(300).mark().line(900); self.main = m; save(self.xml, m.xml((30.0, 0.01)), Draw('딴것', 0, 0, 0).line(9).xml()); self.a = load_alignment(self.xml, '본선')
+    def drawn(self, mark, gap=0.0, out=1):
+        n, e, a = self.main.marks[mark]; p = self.dir/f'yard{mark}.xml'; save(p, station('본선', n-gap*math.sin(a), e+gap*math.cos(a), a, out).xml()); return p
+    def same(self, m, s, t):
+        for u, v in zip(self.a.plan(s), m.plan(t)): self.assertAlmostEqual(u, v, 6)
+        self.assertAlmostEqual(self.a.elevation(s), m.elevation(t), 6); self.assertAlmostEqual(self.a.display_station(s), m.display_station(t), 6)
+
+    def test_two_stations(self):
+        s2 = self.a.end-900; ds = apply_detours(self.xml, [(self.drawn(1, out=-1), s2+10, s2+780), (self.drawn(0, 0.03), 1510, 2285)], self.out, name='본선'); m = load_alignment(self.out); self.assertEqual(m.kinks, [])
+        x, y = ds; self.assertLess(x.start, y.start); self.assertLess(x.max_offset, -5); self.assertGreater(y.max_offset, 5); self.assertAlmostEqual(abs(x.gaps[0]), 0.03, 6); self.same(m, 1400, 1400)
+        self.same(m, 2600, 2600+x.length_change); self.same(m, self.a.end-5, self.a.end-5+x.length_change+y.length_change)
+        for p, q in zip(m.elements, m.elements[1:]): self.assertLess(math.dist(p[5], q[4]), 1e-6)
+        self.assertLess(convert(self.out).final['end_xy_m'], 1e-3)
+
+    def test_rejects(self):
+        p = self.drawn(0)
+        for d in ((p, 1700, 2285), (p, 1510, 1900), (p, 1505, 1520), (p, 10, 2285), (self.drawn(1), 1510, 2285)): self.assertRaises(ValueError, apply_detours, self.xml, [d], self.out, name='본선')
+        self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], p, name='본선'); self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)]*2, self.out, name='본선')
+
+    def test_cli(self):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            base = [str(self.xml), '-n', '본선', '--detour', str(self.drawn(0)), '1510', '2285']; self.assertEqual(cli([*base, '-o', str(self.dir/'o'/'평면선형')]), 0); self.assertEqual(cli(base), 1)
+        self.assertTrue((self.dir/'o'/'본선.xml').exists())
+
+if __name__ == '__main__': unittest.main()
