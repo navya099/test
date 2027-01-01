@@ -114,7 +114,8 @@ def _trim(main, sidings):
             P = P[:i+1]; P[-1].x = P[-1].y = 0.0; P[-1].inside = False; s.points = P if k else P[::-1]
 
 def _attach(fr: _Frames, main, sidings):
-    """부본선 밖으로 나간 첫/끝 노드는, 끝점이 본선이나 다른 부본선에 붙어 있으면 그 선로 위에 놓는다."""
+    """부본선 밖으로 나간 첫/끝 노드는, 끝점이 본선이나 다른 부본선에 붙어 있으면 그 선로 위에 놓는다.
+    두 부본선의 끝이 세 번째 선로 위에서 만나면, 서로가 아니라 그곳을 지나가는 선로에 붙인다."""
     fixes = []
     for s in sidings:
         for k in (0, -1):
@@ -124,7 +125,9 @@ def _attach(fr: _Frames, main, sidings):
             best = None
             for other in [None, *(o for o in sidings if o is not s)]:
                 ref = main.alignment if other is None else other.alignment; d = _distance(ref, n, e)
-                if d > CONNECT or (best and d >= best[0]): continue
+                if d > CONNECT: continue
+                if other is not None and min(math.hypot(*(a-b for a, b in zip(ref.plan(t), (n, e)))) for t in (ref.start, ref.end)) < 0.1: d += 0.1     # 끝끼리 만나는 선로는 나중에
+                if best and d >= best[0]: continue
                 if other is None: best = (d, 0.0, 0.0)
                 else:
                     q = next((q for q in other.points if q.track_position == p.track_position and q.inside), None)

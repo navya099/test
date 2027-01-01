@@ -66,6 +66,13 @@ class LayoutTest(unittest.TestCase):
             d = Draw('a', n-(4+off)*math.sin(a), e+(4+off)*math.cos(a), a).line(100).arc(-200, ANGLE).line(4/math.sin(math.radians(ANGLE))-2*t).arc(200, ANGLE).line(160); save(self.yard, d.xml()); s = convert_layout(self.r, self.yard).sidings[0]
             self.assertAlmostEqual(s.points[0].x, 4+off, 3); self.assertEqual(s.points[-1].x, 0); self.assertEqual(s.points[-1].track_position, 1675 if off else 1825)
 
+    def test_ends_meeting_on_through_track(self):
+        """본선에서 온 선로와 본선으로 가는 선로가 옆 선로 위에서 만나면, 둘 다 옆 선로에 붙는다."""
+        n, e, a = self.main.marks[0]; h = math.radians(ANGLE); L = 4.5/math.sin(h); up = Draw('가', n, e, a+h).line(L); down = Draw('나', *up.p, a-h).line(L)
+        side = Draw('옆', n-4.5*math.sin(a), e+4.5*math.cos(a), a).line(400); save(self.yard, up.xml(), down.xml(), side.xml()); u, d, t = convert_layout(self.r, self.yard).sidings
+        x = {p.track_position: p.x for p in t.points}
+        for p in (u.points[-1], d.points[0]): self.assertAlmostEqual(p.x, x[p.track_position], 6); self.assertAlmostEqual(p.x, 4.5, 2)
+
     def test_errors(self):
         d = Draw('먼곳', 510000, 200000, 0).line(50); save(self.yard, d.xml()); self.assertRaises(ValueError, convert_layout, self.r, self.yard)
         self.assertRaises(ValueError, convert_layout, self.r, self.xml); save(self.yard, branch('a', self.main.marks[0]).xml())
