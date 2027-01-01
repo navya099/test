@@ -540,7 +540,7 @@ class App(tk.Tk):
         ttk.Label(root,text='출력 Prefix').grid(row=3,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=3,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=3,column=2)
         opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=4,column=0,columnspan=3,sticky='ew',pady=10)
         ttk.Checkbutton(opt,text='.turn 보정 (곡선도 1 mm 이내, .switch 루트에는 사용 불가)',variable=self.use_turn).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
-        sel=ttk.Frame(opt); sel.pack(side='top',fill='x',pady=(0,8)); ttk.Label(sel,text='LandXML 선형').pack(side='left')
+        sel=ttk.Frame(opt); sel.pack(side='top',fill='x',pady=(0,8),before=opt.winfo_children()[0]); ttk.Label(sel,text='LandXML 선형').pack(side='left')
         self.names=ttk.Combobox(sel,textvariable=self.alignment,state='readonly',width=34); self.names.pack(side='left',padx=6)
         ttk.Label(sel,text='측점에 더할 값 (비우면 자동)').pack(side='left',padx=(14,0)); ttk.Entry(sel,textvariable=self.offset,width=10).pack(side='left',padx=6)
         bar=ttk.Frame(root); bar.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(0,8)); bar.columnconfigure(1,weight=1)
