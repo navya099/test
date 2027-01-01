@@ -89,6 +89,9 @@ def _splice_one(root, name, source, alt_name, start, end) -> Detour:
         if last: mid[-2] = _line(ns, alt.elements[k1-2][4], last[0][0])
     def station(i, p): x = main.elements[i]; a = main.plan_at(i, 0)[2]; return x[0]+(p[0]-x[4][0])*math.cos(a)+(p[1]-x[4][1])*math.sin(a)
     s0, s1 = station(i0, start_pt), station(i1, end_pt); x0, x1 = main.elements[i0], main.elements[i1]
+    # 정확히 겹친 도면의 직선이 본선 직선보다 길게 이어지면, 본선 직선의 끝에서 갈라지는 것으로 본다
+    if e0 and s0 > x0[0]+x0[1]+1e-6: mid.insert(0, _line(ns, x0[5], start_pt)); start_pt = x0[5]; s0 = x0[0]+x0[1]
+    if e1 and s1 < x1[0]-1e-6: mid.append(_line(ns, end_pt, x1[4])); end_pt = x1[4]; s1 = x1[0]
     if not (x0[0] < s0 <= x0[0]+x0[1]+1e-6 and x1[0]-1e-6 <= s1 < x1[0]+x1[1] and s0 < s1): raise ValueError(f'{label}: 갈라지거나 돌아오는 점이 본선 직선 밖입니다 ({s0:.2f}, {s1:.2f})')
     far = 0.0
     for k in range(k0+1, k1):

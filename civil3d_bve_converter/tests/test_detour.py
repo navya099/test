@@ -46,6 +46,18 @@ class DetourTest(unittest.TestCase):
             if gap: self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], self.out, name='본선')
         x, = apply_detours(self.xml, [(p, 1510, 2285)], self.out, name='본선'); m = load_alignment(self.out); self.assertEqual(m.kinks, []); self.assertAlmostEqual(x.start, 1560, 3); self.same(m, 2600, 2600+x.length_change)
 
+    def test_exact_line_runs_past_main_line(self):
+        """본선은 이미 굽었는데 도면은 직선으로 더 가거나, 본선이 직선이 되기 전에 도면이 먼저 직선이 되는 경우."""
+        m = self.main; R = 600; t = math.radians(30); k = 20.0; r = R-k/math.tan(t/2)     # 접선을 양쪽으로 k 씩 줄인 반경
+        n, e, a = m.marks[0]
+        q = self.dir/'s.xml'; d2 = Draw('본선', n, e, a, 50.0).line(900+k).arc(r, 10).arc(r, 10).arc(r, 10).line(k+100); save(q, d2.xml())
+        x, = apply_detours(self.xml, [(q, 2300, 2400+R*t+50)], self.out, name='본선'); g = load_alignment(self.out); self.assertAlmostEqual(x.start, 2400, 6); self.assertAlmostEqual(x.end, 2400+R*t, 2); self.assertEqual(g.kinks, [])
+        for u, v in zip(g.elements, g.elements[1:]): self.assertLess(math.dist(u[5], v[4]), 1e-5)
+        self.same_near(g, 2395, 2395); self.same_near(g, 2800, 2800+x.length_change)
+
+    def same_near(self, g, s, t):
+        for u, v in zip(self.a.plan(s), g.plan(t)): self.assertAlmostEqual(u, v, 2)
+
     def test_cli(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             base = [str(self.xml), '-n', '본선', '--detour', str(self.drawn(0)), '1510', '2285']; self.assertEqual(cli([*base, '-o', str(self.dir/'o'/'평면선형')]), 0); self.assertEqual(cli(base), 1)
