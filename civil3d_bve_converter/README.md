@@ -1,7 +1,7 @@
 # civil3d-bve
 
-Civil 3D 에서 내보낸 LandXML 선형을 openBVE 구문(`.curve` / `.pitch`)으로 변환한다.
-계산(`core`), 명령줄(`cli`), 화면(`gui`)이 나뉘어 있어 화면 없이도 쓸 수 있다. Python 3.10 이상, `numpy`, `scipy` 가 필요하다.
+Civil 3D 에서 내보낸 LandXML 선형을 openBVE 구문(`.curve` / `.pitch`)으로, 부본선은 `.rail` 로 변환한다.
+계산(`core`, 배선은 `layout`), 명령줄(`cli`), 화면(`gui`)이 나뉘어 있어 화면 없이도 쓸 수 있다. Python 3.10 이상, `numpy`, `scipy` 가 필요하다.
 
 ## 설치
 
@@ -47,6 +47,31 @@ civil3d-bve 선형.xml --json -q                    # 저장 없이 검증 결�
 
 `python -m civil3d_bve ...` 도 같다. 종료 코드는 0 성공, 1 변환 실패, 2 인자 오류다.
 
+## 배선 (부본선을 .rail 로)
+
+부본선을 선로마다 선형 하나로 그려 LandXML 로 내보낸다. 한 파일에 여러 선로가 있어도 되고, 본선이 섞여 있으면 건너뛴다.
+
+```python
+from civil3d_bve import convert, convert_layout
+
+r = convert('본선.xml', 'out/평면선형')
+y = convert_layout(r, '제천역.xml', 'out/배선.txt', first_rail=11, rails={'하부본선': 1})
+y.text          # .rail / .railend 구문
+y.sidings       # 선로별 name, rail, points(track_position, x, y), final(오차)
+```
+
+```bash
+civil3d-bve 본선.xml -o out/평면선형 --layout 제천역.xml --first-rail 11 --rail 하부본선=1
+```
+
+- 설계 본선이 아니라 BVE 로 옮긴 본선의 노드에서 재므로, 본선의 위치 오차가 부본선으로 옮겨 가지 않는다. **본선을 다시 변환하면 배선도 다시 만들어야 한다.**
+- openBVE 는 `.rail` 을 25 m 노드 사이에서 직선으로 잇는다. 리드곡선처럼 급한 곳은 노드 사이가 수십 cm 벗어나며, 값은 결과의 `노드 사이` 에 나온다.
+- 분기점이 노드에 맞지 않으면 바로 앞 노드에서 시작하고 바로 뒤 노드에서 끝낸다. 선형 끝이 본선이나 다른 부본선에 0.3 m 안으로 붙어 있으면 그 끝 노드를 그 선로 위에 놓고, 아니면 접선을 연장한다.
+- 부본선에 종단이 없으면 높이는 본선과 같게(Y=0) 둔다.
+- 선로는 본선과 반대 방향으로 그려도 된다.
+- 첫 `.rail` 에만 레일 오브젝트 번호(`rail_type`, 기본 0)를 쓴다.
+- 분기기 오브젝트, `.switch`, 승강장은 만들지 않는다.
+
 ## 화면
 
 ```bash
@@ -62,6 +87,7 @@ civil3d-bve-gui
 | `<이름>.txt` | `.curve` (`--turn` 이면 `.turn` 포함) |
 | `종단선형.txt` | `.pitch` |
 | `시작좌표.txt` | `With Route` 에 넣을 시작 좌표, 방위각, 표고 |
+| `배선.txt` | `.rail`, `.railend` (배선을 지정했을 때) |
 | `<이름>.csv` | 블록별 값. 도면 측점은 `DisplayStation` 열 |
 
 ## 지원 범위

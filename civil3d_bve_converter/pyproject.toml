@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "civil3d-bve"
-version = "1.0.0"
+version = "1.1.0"
 description = "Civil 3D LandXML 선형을 openBVE 구문으로 변환"
 readme = "README.md"
 requires-python = ">=3.10"

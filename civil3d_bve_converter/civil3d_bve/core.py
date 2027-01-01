@@ -85,7 +85,7 @@ def _read_landxml(path: str):
 class LandXMLAlignment:
     """LandXML 의 Line / Curve / Spiral(japaneseCubic, cubicParabola, clothoid) 과 PVI / ParaCurve 종단."""
 
-    def __init__(self, path: str, name: str | None = None):
+    def __init__(self, path: str, name: str | None = None, need_profile: bool = True):
         root = _read_landxml(path); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
         found = [a for a in root.iter(ns+'Alignment') if name is None or a.get('name') == name]
         if not found: raise ValueError('LandXML 에 Alignment 가 없습니다')
@@ -110,15 +110,15 @@ class LandXMLAlignment:
             d = math.degrees(wrap_rad(self.plan_at(i, 0)[2]-self.plan_at(i-1, self.elements[i-1][1])[2]))
             if abs(d) > 0.01: self.kinks.append((self.starts[i].item(), d))
         prof = list(al.iter(ns+'ProfAlign'))
-        if len(prof) != 1: raise ValueError(f'계획 종단(ProfAlign)이 1개여야 합니다 (현재 {len(prof)}개)')
-        self.pvi = []
-        for g in prof[0]:
+        if len(prof) > 1 or (need_profile and not prof): raise ValueError(f'계획 종단(ProfAlign)이 1개여야 합니다 (현재 {len(prof)}개)')
+        self.pvi = []                # need_profile=False 이고 종단이 없으면 비어 있다. 그때 elevation 은 쓸 수 없다
+        for g in prof[0] if prof else ():
             kind = g.tag[len(ns):]
             if kind not in ('PVI', 'ParaCurve'): raise ValueError(f'지원하지 않는 종단 요소: {kind}')
             a, z = (float(v) for v in g.text.split()[:2])
             self.pvi.append((a, z, float(g.get('length')) if kind == 'ParaCurve' else 0.0))
         self.pvs = np.array([p[0] for p in self.pvi]); self.notes = []
-        if self.pvi[0][0] > self.start+0.01 or self.pvi[-1][0] < self.end-0.01:
+        if self.pvi and (self.pvi[0][0] > self.start+0.01 or self.pvi[-1][0] < self.end-0.01):
             self.notes.append(f"{self.name}: 종단이 {self.pvi[0][0]:.2f}~{self.pvi[-1][0]:.2f} 뿐이고 평면은 {self.start:.2f}~{self.end:.2f} 입니다. 종단이 없는 구간은 끝 구배를 그대로 연장했습니다.")
         # 측점 파정: (내부 측점, 그 뒤 표시 측점, 증가 방향)
         self.equations = sorted((float(g.get('staInternal')), float(g.get('staAhead')), -1.0 if g.get('staIncrement') == 'decreasing' else 1.0) for g in al.findall(ns+'StaEquation'))

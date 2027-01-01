@@ -3,10 +3,12 @@
     from civil3d_bve import convert
     result = convert('선형.xml')                     # 파일을 쓰지 않는다
     result = convert(['8공구.xml', '9공구.xml'], 'out/평면선형')
+    layout = convert_layout(result, '배선.xml', 'out/배선.txt')     # 부본선을 .rail 로
 """
 from .core import (BLOCK, TOLERANCE, BVEBlock, BVENode, ConversionResult, JoinedAlignment, LandXMLAlignment,
                    alignment_names, convert, load_alignment)
+from .layout import LayoutResult, RailPoint, Siding, convert_layout
 
-__all__ = ['BLOCK', 'TOLERANCE', 'BVEBlock', 'BVENode', 'ConversionResult', 'JoinedAlignment', 'LandXMLAlignment',
-           'alignment_names', 'convert', 'load_alignment']
-__version__ = '1.0.0'
+__all__ = ['BLOCK', 'TOLERANCE', 'BVEBlock', 'BVENode', 'ConversionResult', 'JoinedAlignment', 'LandXMLAlignment', 'LayoutResult',
+           'RailPoint', 'Siding', 'alignment_names', 'convert', 'convert_layout', 'load_alignment']
+__version__ = '1.1.0'

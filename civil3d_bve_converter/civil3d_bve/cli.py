@@ -1,8 +1,10 @@
 """명령줄 실행: python -m civil3d_bve 선형.xml -o out/평면선형"""
 from __future__ import annotations
 import argparse, json, sys
+from pathlib import Path
 
 from .core import alignment_names, convert
+from .layout import convert_layout
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='civil3d-bve', description='Civil 3D LandXML 선형을 openBVE 구문(.curve/.pitch)으로 변환합니다.')
@@ -12,6 +14,10 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument('--offset', type=float, help='측점에 더할 값 (TrackPosition = 측점 + 값)')
     p.add_argument('--turn', action='store_true', help='.turn 보정 사용 (.switch 가 있는 루트에는 쓸 수 없음)')
     p.add_argument('--cant', type=float, default=0.0, help='.curve 에 쓸 캔트 [mm] (기본 0)')
+    p.add_argument('--layout', nargs='+', metavar='XML', help='배선 LandXML. 든 선형을 모두 .rail 로 바꿔 출력 폴더의 배선.txt 에 쓴다 (본선은 건너뜀)')
+    p.add_argument('--rail', action='append', default=[], metavar='이름=번호', help='선로의 .rail 번호 지정 (여러 번 쓸 수 있음)')
+    p.add_argument('--first-rail', type=int, default=1, metavar='N', help='지정하지 않은 선로에 차례로 붙일 첫 .rail 번호 (기본 1)')
+    p.add_argument('--rail-type', type=int, default=0, metavar='N', help='첫 .rail 에 쓸 레일 오브젝트 번호 (기본 0)')
     p.add_argument('--list', action='store_true', help='파일에 든 선형 이름만 출력')
     p.add_argument('--json', action='store_true', help='결과를 JSON 으로 표준출력에 출력')
     p.add_argument('-q', '--quiet', action='store_true', help='진행 상황을 출력하지 않음')
@@ -30,12 +36,25 @@ def main(argv: list[str] | None = None) -> int:
             else: [print(n if len(names) == 1 else f'{p}\t{n}') for p, found in names.items() for n in found]
             return 0
         r = convert(args.landxml, args.output, use_turn=args.turn, cant=args.cant, alignment_name=args.name, offset=args.offset, progress=log)
+        layout = None
+        if args.layout:
+            rails = {}
+            for item in args.rail:
+                name, sep, number = item.rpartition('=')
+                if not sep or not number.strip().isdigit(): raise ValueError(f'--rail 은 이름=번호 로 씁니다: {item}')
+                rails[name.strip()] = int(number)
+            layout = convert_layout(r, args.layout, Path(args.output).parent/'배선.txt' if args.output else None, first_rail=args.first_rail, rails=rails, rail_type=args.rail_type, progress=log)
+            r.warnings += layout.warnings
+            if layout.path: r.files['layout'] = layout.path
+        elif args.rail: raise ValueError('--rail 은 --layout 과 함께 씁니다')
     except (ValueError, RuntimeError, OSError) as e:
         print(f'오류: {e}', file=sys.stderr); return 1
     if args.json:
-        print(json.dumps({'validation': r.final, 'offset': r.offset, 'first_track_position': r.blocks[0].track_position, 'warnings': r.warnings, 'files': r.files}, default=lambda x: x.item()))
+        print(json.dumps({'validation': r.final, 'offset': r.offset, 'first_track_position': r.blocks[0].track_position, 'warnings': r.warnings, 'files': r.files,
+                          'layout': [{'name': s.name, 'rail': s.rail, 'start': s.points[0].track_position, 'end': s.points[-1].track_position, **s.final} for s in layout.sidings] if layout else None}, default=lambda x: x.item()))
     else:
         print(r.summary())
+        if layout: print(layout.summary())
         for path in r.files.values(): print(path)
         for w in r.warnings: print('경고: '+w, file=sys.stderr)
     return 0
