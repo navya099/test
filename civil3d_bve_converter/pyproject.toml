@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civil3d-bve"
+version = "1.0.0"
+description = "Civil 3D LandXML 선형을 openBVE 구문으로 변환"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy"]
+
+[project.scripts]
+civil3d-bve = "civil3d_bve.cli:main"
+
+[project.gui-scripts]
+civil3d-bve-gui = "civil3d_bve.gui:main"
+
+[tool.setuptools]
+packages = ["civil3d_bve"]
