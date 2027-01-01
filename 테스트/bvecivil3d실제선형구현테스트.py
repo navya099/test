@@ -1,15 +1,30 @@
 #!/usr/bin/env python3
-"""Civil 3D -> BVE alignment conversion core (UI independent)."""
+"""Civil 3D -> openBVE 선형 변환 (UI 독립 코어 + Tk GUI).
+
+입력 (정확도 순)
+  1. LandXML (.xml)           : 선형 요소를 해석적으로 계산. 좌표 반올림/보간 오차가 없다.
+  2. PROFCOORD.lsp CSV        : 1 m 간격 권장. 점 사이는 접선을 쓰는 3차 에르미트 보간.
+  3. 수평 증분측점 + 종단 보고서 : 기존 입력. 간격이 넓으면 그만큼 부정확하다.
+
+방식 (openBVE 는 25 m 블록마다 원호 하나, 구배 하나만 가진다)
+  use_turn=True  : 블록마다 원호의 현을 다음 선형점에 맞추고 남는 방위각은 .turn 으로 보정한다.
+                   모든 25 m 노드가 선형 위에 놓인다.
+                   openBVE 는 .turn 과 .switch 가 한 루트에 같이 있으면 로딩을 거부한다.
+  use_turn=False : .curve 만 사용. 방위각이 연속이라 완화곡선 없는 접속부는 cm 단위로 어긋난다.
+"""
 from __future__ import annotations
 import csv, math, re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence
 import numpy as np
-from scipy.optimize import minimize
 
 BLOCK = 25.0
-EPS_TURN = math.radians(1.0 / 3600.0)
+TOLERANCE = 0.001       # 목표 오차 [m]
+SHAPE_EPS = 1e-4        # 블록 안 처짐이 이보다 작으면 직선으로 본다 [m]
+TURN_DEADBAND = 2e-4    # 다음 노드의 횡오차가 이보다 작으면 .turn 을 쓰지 않는다 [m]
+R_DIGITS, PITCH_DIGITS, TURN_DIGITS = 6, 6, 9   # 파일에 쓰는 소수 자릿수
 
 @dataclass
 class C3DPoint:
@@ -24,22 +39,25 @@ class BVENode:
 class BVEBlock:
     track_position: float; c3d_station: float; radius: float; pitch: float
     target_n: float; target_e: float; target_z: float; target_bearing_deg: float
+    turn: float = 0.0
 
 @dataclass
 class ConversionResult:
     nodes: list[BVENode]
     blocks: list[BVEBlock]
-    baseline: dict
     final: dict
     csv_path: str
     curve_path: str
     pitch_path: str
+    header_path: str
+    warnings: list[str]
 
 ProgressCallback = Callable[[str], None]
 
-def wrap_rad(x: float) -> float:
+def wrap_rad(x):
     return (x + math.pi) % (2 * math.pi) - math.pi
 
+# ---------------------------------------------------------------- 입력 파싱
 def parse_station(v) -> float:
     s = str(v).strip().replace(',', '')
     if '+' in s:
@@ -60,17 +78,32 @@ def parse_bearing(v) -> float:
 def _rows(path: str):
     p = Path(path)
     if p.suffix.lower() == '.csv':
-        for enc in ('utf-8-sig', 'cp949', 'utf-8'):
+        for enc in ('utf-8-sig', 'cp949'):
             try:
                 with p.open(encoding=enc, newline='') as f: return list(csv.reader(f))
             except UnicodeDecodeError: pass
-        raise ValueError(f'Cannot decode {p}')
+        # PROFCOORD 의 도(°) 기호만 깨진 파일. 숫자 열은 모두 ASCII 라 안전하다.
+        with p.open(encoding='cp949', errors='replace', newline='') as f: return list(csv.reader(f))
     if p.suffix.lower() == '.xls':
         try: import xlrd
         except ImportError as e: raise RuntimeError('Legacy .XLS input requires xlrd. Install: pip install xlrd') from e
         sh = xlrd.open_workbook(str(p)).sheet_by_index(0)
         return [sh.row_values(i) for i in range(sh.nrows)]
     raise ValueError('Input must be .csv or legacy .xls')
+
+PROFCOORD_COLUMNS = ('Real_Station', 'Easting', 'Northing', 'Elevation', 'Tangent(Rad)')
+
+def load_profcoord(path: str) -> list[C3DPoint] | None:
+    """PROFCOORD.lsp 출력. 그 형식이 아니면 None."""
+    rows = _rows(path)
+    names = [str(x).strip() for x in rows[0]] if rows else []
+    if not all(c in names for c in PROFCOORD_COLUMNS): return None
+    s, e, n, z, a = (names.index(c) for c in PROFCOORD_COLUMNS); out = []
+    for line, r in enumerate(rows[1:], 2):
+        if not any(r): continue
+        try: out.append(C3DPoint(float(r[s]), float(r[n]), float(r[e]), math.degrees(float(r[a])), float(r[z])))
+        except (ValueError, IndexError) as ex: raise ValueError(f'{Path(path).name} {line}행을 읽을 수 없습니다: {r}') from ex
+    return out
 
 def load_horizontal(path: str):
     rows = _rows(path); hdr = None
@@ -97,109 +130,290 @@ def load_vertical(path: str):
     return out
 
 def combine(horizontal, vertical) -> list[C3DPoint]:
-    hs=np.array([x[0] for x in horizontal]); vs=np.array([x[0] for x in vertical]); vz=np.array([x[1] for x in vertical])
-    lo=max(hs[0],vs[0]); hi=min(hs[-1],vs[-1]); out=[]
-    for s,n,e,a in horizontal:
-        if lo-1e-9 <= s <= hi+1e-9: out.append(C3DPoint(s,n,e,a,float(np.interp(s,vs,vz))))
+    vs=np.array([x[0] for x in vertical]); vz=np.array([x[1] for x in vertical])
+    lo=max(horizontal[0][0],vs[0]); hi=min(horizontal[-1][0],vs[-1])
+    out=[C3DPoint(s,n,e,a,float(np.interp(s,vs,vz))) for s,n,e,a in horizontal if lo-1e-9 <= s <= hi+1e-9]
     if len(out)<2: raise ValueError('No common station range')
     return out
 
-def resample_bve(points: Sequence[C3DPoint], block=BLOCK) -> list[BVENode]:
-    S=np.array([p.station for p in points]); N=np.array([p.northing for p in points]); E=np.array([p.easting for p in points]); Z=np.array([p.elevation for p in points]); A=np.unwrap(np.radians([p.bearing_deg for p in points]))
-    dS=np.diff(S); dZ=np.diff(Z); D=np.r_[0.0,np.cumsum(np.hypot(dS,dZ))]
-    Dj=np.arange(0.0,math.floor(D[-1]/block)*block+1e-9,block); Sj=np.interp(Dj,D,S)
-    return [BVENode(float(d),float(s),float(np.interp(s,S,N)),float(np.interp(s,S,E)),float(np.interp(s,S,Z)),float(np.degrees(np.interp(s,S,A))%360)) for d,s in zip(Dj,Sj)]
+# ---------------------------------------------------------------- 기준 선형
+# plan(s) -> (northing, easting, bearing[rad]),  elevation(s) -> z
+# 시종점 밖은 접선/마지막 구배로 연장한다 (마지막 블록이 종점을 넘어가기 때문).
+class SampledAlignment:
+    def __init__(self, points: Sequence[C3DPoint]):
+        if len(points) < 2: raise ValueError('선형 점이 2개 이상 필요합니다')
+        self.S=np.array([p.station for p in points]); self.N=np.array([p.northing for p in points]); self.E=np.array([p.easting for p in points])
+        self.Z=np.array([p.elevation for p in points]); self.A=np.unwrap(np.radians([p.bearing_deg for p in points]))
+        if np.any(np.diff(self.S) <= 0): raise ValueError('측점이 증가하지 않는 행이 있습니다')
+        self.start, self.end = float(self.S[0]), float(self.S[-1])
+        self.max_step = float(np.diff(self.S).max())
 
-def derive_blocks(nodes: Sequence[BVENode]) -> list[BVEBlock]:
-    out=[]
-    for a,b in zip(nodes[:-1],nodes[1:]):
-        ds=b.c3d_station-a.c3d_station; dz=b.elevation-a.elevation; pitch=dz/ds
-        turn=wrap_rad(math.radians(b.bearing_deg-a.bearing_deg))
-        radius=0.0 if abs(turn)<EPS_TURN else ds/turn
-        out.append(BVEBlock(a.track_position,a.c3d_station,radius,pitch,a.northing,a.easting,a.elevation,a.bearing_deg))
-    return out
+    def plan(self, s):
+        if s <= self.start or s >= self.end:
+            i = 0 if s <= self.start else -1; d = s - self.S[i]; a = self.A[i]
+            return self.N[i]+d*math.cos(a), self.E[i]+d*math.sin(a), a
+        i = int(np.searchsorted(self.S, s, side='right')) - 1
+        h = self.S[i+1]-self.S[i]; t = (s-self.S[i])/h
+        h01 = t*t*(3-2*t); h10 = t*(1-t)**2*h; h11 = -t*t*(1-t)*h
+        d01 = 6*t*(1-t)/h; d10 = (1-t)*(1-3*t); d11 = t*(3*t-2)
+        v=[]; d=[]
+        for P, f in ((self.N, math.cos), (self.E, math.sin)):
+            dp = P[i+1]-P[i]; m0 = f(self.A[i]); m1 = f(self.A[i+1])
+            v.append(P[i]+h01*dp+h10*m0+h11*m1); d.append(d01*dp+d10*m0+d11*m1)
+        return float(v[0]), float(v[1]), math.atan2(d[1], d[0])
 
-def integrate(nodes: Sequence[BVENode], blocks: Sequence[BVEBlock], block=BLOCK):
-    n,e,z=nodes[0].northing,nodes[0].easting,nodes[0].elevation; th=math.radians(nodes[0].bearing_deg); rec=[(0.0,n,e,z,math.degrees(th)%360)]
+    def elevation(self, s):
+        S, Z = self.S, self.Z
+        i = min(max(int(np.searchsorted(S, s, side='right')) - 1, 0), len(S)-2)
+        return float(Z[i] + (s-S[i])*(Z[i+1]-Z[i])/(S[i+1]-S[i]))
+
+class LandXMLAlignment:
+    """LandXML 의 Line / Curve / Spiral(japaneseCubic) 과 PVI / ParaCurve 종단."""
+    max_step = 0.0
+
+    def __init__(self, path: str, name: str | None = None):
+        root = ET.parse(path).getroot(); ns = root.tag[:root.tag.index('}')+1] if root.tag[0] == '{' else ''
+        found = [a for a in root.iter(ns+'Alignment') if name is None or a.get('name') == name]
+        if not found: raise ValueError('LandXML 에 Alignment 가 없습니다')
+        if len(found) > 1: raise ValueError('LandXML 에 선형이 여러 개입니다. 하나만 내보내세요: ' + ', '.join(a.get('name', '') for a in found))
+        al = found[0]; s = self.start = float(al.get('staStart')); self.elements = []
+        pt = lambda g, tag: tuple(float(v) for v in g.find(ns+tag).text.split()[:2])
+        for g in al.find(ns+'CoordGeom'):
+            kind = g.tag[len(ns):]
+            if kind not in ('Line', 'Curve', 'Spiral'): raise ValueError(f'지원하지 않는 평면 요소: {kind}')
+            L = float(g.get('length')); rot = 1 if g.get('rot') == 'cw' else -1; P, Q = pt(g, 'Start'), pt(g, 'End')
+            if kind == 'Line': data = ()
+            elif kind == 'Curve': data = (float(g.get('radius')), pt(g, 'Center'))
+            else:
+                if g.get('spiType') != 'japaneseCubic': raise ValueError(f"지원하지 않는 완화곡선: {g.get('spiType')}")
+                entry = g.get('radiusStart') == 'INF'
+                if not entry and g.get('radiusEnd') != 'INF': raise ValueError('원곡선 사이 완화곡선은 지원하지 않습니다')
+                data = (float(g.get('radiusEnd' if entry else 'radiusStart')), float(g.get('totalX')), pt(g, 'PI'), entry)
+            self.elements.append((s, L, kind, rot, P, Q, data)); s += L
+        self.end = s; self.starts = np.array([e[0] for e in self.elements])
+        prof = list(al.iter(ns+'ProfAlign'))
+        if len(prof) != 1: raise ValueError(f'계획 종단(ProfAlign)이 1개여야 합니다 (현재 {len(prof)}개)')
+        self.pvi = []
+        for g in prof[0]:
+            kind = g.tag[len(ns):]
+            if kind not in ('PVI', 'ParaCurve'): raise ValueError(f'지원하지 않는 종단 요소: {kind}')
+            a, z = (float(v) for v in g.text.split()[:2])
+            self.pvi.append((a, z, float(g.get('length')) if kind == 'ParaCurve' else 0.0))
+        self.pvs = np.array([p[0] for p in self.pvi])
+
+    @staticmethod
+    def _cubic(R, X, d):
+        """3차포물선 y=x^3/(6RX) 의 시점에서 길이 d 인 점.
+        Civil 3D 는 길이를 x + x^5/(40 R^2 X^2) 로 자른 급수로 계산한다 (1 m 추출 좌표와 대조해 확인)."""
+        c = 1/(2*R*X); x = d
+        for _ in range(8): x -= (x + c*c*x**5/10 - d) / (1 + c*c*x**4/2)
+        return x, c*x**3/3, math.atan(c*x*x)
+
+    def plan(self, s):
+        i = min(max(int(np.searchsorted(self.starts, s, side='right')) - 1, 0), len(self.elements)-1)
+        s0, L, kind, rot, P, Q, data = self.elements[i]; d = s - s0
+        if d < 0 or d > L:          # 시종점 밖 접선 연장
+            c = min(max(d, 0.0), L); n, e, a = self.plan_at(i, c)
+            return n+(d-c)*math.cos(a), e+(d-c)*math.sin(a), a
+        return self.plan_at(i, d)
+
+    def plan_at(self, i, d):
+        _, L, kind, rot, P, Q, data = self.elements[i]
+        if kind == 'Line':
+            a = math.atan2(Q[1]-P[1], Q[0]-P[0]); return P[0]+d*math.cos(a), P[1]+d*math.sin(a), a
+        if kind == 'Curve':
+            R, C = data; a = math.atan2(P[1]-C[1], P[0]-C[0]) + rot*d/R; r = math.hypot(P[0]-C[0], P[1]-C[1])
+            return C[0]+r*math.cos(a), C[1]+r*math.sin(a), a+rot*math.pi/2
+        R, X, PI, entry = data
+        if entry: O = P; a = math.atan2(PI[1]-P[1], PI[0]-P[0]); x, y, t = self._cubic(R, X, d)
+        else: O = Q; a = math.atan2(Q[1]-PI[1], Q[0]-PI[0]); x, y, t = self._cubic(R, X, L-d); x, t = -x, -t
+        return O[0]+x*math.cos(a)-rot*y*math.sin(a), O[1]+x*math.sin(a)+rot*y*math.cos(a), a+rot*t
+
+    def elevation(self, s):
+        p = self.pvi; i = min(max(int(np.searchsorted(self.pvs, s, side='right')) - 1, 0), len(p)-2)
+        g = lambda j: (p[j+1][1]-p[j][1])/(p[j+1][0]-p[j][0]); z = p[i][1] + (s-p[i][0])*g(i)
+        for j in (i, i+1):          # 종곡선 종거
+            half = p[j][2]/2
+            if half and 0 < j < len(p)-1 and abs(s-p[j][0]) < half: z += (g(j)-g(j-1))*(half-abs(s-p[j][0]))**2/(4*half)
+        return z
+
+def load_alignment(path: str, vertical_path: str = ''):
+    if Path(path).suffix.lower() in ('.xml', '.landxml'): return LandXMLAlignment(path)
+    points = load_profcoord(path) if Path(path).suffix.lower() == '.csv' else None
+    if points is None:
+        if not vertical_path: raise ValueError('수평 보고서 입력에는 종단 보고서도 필요합니다')
+        points = combine(load_horizontal(path), load_vertical(vertical_path))
+    return SampledAlignment(points)
+
+# ---------------------------------------------------------------- openBVE 블록 계산
+def run_length(pitch): return BLOCK / math.sqrt(1.0 + pitch*pitch)
+
+def arc(radius, run):
+    """(현 길이, 반 회전각). openBVE ApplyRouteData 와 같은 식이라 큰 반경의 부동소수 오차까지 같다."""
+    if radius == 0.0: return run, 0.0
+    b = run/abs(radius); return math.sqrt(2.0*radius*radius*(1.0-math.cos(b))), math.copysign(0.5*b, radius)
+
+def to_radius(k):
+    """곡률 -> 파일에 적힐 반경. 처짐 1e-6 m 이하의 초대반경은 openBVE 계산이 불안정하므로 직선."""
+    return 0.0 if abs(k)*BLOCK*BLOCK/8 < 1e-6 else round(1.0/k, R_DIGITS)
+
+def to_pitch(g): return round(g*1000, PITCH_DIGITS)/1000
+
+def integrate(n, e, z, bearing, blocks: Sequence[BVEBlock]):
+    """openBVE 와 같은 순서로 적분한 노드 [(track, n, e, z, 방위각[rad])]. 방위각은 그 노드의 .turn 적용 전."""
+    th = bearing; rec = [(blocks[0].track_position, n, e, z, th)]
     for b in blocks:
-        s=block/math.sqrt(1+b.pitch*b.pitch); h=s*b.pitch
-        if b.radius:
-            turn=s/b.radius; chord=2*abs(b.radius)*math.sin(abs(turn)/2); th_mid=th+turn/2
-            n+=math.cos(th_mid)*chord; e+=math.sin(th_mid)*chord; th+=turn
-        else: n+=math.cos(th)*s; e+=math.sin(th)*s
-        z+=h; rec.append((b.track_position+block,n,e,z,math.degrees(th)%360))
+        th += math.atan(b.turn); run = run_length(b.pitch); c, a = arc(b.radius, run)
+        th += a; n += math.cos(th)*c; e += math.sin(th)*c; th += a; z += run*b.pitch
+        rec.append((b.track_position+BLOCK, n, e, z, th))
     return rec
 
-def curve_groups(blocks: Sequence[BVEBlock]):
-    groups=[]; start=None; sign=0
-    for i,b in enumerate(blocks):
-        s=0 if b.radius==0 else (1 if b.radius>0 else -1)
-        if s and start is None: start=i; sign=s
-        elif start is not None and s!=sign:
-            groups.append((start,i-1)); start=i if s else None; sign=s
-    if start is not None: groups.append((start,len(blocks)-1))
-    return groups
+def _next_station(al, s, z):
+    """측점 s, 표고 z 에서 한 블록 나간 점의 (측점, 구배). 표고가 계획고와 일치하는 구배를 쓴다."""
+    g = 0.0
+    for _ in range(4):
+        t = s + run_length(g); g = to_pitch((al.elevation(t)-z)/run_length(g))
+    return s + run_length(g), g
 
-def optimize_radii(nodes: Sequence[BVENode], blocks: list[BVEBlock], end_weight=200.0, regularization=1e-4, progress: ProgressCallback|None=None):
-    groups=curve_groups(blocks)
-    for gi,(a,b) in enumerate(groups,1):
-        if progress: progress(f'곡선 최적화 {gi}/{len(groups)}  Track {blocks[a].track_position:g}~{blocks[b].track_position+BLOCK:g} m')
-        pre=integrate(nodes[:a+1],blocks[:a])[-1] if a else (0,nodes[0].northing,nodes[0].easting,nodes[0].elevation,nodes[0].bearing_deg)
-        _,n0,e0,_,deg0=pre; idx=list(range(a,b+1)); svals=np.array([BLOCK/math.sqrt(1+blocks[i].pitch**2) for i in idx])
-        k0=np.array([svals[j]/blocks[i].radius for j,i in enumerate(idx)]); total=float(k0.sum())
-        def f(k):
-            n,e,th=n0,e0,math.radians(deg0); val=0.0
-            for j,i in enumerate(idx):
-                turn=k[j]; chord=svals[j] if abs(turn)<1e-12 else 2*(svals[j]/abs(turn))*math.sin(abs(turn)/2)
-                tm=th+turn/2; n+=math.cos(tm)*chord; e+=math.sin(tm)*chord; th+=turn
-                q=nodes[i+1]; err=(n-q.northing)**2+(e-q.easting)**2; val+=err*(end_weight if i==b else 1.0)
-            return val+regularization*float(np.sum((k-k0)**2))
-        cons={'type':'eq','fun':lambda k: float(np.sum(k)-total)}
-        sol=minimize(f,k0,method='SLSQP',constraints=[cons],options={'maxiter':300,'ftol':1e-12})
-        if sol.success:
-            for j,i in enumerate(idx): blocks[i].radius=0.0 if abs(sol.x[j])<EPS_TURN else svals[j]/sol.x[j]
-        elif progress: progress(f'경고: 곡선 {gi} 최적화 실패 - {sol.message}')
-    return blocks
+def _shape_curvature(al, s0, s1):
+    """[s0,s1] 의 선형 모양에 최소제곱으로 가장 가까운 원호 곡률."""
+    n0, e0, _ = al.plan(s0); n1, e1, _ = al.plan(s1); c = math.hypot(n1-n0, e1-e0); cn, ce = (n1-n0)/c, (e1-e0)/c
+    num = den = big = 0.0
+    for j in range(1, 20):
+        n, e, _ = al.plan(s0+(s1-s0)*j/20); u = (n-n0)*cn+(e-e0)*ce; f = -(n-n0)*ce+(e-e0)*cn
+        g = -u*(c-u)/2; num += f*g; den += g*g; big = max(big, abs(f))
+    return 0.0 if big < SHAPE_EPS else num/den
 
-def validation(nodes, blocks):
-    rec=integrate(nodes,blocks); errs=[]; aerrs=[]
-    for r,q in zip(rec,nodes):
-        errs.append(math.hypot(r[1]-q.northing,r[2]-q.easting)); aerrs.append(abs(math.degrees(wrap_rad(math.radians(r[4]-q.bearing_deg)))))
-    im=int(np.argmax(errs))
-    return {'max_xy_m':max(errs),'max_xy_track_position':nodes[im].track_position,'rms_xy_m':float(np.sqrt(np.mean(np.square(errs)))),'max_bearing_deg':max(aerrs),'end_xy_m':errs[-1]}
+def build_turn_blocks(al) -> list[BVEBlock]:
+    """노드마다 실제 적분 위치에서 다시 조준하므로 반올림 오차가 누적되지 않는다."""
+    s = al.start; n, e, th = al.plan(s); z = al.elevation(s); th = math.radians(round(math.degrees(th), 9)); out = []
+    while s < al.end - 1e-6:
+        t, g = _next_station(al, s, z); run = run_length(g)
+        radius = to_radius(_shape_curvature(al, s, t)); c, a = arc(radius, run)
+        for _ in range(3):          # 현 길이와 같은 거리의 선형점
+            tn, te, ta = al.plan(t); t -= (math.hypot(tn-n, te-e)-c) / math.cos(wrap_rad(math.atan2(te-e, tn-n)-ta))
+        tn, te, _ = al.plan(t); miss = wrap_rad(math.atan2(te-e, tn-n) - a - th)
+        turn = round(math.tan(miss), TURN_DIGITS) if abs(miss)*c > TURN_DEADBAND else 0.0
+        p = al.plan(s); b = BVEBlock(len(out)*BLOCK, s, radius, g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360, turn)
+        out.append(b); _, n, e, z, th = integrate(n, e, z, th, [b])[1]
+        s = _project(al, n, e, t)
+    return out
 
-def write_csv(path,nodes,blocks):
+def _project(al, n, e, s):
+    """점을 선형에 수직으로 내린 측점."""
+    for _ in range(4):
+        pn, pe, a = al.plan(s); s += (n-pn)*math.cos(a)+(e-pe)*math.sin(a)
+    return s
+
+CURVE_ONLY_WEIGHT = 0.1     # 횡오차 1 mm 의 벌점 (곡률이 설계에서 1e-4 /m 벗어나면 1)
+WINDOW, COMMIT = 60, 10     # 내다보는 블록 수 / 그중 확정하는 블록 수
+
+def _plan_curvature(run, kr, y, psi, bow):
+    """앞쪽 블록들의 곡률. 횡오차와 (설계 곡률에서 벗어난 양)의 가중 절댓값 합을 선형계획법으로 최소화.
+    노드 오차만 0 으로 만들면 접속부 뒤 직선이 R±1000 으로 지그재그가 되므로 곡률 이탈에 벌점을 준다.
+    bow: 블록 평균 곡률로 달렸을 때 블록 끝에서 생기는 횡오차 (곡률이 블록 안에서 변하기 때문)."""
+    import scipy.sparse as sp
+    from scipy.optimize import linprog
+    n = len(kr); K, Y = 1e-4, 1e-3          # 변수 배율: 곡률 1e-4 /m, 횡오차 mm, 방위각 mrad
+    H = sp.diags(run); D = sp.diags([-np.ones(n), np.ones(n)], [0, 1], shape=(n, n+1)); A0 = sp.diags([np.ones(n)], [0], shape=(n, n+1))
+    M = sp.diags([0.5*run*kr**2]*2, [0, 1], shape=(n, n+1)); I, J = sp.eye(n), sp.eye(n+1)
+    first = sp.csr_matrix(([1.0], ([0], [0])), shape=(1, n+1))
+    # 변수: 곡률 이탈 x(n), 횡오차 y(n+1), 방위각오차 psi(n+1), |x|, |y|.   y' = psi,  psi' = x - kr^2 y
+    eq = sp.bmat([[-(H@H)*(K/Y/2), D, -H@A0], [-H*(K/Y), M, D], [None, first, None], [None, None, first]])
+    eq = sp.hstack([eq, sp.csr_matrix((eq.shape[0], 2*n+1))])
+    ub = sp.bmat([[I, None, sp.csr_matrix((n, n+1)), -I, None], [-I, None, None, -I, None], [None, J, None, None, -J], [None, -J, None, None, -J]])
+    sol = linprog(np.r_[np.zeros(3*n+2), np.ones(n), np.full(n+1, CURVE_ONLY_WEIGHT)], A_ub=ub.tocsr(), b_ub=np.zeros(ub.shape[0]),
+                  A_eq=eq.tocsr(), b_eq=np.r_[bow/Y, np.zeros(n), y/Y, psi/Y], bounds=[(None, None)]*(3*n+2)+[(0, None)]*(2*n+1), method='highs')
+    if sol.status: raise RuntimeError(f'곡률 최적화 실패: {sol.message}')
+    return kr + sol.x[:n]*K
+
+def build_curve_blocks(al, progress: ProgressCallback | None = None) -> list[BVEBlock]:
+    """.curve 만 사용. COMMIT 블록마다 실제 적분 위치에서 다시 계획하므로 오차가 누적되지 않는다."""
+    s = al.start; n, e, th = al.plan(s); z = al.elevation(s); th = math.radians(round(math.degrees(th), 9)); out = []
+    while s < al.end - 1e-6:
+        S=[s]; run=[]; zz=z
+        for _ in range(WINDOW):
+            t, g = _next_station(al, S[-1], zz); S.append(t); run.append(run_length(g)); zz += run[-1]*g
+        T = np.array([al.plan(x) for x in S]); run = np.array(run); d = wrap_rad(np.diff(T[:, 2])); kr = d/run; kr[np.abs(kr) < 1e-8] = 0.0
+        # 블록 현의 방향이 양 끝 방위각의 평균과 다른 만큼이 bow
+        bow = -run*wrap_rad(np.arctan2(np.diff(T[:, 1]), np.diff(T[:, 0])) - T[:-1, 2] - d/2)
+        y = -(n-T[0, 0])*math.sin(T[0, 2]) + (e-T[0, 1])*math.cos(T[0, 2])
+        for k in _plan_curvature(run, kr, y, wrap_rad(th-T[0, 2]), bow)[:COMMIT]:
+            if s >= al.end - 1e-6: break
+            t, g = _next_station(al, s, z); p = al.plan(s)
+            b = BVEBlock(len(out)*BLOCK, s, to_radius(k), g, p[0], p[1], al.elevation(s), math.degrees(p[2])%360)
+            out.append(b); _, n, e, z, th = integrate(n, e, z, th, [b])[1]; s = _project(al, n, e, t)
+        if progress and len(out) % 200 == 0: progress(f'  Track {len(out)*BLOCK:g} m')
+    return out
+
+# ---------------------------------------------------------------- 출력 / 검증
+def write_csv(path,blocks):
     with open(path,'w',newline='',encoding='utf-8-sig') as f:
-        w=csv.writer(f); w.writerow(['TrackPosition','C3DStation','Radius','Pitch','TargetNorthing','TargetEasting','TargetElevation','TargetBearing'])
-        for b in blocks: w.writerow([f'{b.track_position:.3f}',f'{b.c3d_station:.6f}',f'{b.radius:.6f}',f'{b.pitch:.9f}',f'{b.target_n:.4f}',f'{b.target_e:.4f}',f'{b.target_z:.4f}',f'{b.target_bearing_deg:.9f}'])
+        w=csv.writer(f); w.writerow(['TrackPosition','C3DStation','Radius','Pitch','TargetNorthing','TargetEasting','TargetElevation','TargetBearing','Turn'])
+        for b in blocks: w.writerow([f'{b.track_position:.3f}',f'{b.c3d_station:.6f}',f'{b.radius:.6f}',f'{b.pitch:.9f}',f'{b.target_n:.4f}',f'{b.target_e:.4f}',f'{b.target_z:.4f}',f'{b.target_bearing_deg:.9f}',f'{b.turn:.9f}'])
+
+def write_header(path, al):
+    """With Route 에 넣을 시작 좌표. .Direction 은 수학각(동=0, 반시계)."""
+    n, e, a = al.plan(al.start)
+    with open(path,'w',encoding='utf-8') as f:
+        f.write(f'.PositionX {e:.6f}\n.PositionY {n:.6f}\n.Direction {(90-math.degrees(a))%360:.9f}\n.Elevation {al.elevation(al.start):.6f}\n')
 
 def write_curve(path,blocks,cant=0.0):
     with open(path,'w',encoding='utf-8') as f:
         for b in blocks:
-            r=0.0 if abs(b.radius)>1e12 else b.radius
-            f.write(f'{b.track_position:g},.curve {r:.6f};{cant:g};\n')
+            f.write(f'{b.track_position:g},.curve {b.radius:.{R_DIGITS}f};{cant:g};\n')
+            if b.turn: f.write(f'{b.track_position:g},.turn {b.turn:.{TURN_DIGITS}f};\n')
 
 def write_pitch(path,blocks):
     with open(path,'w',encoding='utf-8') as f:
-        for b in blocks: f.write(f'{b.track_position:g},.pitch {b.pitch*1000:.6f};\n')
+        for b in blocks: f.write(f'{b.track_position:g},.pitch {b.pitch*1000:.{PITCH_DIGITS}f};\n')
 
-def convert(horizontal_path: str, vertical_path: str, output_prefix: str, optimize: bool=True, cant: float=0.0, progress: ProgressCallback|None=None) -> ConversionResult:
-    def msg(s):
-        if progress: progress(s)
-    msg('수평 보고서 읽는 중...'); horizontal=load_horizontal(horizontal_path)
-    msg('종단 보고서 읽는 중...'); vertical=load_vertical(vertical_path)
-    msg('C3D 데이터 결합 및 25 m BVE 체인리지 재샘플링...'); pts=combine(horizontal,vertical); nodes=resample_bve(pts); blocks=derive_blocks(nodes)
-    msg('Baseline 검증...'); before=validation(nodes,blocks)
-    if optimize:
-        msg('Radius 최적화 시작...'); blocks=optimize_radii(nodes,blocks,progress=progress)
-    msg('최종 검증...'); after=validation(nodes,blocks)
+def read_output(header_path, curve_path, pitch_path):
+    """저장한 파일을 다시 읽어 (시작 좌표, 블록) 을 만든다. 검증은 메모리 값이 아니라 파일로 한다."""
+    head = {k.lower(): float(v) for k, v in (l.split() for l in Path(header_path).read_text(encoding='utf-8').splitlines())}; by = {}
+    for path in (curve_path, pitch_path):
+        for line in Path(path).read_text(encoding='utf-8').splitlines():
+            pos, cmd = line.split(',', 1); name, value = cmd.split(None, 1)
+            b = by.setdefault(float(pos), BVEBlock(float(pos), 0, 0, 0, 0, 0, 0, 0)); v = float(value.split(';')[0])
+            if name == '.curve': b.radius = v
+            elif name == '.turn': b.turn = v
+            else: b.pitch = 0.001*v
+    return (head['.positiony'], head['.positionx'], head['.elevation'], math.radians(90-head['.direction'])), [by[k] for k in sorted(by)]
+
+def validation(al, start, blocks):
+    """노드와 블록 내부(1 m 간격)에서 선형까지의 수직 거리와 표고차."""
+    rec = integrate(*start, blocks); xy=[]; dz=[]; kink=[]; inner=[]; innerz=[]; s=al.start
+    for b, r in zip(blocks, rec):
+        s = _project(al, r[1], r[2], s)
+        if s > al.end + 1e-6: break
+        p = al.plan(s); xy.append(math.hypot(r[1]-p[0], r[2]-p[1])); dz.append(abs(r[3]-al.elevation(s))); kink.append(abs(math.degrees(math.atan(b.turn))))
+        th = r[4] + math.atan(b.turn); run = run_length(b.pitch)
+        for j in range(1, int(BLOCK)):
+            u = run*j/BLOCK; c, a = (u, 0.0) if not b.radius else (2*b.radius*math.sin(u/b.radius/2), u/b.radius/2)
+            n, e = r[1]+c*math.cos(th+a), r[2]+c*math.sin(th+a); t = _project(al, n, e, s+u)
+            if t > al.end: break
+            p = al.plan(t); inner.append(math.hypot(n-p[0], e-p[1])); innerz.append(abs(r[3]+u*b.pitch-al.elevation(t)))
+    im = int(np.argmax(xy))
+    return {'nodes':len(xy),'max_xy_m':max(xy),'max_xy_track_position':rec[im][0],'rms_xy_m':float(np.sqrt(np.mean(np.square(xy)))),'end_xy_m':xy[-1],
+            'over_tolerance':sum(x > TOLERANCE for x in xy),'max_z_m':max(dz),'inner_max_xy_m':max(inner),'inner_p99_xy_m':float(np.quantile(inner, .99)),'inner_max_z_m':max(innerz),
+            'turns':sum(k > 0 for k in kink),'max_turn_deg':max(kink)}
+
+def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_turn: bool=True, cant: float=0.0, progress: ProgressCallback|None=None) -> ConversionResult:
+    msg = progress or (lambda s: None); warnings = []
+    msg('선형 읽는 중...'); al = load_alignment(alignment_path, vertical_path)
+    if al.max_step > 1.0 + 1e-6: warnings.append(f'입력 좌표 간격이 {al.max_step:g} m 입니다. 곡선 시종점 부근에서 mm~cm 오차가 생깁니다. LandXML 이나 1 m 간격 추출을 쓰세요.')
+    msg('블록 계산 중...'); blocks = build_turn_blocks(al) if use_turn else build_curve_blocks(al, progress)
+    if any(b.turn for b in blocks): warnings.append('.turn 을 사용했습니다. .switch 가 있는 루트에 넣으면 openBVE 가 로딩을 거부합니다. 그런 루트는 ".turn 보정" 을 끄고 변환하세요.')
     prefix=Path(output_prefix); prefix.parent.mkdir(parents=True,exist_ok=True)
-    csv_path=str(prefix.with_suffix('.csv')); curve_path=str(prefix.with_suffix('.txt')); pitch_path=str(prefix.parent/'종단선형.txt')
-    msg('결과 파일 저장...'); write_csv(csv_path,nodes,blocks); write_curve(curve_path,blocks,cant); write_pitch(pitch_path,blocks)
+    csv_path=str(prefix.with_suffix('.csv')); curve_path=str(prefix.with_suffix('.txt')); pitch_path=str(prefix.parent/'종단선형.txt'); header_path=str(prefix.parent/'시작좌표.txt')
+    msg('결과 파일 저장...'); write_csv(csv_path,blocks); write_curve(curve_path,blocks,cant); write_pitch(pitch_path,blocks); write_header(header_path, al)
+    msg('저장한 파일로 검증...'); start, written = read_output(header_path, curve_path, pitch_path); final = validation(al, start, written)
+    if final['max_turn_deg'] > 0.57: warnings.append(f"최대 .turn 이 {final['max_turn_deg']:.3f}° 입니다. openBVE 는 0.57° 를 넘는 .turn 주변 궤적을 곡선으로 다듬어 좌표가 달라질 수 있습니다.")
+    nodes = [BVENode(r[0], b.c3d_station, r[1], r[2], r[3], math.degrees(r[4])%360) for r, b in zip(integrate(*start, written), blocks)]
     msg('완료')
-    return ConversionResult(nodes,blocks,before,after,csv_path,curve_path,pitch_path)
+    return ConversionResult(nodes,blocks,final,csv_path,curve_path,pitch_path,header_path,warnings)
 
-#!/usr/bin/env python3
+# ---------------------------------------------------------------- GUI
 import queue, threading, traceback
 from pathlib import Path
 import tkinter as tk
@@ -212,17 +426,17 @@ class App(tk.Tk):
         self.geometry('820x620'); self.minsize(760,560)
         self.q=queue.Queue(); self.worker=None
         self.horizontal=tk.StringVar(); self.vertical=tk.StringVar(); self.output=tk.StringVar(value=r'c:\temp\평면선형')
-        self.optimize=tk.BooleanVar(value=True); self.cant=tk.DoubleVar(value=0.0); self.status=tk.StringVar(value='대기 중')
+        self.use_turn=tk.BooleanVar(value=True); self.cant=tk.DoubleVar(value=0.0); self.status=tk.StringVar(value='대기 중')
         self._build(); self.after(100,self._poll)
 
     def _build(self):
         root=ttk.Frame(self,padding=14); root.pack(fill='both',expand=True); root.columnconfigure(1,weight=1); root.rowconfigure(7,weight=1)
         ttk.Label(root,text='Civil 3D → BVE 실제선형 변환',font=('',16,'bold')).grid(row=0,column=0,columnspan=3,sticky='w',pady=(0,14))
-        self._file_row(root,1,'수평 증분측점 보고서',self.horizontal,self._pick_horizontal)
-        self._file_row(root,2,'종단 표고차 보고서',self.vertical,self._pick_vertical)
+        self._file_row(root,1,'선형 (LandXML / PROFCOORD CSV / 수평 보고서)',self.horizontal,self._pick_horizontal)
+        self._file_row(root,2,'종단 표고차 보고서 (수평 보고서일 때만)',self.vertical,self._pick_vertical)
         ttk.Label(root,text='출력 Prefix').grid(row=3,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=3,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=3,column=2)
         opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=4,column=0,columnspan=3,sticky='ew',pady=10)
-        ttk.Checkbutton(opt,text='Radius 최적화 사용',variable=self.optimize).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
+        ttk.Checkbutton(opt,text='.turn 보정 (1 mm 이내, .switch 루트에는 사용 불가)',variable=self.use_turn).pack(side='left',padx=(0,20)); ttk.Label(opt,text='Cant').pack(side='left'); ttk.Entry(opt,textvariable=self.cant,width=10).pack(side='left',padx=6); ttk.Label(opt,text='BVE Block = 25 m (고정)').pack(side='right')
         bar=ttk.Frame(root); bar.grid(row=5,column=0,columnspan=3,sticky='ew',pady=(0,8)); bar.columnconfigure(1,weight=1)
         self.run_btn=ttk.Button(bar,text='변환 실행',command=self._run); self.run_btn.grid(row=0,column=0,padx=(0,10)); self.pb=ttk.Progressbar(bar,mode='indeterminate'); self.pb.grid(row=0,column=1,sticky='ew'); ttk.Label(bar,textvariable=self.status).grid(row=0,column=2,padx=(10,0))
         ttk.Label(root,text='실행 결과').grid(row=6,column=0,columnspan=3,sticky='w')
@@ -231,7 +445,7 @@ class App(tk.Tk):
     def _file_row(self,parent,row,label,var,cmd):
         ttk.Label(parent,text=label).grid(row=row,column=0,sticky='w',pady=6); ttk.Entry(parent,textvariable=var).grid(row=row,column=1,sticky='ew',padx=8); ttk.Button(parent,text='찾기...',command=cmd).grid(row=row,column=2)
     def _pick_horizontal(self):
-        p=filedialog.askopenfilename(title='수평 증분측점 보고서',filetypes=[('Civil report','*.xls *.csv'),('All files','*.*')]);
+        p=filedialog.askopenfilename(title='선형 파일',filetypes=[('LandXML / CSV / XLS','*.xml *.csv *.xls'),('All files','*.*')]);
         if p:self.horizontal.set(p)
     def _pick_vertical(self):
         p=filedialog.askopenfilename(title='종단 표고차 보고서',filetypes=[('Civil report','*.xls *.csv'),('All files','*.*')]);
@@ -243,18 +457,20 @@ class App(tk.Tk):
     def _run(self):
         if self.worker and self.worker.is_alive(): return
         h,v,o=self.horizontal.get().strip(),self.vertical.get().strip(),self.output.get().strip()
-        if not h or not v or not o: messagebox.showwarning('입력 확인','수평 보고서, 종단 보고서, 출력 Prefix를 모두 지정하세요.'); return
+        if not h or not o: messagebox.showwarning('입력 확인','선형 파일과 출력 Prefix를 지정하세요.'); return
         self.log.delete('1.0','end'); self.run_btn.state(['disabled']); self.pb.start(12); self.status.set('계산 중...')
         self.worker=threading.Thread(target=self._work,args=(h,v,o),daemon=True); self.worker.start()
     def _work(self,h,v,o):
         try:
-            r=convert(h,v,o,optimize=self.optimize.get(),cant=self.cant.get(),progress=lambda s:self.q.put(('log',s)))
+            r=convert(h,v,o,use_turn=self.use_turn.get(),cant=self.cant.get(),progress=lambda s:self.q.put(('log',s)))
             self.q.put(('done',r))
         except Exception:
             self.q.put(('error',traceback.format_exc()))
-    def _fmt_metrics(self,title,m):
-        return (f'{title}\n  Max XY : {m["max_xy_m"]*1000:.3f} mm @ Track {m["max_xy_track_position"]:.3f} m\n'
-                f'  RMS XY : {m["rms_xy_m"]*1000:.3f} mm\n  Max Bearing : {m["max_bearing_deg"]:.9f}°\n  End XY : {m["end_xy_m"]*1000:.3f} mm')
+    def _fmt_metrics(self,m):
+        return (f'25 m 노드 ({m["nodes"]}개)\n  최대 평면오차 : {m["max_xy_m"]*1000:.3f} mm @ Track {m["max_xy_track_position"]:g} m   RMS {m["rms_xy_m"]*1000:.3f} mm   종점 {m["end_xy_m"]*1000:.3f} mm\n'
+                f'  {TOLERANCE*1000:g} mm 초과 : {m["over_tolerance"]}개\n  최대 표고오차 : {m["max_z_m"]*1000:.3f} mm\n'
+                f'블록 내부 (25 m 원호 1개/구배 1개의 한계)\n  평면 최대 {m["inner_max_xy_m"]*1000:.1f} mm, 99% {m["inner_p99_xy_m"]*1000:.1f} mm   표고 최대 {m["inner_max_z_m"]*1000:.1f} mm\n'
+                f'.turn : {m["turns"]}개, 최대 {m["max_turn_deg"]:.3f}°')
     def _poll(self):
         try:
             while True:
@@ -262,7 +478,7 @@ class App(tk.Tk):
                 if typ=='log': self._append(data)
                 elif typ=='done':
                     self.pb.stop(); self.run_btn.state(['!disabled']); self.status.set('완료')
-                    self._append(''); self._append(f'nodes: {len(data.nodes)}  blocks: {len(data.blocks)}'); self._append(self._fmt_metrics('Baseline',data.baseline)); self._append(self._fmt_metrics('Final',data.final)); self._append(''); self._append('출력 파일:'); self._append('  '+data.csv_path); self._append('  '+data.curve_path); self._append('  '+data.pitch_path)
+                    self._append(''); self._append(f'nodes: {len(data.nodes)}  blocks: {len(data.blocks)}'); self._append(self._fmt_metrics(data.final)); [self._append('경고: '+w) for w in data.warnings]; self._append(''); self._append('출력 파일:'); self._append('  '+data.csv_path); self._append('  '+data.curve_path); self._append('  '+data.pitch_path); self._append('  '+data.header_path)
                     messagebox.showinfo('완료','BVE 선형 변환이 완료되었습니다.')
                 elif typ=='error':
                     self.pb.stop(); self.run_btn.state(['!disabled']); self.status.set('오류'); self._append(data); messagebox.showerror('변환 오류','변환 중 오류가 발생했습니다. 실행 결과 창을 확인하세요.')
