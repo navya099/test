@@ -187,9 +187,10 @@ def convert_layout(main: ConversionResult, source: PathLike | Sequence[PathLike]
                 while number in used: number += 1
                 rail = number; used.add(rail)
             sidings.append(Siding(name, rail, al, points, {})); warnings += al.notes
-            if not al.pvi: warnings.append(f'{name}: 종단이 없어 높이를 본선과 같게 (Y=0) 두었습니다.')
             for k in (0, -1):
                 if points[k].inside and min(abs(points[k].station-al.start), abs(points[k].station-al.end)) > BLOCK: warnings.append(f'{name}: 본선이 끝나는 TrackPosition {points[k].track_position:g} 에서 잘랐습니다.')
+    flat = [s.name for s in sidings if not s.alignment.pvi]
+    if flat: warnings.append(f'종단이 없어 높이를 본선과 같게 (Y=0) 둔 선로: {", ".join(flat)}')
     unknown = set(rails)-seen
     if unknown: raise ValueError('배선 파일에 없는 선형 이름입니다: '+', '.join(sorted(unknown)))
     if not sidings: raise ValueError('본선 말고는 배선 파일에 선형이 없습니다')
