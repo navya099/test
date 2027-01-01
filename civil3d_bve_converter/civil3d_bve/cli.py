@@ -9,7 +9,7 @@ from .layout import convert_layout
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='civil3d-bve', description='Civil 3D LandXML 선형을 openBVE 구문(.curve/.pitch)으로 변환합니다.')
-    p.add_argument('landxml', nargs='+', help='LandXML 파일. 여러 개면 끝점이 맞는 순서로 이어 붙인다')
+    p.add_argument('landxml', nargs='+', help='LandXML 파일. 여러 개면 끝점이 맞는 순서로 이어 붙인다. 구간 구성 파일(.txt)도 된다')
     p.add_argument('-o', '--output', metavar='PREFIX', help='출력 이름 (예: out/평면선형). 생략하면 파일을 쓰지 않고 검증만 한다')
     p.add_argument('-n', '--name', help='파일에 선형이 여러 개일 때 변환할 선형 이름')
     p.add_argument('--offset', type=float, help='측점에 더할 값 (TrackPosition = 측점 + 값)')

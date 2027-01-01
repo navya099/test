@@ -7,9 +7,10 @@
 """
 from .core import (BLOCK, TOLERANCE, BVEBlock, BVENode, ConversionResult, JoinedAlignment, LandXMLAlignment,
                    alignment_names, convert, load_alignment)
+from .compose import ComposedAlignment, load_composition
 from .detour import Detour, apply_detours
 from .layout import LayoutResult, RailPoint, Siding, convert_layout
 
-__all__ = ['BLOCK', 'TOLERANCE', 'BVEBlock', 'BVENode', 'ConversionResult', 'Detour', 'JoinedAlignment', 'LandXMLAlignment', 'LayoutResult',
-           'RailPoint', 'Siding', 'alignment_names', 'apply_detours', 'convert', 'convert_layout', 'load_alignment']
-__version__ = '1.2.0'
+__all__ = ['BLOCK', 'TOLERANCE', 'BVEBlock', 'BVENode', 'ComposedAlignment', 'ConversionResult', 'Detour', 'JoinedAlignment', 'LandXMLAlignment', 'LayoutResult',
+           'RailPoint', 'Siding', 'alignment_names', 'apply_detours', 'convert', 'convert_layout', 'load_alignment', 'load_composition']
+__version__ = '1.3.0'

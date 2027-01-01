@@ -475,11 +475,14 @@ def validation(al, start, blocks, offset=0.0):
             'turns':sum(k > 0 for k in kink),'max_turn_deg':max(kink)}
 
 def load_alignment(source: PathLike | Sequence[PathLike], name: str | None = None) -> LandXMLAlignment | JoinedAlignment:
-    """LandXML 하나, 또는 이어 붙일 LandXML 목록 ('|' 로 구분한 문자열도 된다). name 은 파일에 선형이 여러 개일 때만 필요하다."""
+    """LandXML 하나, 이어 붙일 LandXML 목록 ('|' 로 구분한 문자열도 된다), 또는 구간 구성 파일(.txt, compose 참고). name 은 파일에 선형이 여러 개일 때만 필요하다."""
     if isinstance(source, str): paths = split_paths(source)
     elif isinstance(source, os.PathLike): paths = [os.fspath(source)]
     else: paths = [os.fspath(p) for p in source]
     if not paths: raise ValueError('LandXML 파일을 지정하세요')
+    if len(paths) == 1 and paths[0].lower().endswith('.txt'):
+        from .compose import load_composition
+        return load_composition(paths[0])
     return load_joined(paths, name) if len(paths) > 1 else LandXMLAlignment(paths[0], name)
 
 def convert(source: PathLike | Sequence[PathLike], output_prefix: PathLike | None = None, *, use_turn: bool=False, cant: float=0.0,
