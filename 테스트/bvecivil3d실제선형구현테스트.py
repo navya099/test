@@ -356,12 +356,14 @@ def _project(al, n, e, s):
     return s
 
 CURVE_ONLY_WEIGHT = 0.1     # 노드 횡오차 1 mm 의 벌점 (곡률이 설계에서 1e-4 /m 벗어나면 1)
+SHAPE_MARGIN = 1.1*SHAPE_EPS  # 미세 조정해도 직선으로 반올림되지 않는 처짐
 SHORT_CURVE_LIMIT = 0.06    # 한 블록짜리 곡선 뒤 직선에 남겨도 되는 횡오차 (m)
 CURVE_ONLY_PEAK = 0.3       # 곡선 구간 최대 횡오차 1 mm 의 벌점
 
-def _plan_curvature(run, kr, y, psi, bow):
+def _plan_curvature(run, kr, y, psi, bow, zero):
     """곡선 구간 블록들의 곡률. 구간 끝에서 횡오차와 방위각오차가 모두 0 이 되는 해 가운데
     횡오차와 (설계 곡률에서 벗어난 양)의 가중 절댓값 합이 가장 작은 것을 선형계획법으로 고른다.
+    zero: 곡률을 0 으로 고정할 블록.
     bow: 블록 평균 곡률로 달렸을 때 블록 끝에서 생기는 횡오차 (곡률이 블록 안에서 변하기 때문)."""
     import scipy.sparse as sp
     from scipy.optimize import linprog
@@ -375,9 +377,9 @@ def _plan_curvature(run, kr, y, psi, bow):
     ub = sp.bmat([[I, None, sp.csr_matrix((n, n+1)), -I, None], [-I, None, None, -I, None], [None, J, None, None, -J], [None, -J, None, None, -J]])
     ub = sp.bmat([[ub, None], [sp.hstack([sp.csr_matrix((n+1, 4*n+2)), J]), -np.ones((n+1, 1))]])
     sol = linprog(np.r_[np.zeros(3*n+2), np.ones(n), np.full(n+1, CURVE_ONLY_WEIGHT), CURVE_ONLY_PEAK], A_ub=ub.tocsr(), b_ub=np.zeros(ub.shape[0]),
-                  A_eq=eq.tocsr(), b_eq=np.r_[bow/Y, np.zeros(n), y/Y, 0, psi/Y, 0], bounds=[(None, None)]*(3*n+2)+[(0, None)]*(2*n+2), method='highs')
+                  A_eq=eq.tocsr(), b_eq=np.r_[bow/Y, np.zeros(n), y/Y, 0, psi/Y, 0], bounds=[(-c/K, -c/K) if fix else (None, None) for c, fix in zip(kr, zero)]+[(None, None)]*(2*n+2)+[(0, None)]*(2*n+2), method='highs')
     if sol.status: raise RuntimeError(f'곡률 최적화 실패: {sol.message}')
-    return kr + sol.x[:n]*K
+    return np.where(zero, 0.0, kr + sol.x[:n]*K)
 
 def _drive(al, state, curvatures):
     """state = (측점, n, e, z, 방위각) 에서 곡률 목록대로 달린 (블록, 지나간 state 목록)."""
@@ -424,8 +426,11 @@ def build_curve_blocks(al, progress: ProgressCallback | None = None, offset=0.0)
             S.append(t); run = np.r_[run, run_length(g)]; G = 2; t = _next_station(al, S[-1], z + run[-1]*g)[0]
             T = np.array([[*al.plan(x)[:2], al.bearing(x)] for x in S]); d = wrap_rad(np.diff(T[:, 2])); kr = d/run; kr[np.abs(kr) < 1e-8] = 0.0
             bow = -run*wrap_rad(np.arctan2(np.diff(T[:, 1]), np.diff(T[:, 0])) - T[:-1, 2] - d/2); target = (S[-1]+t)/2
-        k = _plan_curvature(run, kr, *_offset(al, state), bow)
-        free = np.abs(k)*BLOCK**2/8 > 3*SHAPE_EPS     # 미세 조정해도 직선으로 반올림되지 않는 블록
+        zero = np.zeros(len(run), bool)
+        while True:                 # 처짐이 작아 직선으로 반올림될 블록은 0 으로 고정하고 나머지로 다시 계획한다 (긴 곡선에서 각도가 누적되지 않게)
+            k = _plan_curvature(run, kr, *_offset(al, state), bow, zero); free = np.abs(k)*BLOCK**2/8 > SHAPE_MARGIN
+            if (free | zero).all() or free.sum() < 2: break
+            zero = ~free
         if free.sum() < 2: free[:] = True
         for _ in range(20):         # 선형화 오차 제거: 끝점의 횡오차와 방위각오차를 실제 적분으로 0 에 맞춤
             blocks, states = _drive(al, state, k); y, psi = _offset(al, states[-1], target)
@@ -434,8 +439,9 @@ def build_curve_blocks(al, progress: ProgressCallback | None = None, offset=0.0)
             arm = np.array([(n1-q[0])*math.cos(th1)+(e1-q[1])*math.sin(th1) for q in mid]); L = max(arm.max(), 1.0)
             k = k - np.linalg.pinv(np.array([run, run*arm/L])*free) @ np.array([psi, y/L])
         if abs(y) > 1e-4 or abs(psi) > 1e-7: raise RuntimeError(f'측점 {S[0]:.1f}~{S[-1]:.1f} 곡선 구간이 수렴하지 않았습니다')
+        peak = max(abs(_offset(al, q)[0]) for q in states)
         out += blocks; state = states[-1]
-        if progress: progress(f'  곡선 구간 측점 {S[0]:.0f}~{S[-1]:.0f}: 최대 횡오차 {max(abs(_offset(al, q)[0]) for q in states)*1000:.1f} mm')
+        if progress: progress(f'  곡선 구간 측점 {S[0]:.0f}~{S[-1]:.0f}: 최대 횡오차 {peak*1000:.1f} mm')
     while len(out) > 1 and out[-1].c3d_station >= al.end - 1e-6: out.pop()
     for i, b in enumerate(out): b.track_position = origin+i*BLOCK
     return out
@@ -512,6 +518,8 @@ def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_tur
     msg('결과 파일 저장...'); write_csv(csv_path,blocks); write_curve(curve_path,blocks,cant); write_pitch(pitch_path,blocks); write_header(header_path, al, offset)
     msg('저장한 파일로 검증...'); start, written = read_output(header_path, curve_path, pitch_path); final = validation(al, start, written, offset)
     if final['max_turn_deg'] > 0.57: warnings.append(f"최대 .turn 이 {final['max_turn_deg']:.3f}° 입니다. openBVE 는 0.57° 를 넘는 .turn 주변 궤적을 곡선으로 다듬어 좌표가 달라질 수 있습니다.")
+    if not use_turn and final['max_xy_m'] > SHORT_CURVE_LIMIT and not any(abs(final['max_xy_track_position']-offset-k) < 3*BLOCK for k, _ in al.kinks):
+        warnings.append(f"TrackPosition {final['max_xy_track_position']:g} 부근의 짧은 곡선에서 {final['max_xy_m']*1000:.0f} mm 벗어납니다. 측점에 더할 값을 몇 m 바꾸면 블록 경계가 옮겨져 줄어들 수 있습니다.")
     nodes = [BVENode(r[0], b.c3d_station, r[1], r[2], r[3], math.degrees(r[4])%360) for r, b in zip(integrate(*start, written), blocks)]
     msg('완료')
     return ConversionResult(nodes,blocks,final,csv_path,curve_path,pitch_path,header_path,warnings)
