@@ -5,6 +5,7 @@
   1. LandXML (.xml)           : 선형 요소를 해석적으로 계산. 좌표 반올림/보간 오차가 없다.
   2. PROFCOORD.lsp CSV        : 1 m 간격 권장. 점 사이는 접선을 쓰는 3차 에르미트 보간.
   3. 수평 증분측점 + 종단 보고서 : 기존 입력. 간격이 넓으면 그만큼 부정확하다.
+  LandXML 이나 CSV 를 여러 개 주면 끝점이 맞는 순서로 이어 붙여 한 선형으로 변환한다.
 
 방식 (openBVE 는 25 m 블록마다 원호 하나, 구배 하나만 가진다)
   use_turn=True  : 블록마다 원호의 현을 다음 선형점에 맞추고 남는 방위각은 .turn 으로 보정한다.
@@ -23,6 +24,7 @@ import numpy as np
 
 BLOCK = 25.0
 TOLERANCE = 0.001       # 목표 오차 [m]
+JOIN_LIMIT = 1.0        # 이어 붙일 두 선형의 끝점과 시점이 이보다 멀면 거부한다 [m]
 SHAPE_EPS = 1e-4        # 블록 안 처짐이 이보다 작으면 직선으로 본다 [m]
 TURN_DEADBAND = 2e-4    # 다음 노드의 횡오차가 이보다 작으면 .turn 을 쓰지 않는다 [m]
 R_DIGITS, PITCH_DIGITS, TURN_DIGITS = 6, 6, 9   # 파일에 쓰는 소수 자릿수
@@ -148,9 +150,11 @@ class SampledAlignment:
         self.Z=np.array([p.elevation for p in points]); self.A=np.unwrap(np.radians([p.bearing_deg for p in points]))
         if np.any(np.diff(self.S) <= 0): raise ValueError('측점이 증가하지 않는 행이 있습니다')
         self.start, self.end = float(self.S[0]), float(self.S[-1])
-        self.max_step = float(np.diff(self.S).max())
+        self.max_step = float(np.diff(self.S).max()); self.notes = []
         turn = np.degrees(np.diff(self.A))      # 꺾임: 한 간격에 0.1° 넘게, R100 보다 급하게 도는 곳
         self.kinks = [(float(self.S[i]+self.S[i+1])/2, float(turn[i])) for i in np.flatnonzero((np.abs(turn) > 0.1) & (np.abs(np.radians(turn))/np.diff(self.S) > 0.01))]
+
+    def display_station(self, s): return s
 
     def plan(self, s):
         if s <= self.start or s >= self.end:
@@ -213,7 +217,17 @@ class LandXMLAlignment:
             if kind not in ('PVI', 'ParaCurve'): raise ValueError(f'지원하지 않는 종단 요소: {kind}')
             a, z = (float(v) for v in g.text.split()[:2])
             self.pvi.append((a, z, float(g.get('length')) if kind == 'ParaCurve' else 0.0))
-        self.pvs = np.array([p[0] for p in self.pvi])
+        self.pvs = np.array([p[0] for p in self.pvi]); self.notes = []
+        if self.pvi[0][0] > self.start+0.01 or self.pvi[-1][0] < self.end-0.01:
+            self.notes.append(f"{al.get('name', '')}: 종단이 {self.pvi[0][0]:.2f}~{self.pvi[-1][0]:.2f} 뿐이고 평면은 {self.start:.2f}~{self.end:.2f} 입니다. 종단이 없는 구간은 끝 구배를 그대로 연장했습니다.")
+        # 측점 파정: (내부 측점, 그 뒤 표시 측점, 증가 방향)
+        self.equations = sorted((float(g.get('staInternal')), float(g.get('staAhead')), -1.0 if g.get('staIncrement') == 'decreasing' else 1.0) for g in al.findall(ns+'StaEquation'))
+
+    def display_station(self, s):
+        """파정을 반영한 표시 측점. s 는 시점부터 끊김 없이 이어지는 내부 측점이다."""
+        for at, ahead, sign in reversed(self.equations):
+            if s >= at-1e-6: return ahead + sign*(s-at)
+        return s
 
     @classmethod
     def _spiral_shape(cls, g, L, R):
@@ -277,6 +291,76 @@ class LandXMLAlignment:
             half = p[j][2]/2
             if half and 0 < j < len(p)-1 and abs(s-p[j][0]) < half: z += (g(j)-g(j-1))*(half-abs(s-p[j][0]))**2/(4*half)
         return z
+
+class JoinedAlignment:
+    """여러 선형을 이어 붙인 선형. 측점은 첫 선형의 측점에서 끊김 없이 이어지고, 표시 측점은 각 선형의 것을 쓴다.
+    이음부의 진행 방향 틈은 접선을 연장해 채우고, 횡방향 틈은 블록 계산이 그 뒤에서 흡수한다."""
+    def __init__(self, parts, names):
+        self.parts, names = self._chain(list(parts), list(names))
+        self.start = self.parts[0].start; self.max_step = max(a.max_step for a in self.parts)
+        self.shifts = [0.0]; self.bounds = []; self.smooth = []; self.joints = []       # 선형 i 의 측점 = 이어진 측점 + shifts[i]
+        self.kinks = list(self.parts[0].kinks); self.notes = [x for a in self.parts for x in a.notes]
+        for i, (a, b) in enumerate(zip(self.parts, self.parts[1:])):
+            along, side, turn, dz = self._joint(a, b); at = a.end - self.shifts[-1]     # at: 이음부의 이어진 측점
+            self.bounds.append(at); self.shifts.append(b.start - at - along); k = self.shifts[-1]
+            self.smooth.append(abs(side) < TOLERANCE and abs(turn) < 1e-5)
+            if abs(math.degrees(turn)) > 0.01: self.kinks.append((at, math.degrees(turn)))
+            self.kinks += [(s-k, d) for s, d in b.kinks]
+            self.joints.append((at, f'{names[i]} → {names[i+1]}: 틈 {math.hypot(along, side)*1000:.1f} mm (횡 {side*1000:.1f} mm), 방위각차 {math.degrees(turn):.6f}°, 표고차 {dz*1000:.1f} mm'))
+            if abs(side) > TOLERANCE or abs(dz) > 0.01 or abs(along) > 0.1: self.notes.append(f'이음부 {self.joints[-1][1]}. 두 선형이 정확히 맞닿지 않습니다.')
+        self.end = self.parts[-1].end - self.shifts[-1]
+
+    @staticmethod
+    def _joint(a, b):
+        """a 의 끝에서 b 의 시작까지 (진행 방향 틈, 오른쪽 횡방향 틈, 방위각차 rad, 표고차)."""
+        n0, e0, _ = a.plan(a.end); n1, e1, _ = b.plan(b.start); t = a.bearing(a.end); dn, de = n1-n0, e1-e0
+        return dn*math.cos(t)+de*math.sin(t), -dn*math.sin(t)+de*math.cos(t), float(wrap_rad(b.bearing(b.start)-t)), b.elevation(b.start)-a.elevation(a.end)
+
+    @classmethod
+    def _chain(cls, parts, names):
+        """끝점과 시점이 맞는 순서로 정렬한다. 준 순서가 이미 맞으면 그대로 쓴다."""
+        gap = lambda i, j: math.hypot(*cls._joint(parts[i], parts[j])[:2]); n = len(parts)
+        def extend(order):
+            if len(order) == n: return order
+            for j in range(n):
+                if j not in order and gap(order[-1], j) <= JOIN_LIMIT:
+                    found = extend(order+[j])
+                    if found: return found
+        order = next((o for o in (extend([i]) for i in range(n)) if o), None)
+        if order is None:
+            gaps = ', '.join(f'{names[i]} → {names[i+1]} {gap(i, i+1):.3f} m' for i in range(n-1))
+            raise ValueError(f'선형이 이어지지 않습니다. 끝점과 다음 시점이 {JOIN_LIMIT:g} m 안에 있어야 합니다 (준 순서의 틈: {gaps})')
+        return [parts[i] for i in order], [names[i] for i in order]
+
+    def _at(self, s):
+        i = int(np.searchsorted(self.bounds, s, side='right')); return self.parts[i], s + self.shifts[i]
+
+    def plan(self, s): a, t = self._at(s); return a.plan(t)
+    def bearing(self, s): a, t = self._at(s); return a.bearing(t)
+    def elevation(self, s): a, t = self._at(s); return a.elevation(t)
+    def display_station(self, s): a, t = self._at(s); return a.display_station(t)
+
+    def is_straight(self, s0, s1):
+        cuts = [(i, b) for i, b in enumerate(self.bounds) if s0+1e-6 < b < s1-1e-6]
+        if not all(self.smooth[i] for i, _ in cuts): return False
+        edges = [s0, *(b for _, b in cuts), s1]
+        for a, b in zip(edges, edges[1:]):
+            i = int(np.searchsorted(self.bounds, (a+b)/2, side='right'))
+            if not self.parts[i].is_straight(a+self.shifts[i], b+self.shifts[i]): return False
+        return True
+
+def split_paths(text: str) -> list[str]:
+    """'|' 로 구분한 경로 목록."""
+    return [p.strip() for p in text.split('|') if p.strip()]
+
+def load_joined(paths: Sequence[str], name: str | None = None):
+    """선형 파일 여러 개를 이어 붙인다. name 은 선형이 여러 개 든 LandXML 에서만 쓴다."""
+    parts = []; names = []
+    for path in paths:
+        if Path(path).suffix.lower() not in ('.xml', '.landxml', '.csv'): raise ValueError(f'이어 붙이기는 LandXML 과 CSV 만 됩니다: {path}')
+        found = alignment_names(path); pick = name if len(found) > 1 and name in found else None
+        parts.append(load_alignment(path, name=pick)); names.append(pick or (found[0] if found else Path(path).stem))
+    return JoinedAlignment(parts, names)
 
 def alignment_names(path: str) -> list[str]:
     if Path(path).suffix.lower() not in ('.xml', '.landxml'): return []
@@ -447,10 +531,10 @@ def build_curve_blocks(al, progress: ProgressCallback | None = None, offset=0.0)
     return out
 
 # ---------------------------------------------------------------- 출력 / 검증
-def write_csv(path,blocks):
+def write_csv(path,blocks,al):
     with open(path,'w',newline='',encoding='utf-8-sig') as f:
-        w=csv.writer(f); w.writerow(['TrackPosition','C3DStation','Radius','Pitch','TargetNorthing','TargetEasting','TargetElevation','TargetBearing','Turn'])
-        for b in blocks: w.writerow([f'{b.track_position:.3f}',f'{b.c3d_station:.6f}',f'{b.radius:.6f}',f'{b.pitch:.9f}',f'{b.target_n:.4f}',f'{b.target_e:.4f}',f'{b.target_z:.4f}',f'{b.target_bearing_deg:.9f}',f'{b.turn:.9f}'])
+        w=csv.writer(f); w.writerow(['TrackPosition','C3DStation','Radius','Pitch','TargetNorthing','TargetEasting','TargetElevation','TargetBearing','Turn','DisplayStation'])
+        for b in blocks: w.writerow([f'{b.track_position:.3f}',f'{b.c3d_station:.6f}',f'{b.radius:.6f}',f'{b.pitch:.9f}',f'{b.target_n:.4f}',f'{b.target_e:.4f}',f'{b.target_z:.4f}',f'{b.target_bearing_deg:.9f}',f'{b.turn:.9f}',f'{al.display_station(b.c3d_station):.6f}'])
 
 def write_header(path, al, offset=0.0):
     """With Route 에 넣을 시작 좌표. .Direction 은 수학각(동=0, 반시계)."""
@@ -500,11 +584,17 @@ def validation(al, start, blocks, offset=0.0):
             'straight_blocks':len(saz),'straight_max_xy_m':max(sxy, default=0.0),'straight_max_bearing_deg':max(saz, default=0.0),
             'turns':sum(k > 0 for k in kink),'max_turn_deg':max(kink)}
 
-def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_turn: bool=False, cant: float=0.0, progress: ProgressCallback|None=None,
+def convert(alignment_path: str | Sequence[str], vertical_path: str, output_prefix: str, use_turn: bool=False, cant: float=0.0, progress: ProgressCallback|None=None,
             alignment_name: str|None=None, offset: float|None=None) -> ConversionResult:
-    """offset: TrackPosition = 측점 + offset. None 이면 0 (시점 측점이 음수일 때만 시점을 0 으로)."""
+    """alignment_path: 파일 하나, 또는 이어 붙일 파일 목록 ('|' 로 구분한 문자열도 된다).
+    offset: TrackPosition = 측점 + offset. None 이면 0 (시점 측점이 음수일 때만 시점을 0 으로)."""
     msg = progress or (lambda s: None); warnings = []
-    msg('선형 읽는 중...'); al = load_alignment(alignment_path, vertical_path, alignment_name)
+    paths = split_paths(alignment_path) if isinstance(alignment_path, str) else list(alignment_path)
+    if not paths: raise ValueError('선형 파일을 지정하세요')
+    msg('선형 읽는 중...'); al = load_joined(paths, alignment_name) if len(paths) > 1 else load_alignment(paths[0], vertical_path, alignment_name)
+    for _, text in getattr(al, 'joints', []): msg('  이음부 '+text)
+    warnings += al.notes
+    if abs(al.display_station(al.end)-al.end) > TOLERANCE: warnings.append('측점 파정이나 이음부 때문에 표시 측점이 이어지지 않습니다. CSV 의 C3DStation 은 시점부터 이어 센 측점이고, 도면의 측점은 DisplayStation 열입니다.')
     if offset is None:
         offset = max(0.0, -al.start)
         if offset: warnings.append(f'시점 측점이 음수라서 TrackPosition = 측점 + {offset:g} 로 출력했습니다.')
@@ -515,10 +605,10 @@ def convert(alignment_path: str, vertical_path: str, output_prefix: str, use_tur
     if any(b.turn for b in blocks): warnings.append('.turn 을 사용했습니다. .switch 가 있는 루트에 넣으면 openBVE 가 로딩을 거부합니다. 그런 루트는 ".turn 보정" 을 끄고 변환하세요.')
     prefix=Path(output_prefix); prefix.parent.mkdir(parents=True,exist_ok=True)
     csv_path=str(prefix.with_suffix('.csv')); curve_path=str(prefix.with_suffix('.txt')); pitch_path=str(prefix.parent/'종단선형.txt'); header_path=str(prefix.parent/'시작좌표.txt')
-    msg('결과 파일 저장...'); write_csv(csv_path,blocks); write_curve(curve_path,blocks,cant); write_pitch(pitch_path,blocks); write_header(header_path, al, offset)
+    msg('결과 파일 저장...'); write_csv(csv_path,blocks,al); write_curve(curve_path,blocks,cant); write_pitch(pitch_path,blocks); write_header(header_path, al, offset)
     msg('저장한 파일로 검증...'); start, written = read_output(header_path, curve_path, pitch_path); final = validation(al, start, written, offset)
     if final['max_turn_deg'] > 0.57: warnings.append(f"최대 .turn 이 {final['max_turn_deg']:.3f}° 입니다. openBVE 는 0.57° 를 넘는 .turn 주변 궤적을 곡선으로 다듬어 좌표가 달라질 수 있습니다.")
-    if not use_turn and final['max_xy_m'] > SHORT_CURVE_LIMIT and not any(abs(final['max_xy_track_position']-offset-k) < 3*BLOCK for k, _ in al.kinks):
+    if not use_turn and final['max_xy_m'] > SHORT_CURVE_LIMIT and not any(abs(final['max_xy_track_position']-offset-k) < 3*BLOCK for k, _ in [*al.kinks, *getattr(al, 'joints', [])]):
         warnings.append(f"TrackPosition {final['max_xy_track_position']:g} 부근의 짧은 곡선에서 {final['max_xy_m']*1000:.0f} mm 벗어납니다. 측점에 더할 값을 몇 m 바꾸면 블록 경계가 옮겨져 줄어들 수 있습니다.")
     nodes = [BVENode(r[0], b.c3d_station, r[1], r[2], r[3], math.degrees(r[4])%360) for r, b in zip(integrate(*start, written), blocks)]
     msg('완료')
@@ -543,7 +633,7 @@ class App(tk.Tk):
     def _build(self):
         root=ttk.Frame(self,padding=14); root.pack(fill='both',expand=True); root.columnconfigure(1,weight=1); root.rowconfigure(7,weight=1)
         ttk.Label(root,text='Civil 3D → BVE 실제선형 변환',font=('',16,'bold')).grid(row=0,column=0,columnspan=3,sticky='w',pady=(0,14))
-        self._file_row(root,1,'선형 (LandXML / PROFCOORD CSV / 수평 보고서)',self.horizontal,self._pick_horizontal)
+        self._file_row(root,1,'선형 (LandXML / CSV / 보고서, 여러 개면 이어 붙임)',self.horizontal,self._pick_horizontal)
         self._file_row(root,2,'종단 표고차 보고서 (수평 보고서일 때만)',self.vertical,self._pick_vertical)
         ttk.Label(root,text='출력 Prefix').grid(row=3,column=0,sticky='w',pady=6); ttk.Entry(root,textvariable=self.output).grid(row=3,column=1,sticky='ew',padx=8); ttk.Button(root,text='선택...',command=self._pick_output).grid(row=3,column=2)
         opt=ttk.LabelFrame(root,text='변환 옵션',padding=10); opt.grid(row=4,column=0,columnspan=3,sticky='ew',pady=10)
@@ -559,11 +649,12 @@ class App(tk.Tk):
     def _file_row(self,parent,row,label,var,cmd):
         ttk.Label(parent,text=label).grid(row=row,column=0,sticky='w',pady=6); ttk.Entry(parent,textvariable=var).grid(row=row,column=1,sticky='ew',padx=8); ttk.Button(parent,text='찾기...',command=cmd).grid(row=row,column=2)
     def _pick_horizontal(self):
-        p=filedialog.askopenfilename(title='선형 파일',filetypes=[('LandXML / CSV / XLS','*.xml *.csv *.xls'),('All files','*.*')]);
-        if p:self.horizontal.set(p); self._load_names()
+        p=filedialog.askopenfilenames(title='선형 파일 (여러 개 선택하면 이어 붙입니다)',filetypes=[('LandXML / CSV / XLS','*.xml *.csv *.xls'),('All files','*.*')]);
+        if p:self.horizontal.set(' | '.join(p)); self._load_names()
     def _load_names(self):
-        try: names=alignment_names(self.horizontal.get().strip())
-        except (OSError,ET.ParseError): names=[]
+        try: lists=[alignment_names(p) for p in split_paths(self.horizontal.get())]
+        except (OSError,ET.ParseError): lists=[]
+        names=list(dict.fromkeys(n for x in lists if len(lists)==1 or len(x)>1 for n in x))     # 이어 붙일 때는 골라야 하는 이름만
         self.names.configure(values=names)
         if self.alignment.get() not in names: self.alignment.set(names[0] if names else '')
     def _pick_vertical(self):
