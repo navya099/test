@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.detour:
             if len(args.landxml) > 1 or not args.output: raise ValueError('--detour 는 본선 파일 하나와 -o 가 필요합니다')
             merged = Path(args.output).parent/'본선.xml'; detours = apply_detours(args.landxml[0], [(p, float(a), float(b)) for p, a, b in args.detour], merged, name=args.name); args.landxml = [str(merged)]
-            for d in detours: log(f'자선 분기 {d.start:.2f}~{d.end:.2f}: 최대 {d.max_offset:+.2f} m, 본선 길이 {d.length_change:+.3f} m')
+            for d in detours: log(f'자선 분기 {d.name} {d.start:.2f}~{d.end:.2f}: 최대 {d.max_offset:+.2f} m, 본선 길이 {d.length_change:+.3f} m, 도면과 어긋남 {abs(d.gaps[0])*1000:.0f}/{abs(d.gaps[1])*1000:.0f} mm')
         r = convert(args.landxml, args.output, use_turn=args.turn, cant=args.cant, alignment_name=args.name, offset=args.offset, progress=log)
         layout = None
         if detours: r.files['main'] = args.landxml[0]

@@ -12,7 +12,8 @@ import numpy as np
 
 from .core import BLOCK, ConversionResult, LandXMLAlignment, PathLike, ProgressCallback, alignment_names, arc, run_length, split_paths
 
-CONNECT = 0.3           # 끝점이 다른 선로에서 이보다 가까우면 그 선로에 붙은 것으로 본다 [m]
+CONNECT = 0.5           # 끝점이 다른 선로에서 이보다 가까우면 그 선로에 붙은 것으로 본다 [m]
+PARALLEL = 0.13         # 한 블록에서 본선과의 거리가 이보다 적게 변하면 나란한 것으로 본다 (약 0.3°) [m]
 REACH = 500.0           # 부본선 양 끝이 본선에서 이보다 멀면 거부한다 [m]
 DIGITS = 4
 
@@ -98,6 +99,19 @@ def _points(fr: _Frames, al) -> list[RailPoint]:
         s, x = found[i]; inside = al.start-1e-6 <= s <= al.end+1e-6
         out.append(RailPoint(float(fr.track[i]), float(x), float(al.elevation(s)-fr.z[i]) if al.pvi else 0.0, float(s), inside))
     return out
+
+def _trim(main, sidings):
+    """역 도면이 본선과 조금 어긋나, 합류한 뒤에도 본선과 겹친 채 나란히 가는 끝부분을 잘라 합류점에서 끝낸다."""
+    for s in sidings:
+        for k in (0, -1):
+            P = s.points if k else s.points[::-1]; p = P[-1]; al = s.alignment
+            if p.inside or not 0.05 < abs(p.x) <= CONNECT: continue
+            edge = al.start if abs(p.station-al.start) < abs(p.station-al.end) else al.end
+            if _distance(main.alignment, *al.plan(edge)[:2]) > CONNECT: continue
+            i = len(P)-1
+            while i > 1 and abs(P[i-1].x) <= CONNECT and abs(P[i].x-P[i-1].x) <= PARALLEL: i -= 1
+            if i == len(P)-1: continue
+            P = P[:i+1]; P[-1].x = P[-1].y = 0.0; P[-1].inside = False; s.points = P if k else P[::-1]
 
 def _attach(fr: _Frames, main, sidings):
     """부본선 밖으로 나간 첫/끝 노드는, 끝점이 본선이나 다른 부본선에 붙어 있으면 그 선로 위에 놓는다."""
@@ -194,7 +208,7 @@ def convert_layout(main: ConversionResult, source: PathLike | Sequence[PathLike]
     unknown = set(rails)-seen
     if unknown: raise ValueError('배선 파일에 없는 선형 이름입니다: '+', '.join(sorted(unknown)))
     if not sidings: raise ValueError('본선 말고는 배선 파일에 선형이 없습니다')
-    _attach(fr, main, sidings); text = rail_text(sidings, rail_type); written = read_rails(text)
+    _trim(main, sidings); _attach(fr, main, sidings); text = rail_text(sidings, rail_type); written = read_rails(text)
     for s in sidings: s.final = _validate(fr, s, written[s.rail])
     result = LayoutResult(sidings, text, warnings)
     if output is not None:

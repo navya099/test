@@ -59,6 +59,13 @@ class LayoutTest(unittest.TestCase):
         n, e, a = self.main.marks[0]; d = Draw('막힘', n-5*math.sin(a), e+5*math.cos(a), a).line(6); save(self.yard, d.xml()); s = convert_layout(self.r, self.yard).sidings[0]
         self.assertEqual([p.track_position for p in s.points], [1500.0, 1525.0]); self.assertAlmostEqual(s.points[1].x, 5, 3)
 
+    def test_trims_overlap_with_main(self):
+        """본선에서 0.3 m 어긋난 선로가 합류한 뒤 나란히 가면 합류점에서 끝난다. 정확히 겹치면 그대로 둔다."""
+        t = 200*math.tan(math.radians(ANGLE)/2); n, e, a = self.main.marks[0]
+        for off in (0.3, 0.0):
+            d = Draw('a', n-(4+off)*math.sin(a), e+(4+off)*math.cos(a), a).line(100).arc(-200, ANGLE).line(4/math.sin(math.radians(ANGLE))-2*t).arc(200, ANGLE).line(160); save(self.yard, d.xml()); s = convert_layout(self.r, self.yard).sidings[0]
+            self.assertAlmostEqual(s.points[0].x, 4+off, 3); self.assertEqual(s.points[-1].x, 0); self.assertEqual(s.points[-1].track_position, 1675 if off else 1825)
+
     def test_errors(self):
         d = Draw('먼곳', 510000, 200000, 0).line(50); save(self.yard, d.xml()); self.assertRaises(ValueError, convert_layout, self.r, self.yard)
         self.assertRaises(ValueError, convert_layout, self.r, self.xml); save(self.yard, branch('a', self.main.marks[0]).xml())

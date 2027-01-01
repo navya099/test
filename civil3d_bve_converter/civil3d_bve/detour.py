@@ -9,14 +9,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from .core import LandXMLAlignment, PathLike, _project, _read_landxml, wrap_rad
+from .core import LandXMLAlignment, PathLike, _project, _read_landxml, alignment_names, wrap_rad
 
-GAP = 0.1               # 갈라지기 전과 돌아온 뒤의 직선이 본선과 이 거리, 각도 안에서 겹쳐야 한다
-ANGLE = math.radians(0.05)
+GAP = 0.5               # 갈라지기 전과 돌아온 뒤의 직선이 본선과 이 거리, 각도 안에서 겹쳐야 한다. 옛 도면의 차이를 허용하는 값이다
+ANGLE = math.radians(0.3)
 
 @dataclass
 class Detour:
     source: str
+    name: str                           # 쓴 선형 이름
     start: float; end: float            # 갈라지는 점과 돌아오는 점의 원래 본선 측점
     length_change: float                # 길이 변화. 이 뒤의 연속 측점은 이만큼 밀린다
     max_offset: float                   # 원래 본선에서 가장 멀리 떨어진 거리. 오른쪽 +
@@ -38,11 +39,23 @@ def _fillet(p, a, q, b, R):
     return S, (S[0]-rot*R*u[1], S[1]+rot*R*u[0]), E, R*abs(t), rot, I
 
 def _splice(root, name, source, start, end) -> Detour:
+    """역 도면에서 이 구간을 갈라졌다 돌아오는 선형을 찾아 끼운다. 본선과 이름이 같은 것을 먼저 본다."""
+    names = sorted(alignment_names(source), key=lambda n: n != name); errors = []; fits = []
+    for n in names:
+        try: _splice_one(copy.deepcopy(root), name, source, n, start, end)
+        except ValueError as e: errors.append(e); continue
+        if n == name: fits = [n]; break
+        fits.append(n)
+    if not fits: raise ValueError('\n'.join(map(str, errors)))
+    if len(fits) > 1: raise ValueError(f'{os.path.basename(source)}: 갈라졌다 돌아오는 선형이 여러 개입니다: {", ".join(fits)}')
+    return _splice_one(root, name, source, fits[0], start, end)
+
+def _splice_one(root, name, source, alt_name, start, end) -> Detour:
     ns = _ns(root); al = _find(root, name); geom = al.find(ns+'CoordGeom'); nodes = list(geom); main = LandXMLAlignment(root, name)
-    oroot = _read_landxml(source); ons = _ns(oroot); alt = LandXMLAlignment(oroot, name, need_profile=False); anodes = [copy.deepcopy(g) for g in _find(oroot, name).find(ons+'CoordGeom')]
+    oroot = _read_landxml(source); ons = _ns(oroot); alt = LandXMLAlignment(oroot, alt_name, need_profile=False); anodes = [copy.deepcopy(g) for g in _find(oroot, alt_name).find(ons+'CoordGeom')]
     for g in anodes:
         for c in g.iter(): c.tag = ns+c.tag[len(ons):]
-    label = os.path.basename(source)
+    label = f'{os.path.basename(source)} {alt_name}'
     if not main.start <= start < end <= main.end: raise ValueError(f'{label}: 구간 {start:g}~{end:g} 이 본선 {main.start:.1f}~{main.end:.1f} 밖입니다')
     side = []
     for s in (start, end):          # 구간 양 끝에서 두 선형이 모두 직선이고 겹치는지
@@ -87,12 +100,12 @@ def _splice(root, name, source, start, end) -> Detour:
             if any(abs(s-v) <= h/2+1e-6 for v, _, h in main.pvi) or not main.pvi[0][0] < s < main.pvi[-1][0]: continue
             g = ET.Element(ns+'PVI'); g.text = f'{s!r} {main.elevation(s)!r}'; prof.insert(sum(float(x.text.split()[0]) < s for x in prof), g)
         for g in prof: v = g.text.split(); g.text = ' '.join([repr(move(float(v[0]))), *v[1:]])
-    return Detour(source, s0, s1, change, far, (g0, g1))
+    return Detour(source, alt_name, s0, s1, change, far, (g0, g1))
 
 def apply_detours(main: PathLike, detours: Sequence[tuple[PathLike, float, float]], output: PathLike, *, name: str | None = None) -> list[Detour]:
     """main 의 본선에 자선 분기 구간을 끼워 넣은 LandXML 을 output 에 쓴다. 파일에는 그 선형만 남긴다.
     detours: (역 도면 LandXML, 시작, 끝). 시작과 끝은 갈라지기 직전과 돌아온 직후 직선 위의, 원래 본선 연속 측점이다.
-    역 도면의 본선은 main 과 이름이 같아야 한다. 돌아온 점에 파정을 넣어 그 뒤의 도면 측점은 그대로 둔다."""
+    역 도면의 본선은 이름이 달라도 찾는다. 돌아온 점에 파정을 넣어 그 뒤의 도면 측점은 그대로 둔다."""
     main = os.fspath(main); base = LandXMLAlignment(main, name); root = _read_landxml(main); todo = sorted(((os.fspath(p), float(a), float(b)) for p, a, b in detours), key=lambda d: d[1])
     if Path(output).absolute() in {Path(p).absolute() for p in (main, *(d[0] for d in todo))}: raise ValueError(f'출력이 입력 파일과 겹칩니다: {output}')
     if any(a[2] > b[1] for a, b in zip(todo, todo[1:])): raise ValueError('자선 분기 구간이 서로 겹칩니다')

@@ -34,6 +34,10 @@ class DetourTest(unittest.TestCase):
         for d in ((p, 1700, 2285), (p, 1510, 1900), (p, 1505, 1520), (p, 10, 2285), (self.drawn(1), 1510, 2285)): self.assertRaises(ValueError, apply_detours, self.xml, [d], self.out, name='본선')
         self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], p, name='본선'); self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)]*2, self.out, name='본선')
 
+    def test_other_name(self):
+        n, e, a = self.main.marks[0]; p = self.dir/'y.xml'; straight = Draw('1', n, e, a).line(800); save(p, straight.xml(), station('역본선', n, e, a).xml()); d, = apply_detours(self.xml, [(p, 1510, 2285)], self.out, name='본선'); self.assertEqual(d.name, '역본선')
+        save(p, straight.xml(), station('a', n, e, a).xml(), station('b', n, e, a, -1).xml()); self.assertRaises(ValueError, apply_detours, self.xml, [(p, 1510, 2285)], self.out, name='본선')
+
     def test_cli(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             base = [str(self.xml), '-n', '본선', '--detour', str(self.drawn(0)), '1510', '2285']; self.assertEqual(cli([*base, '-o', str(self.dir/'o'/'평면선형')]), 0); self.assertEqual(cli(base), 1)
